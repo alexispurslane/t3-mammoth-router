@@ -307,7 +307,7 @@ describe("buildRoutingCandidates", () => {
     expect(text).not.toContain("Engineering Index");
     expect(text).not.toContain("Coding Agent Index");
     expect(text).toContain("Cost/task: $2.07");
-    expect(text).toContain("Benchmark time: 1 min");
+    expect(text).toContain("Benchmark time: 0.8 min");
     expect(text).not.toContain("tok/s");
     expect(text).toContain("AA-Omniscience v1.1");
     expect(text).toContain("total (net) score");
@@ -318,12 +318,9 @@ describe("buildRoutingCandidates", () => {
       ...astraHigh,
       ratings: { ...astraHigh.ratings!, timePerTaskSeconds: seconds, medianEndToEndSeconds: null },
     });
-    expect(timed(19)).toContain("Benchmark time: 0 min");
-    expect(timed(29.99)).toEqual(timed(19));
-    expect(timed(30)).toEqual(timed(55));
-    expect(timed(55)).toContain("Benchmark time: 1 min");
-    expect(timed(60)).toContain("Benchmark time: 1 min");
-    expect(timed(90)).toContain("Benchmark time: 2 min");
+    for (const [seconds, minutes] of [[2.99, "0.0"], [3, "0.1"], [19, "0.3"], [55, "0.9"], [60, "1.0"], [90, "1.5"]] as const) {
+      expect(timed(seconds)).toContain(`Benchmark time: ${minutes} min`);
+    }
     expect(timed(null)).not.toMatch(/Benchmark time|tok\/s/);
     expect(text).toContain("Switching cost: $0.4000");
     expect(text).toContain("Session output cost: $0.4000");

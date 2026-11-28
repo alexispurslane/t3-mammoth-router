@@ -52,7 +52,7 @@ const GENERAL_RULES = `General model-selection rules:
 
 When the session already specifies the protocol and its invariants, judge the difficulty of implementing and testing those decisions. When the worker must decide the protocol, ordering, invariants or recovery semantics, give extra weight to judgment and reliability: a modest capability gain can justify a higher price.
 
-Benchmark times are rounded to the nearest minute. A value of 0 min means less than half a minute.
+Benchmark times are rounded to the nearest tenth of a minute.
 
 Use the AA-Omniscience total score as the user's proxy for well-rounded common sense, the quality of a model's world model, and general intelligence. Give it particular weight when a task requires design judgment. Consider the separate hallucination rate only when the result is hard to verify and invented claims would matter, such as in web research.
 

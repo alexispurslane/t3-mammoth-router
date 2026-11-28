@@ -284,7 +284,7 @@ export function formatCandidateCriterion(candidate: RoutingCandidate, { sameMode
     }
     const seconds = r.timePerTaskSeconds ?? r.medianEndToEndSeconds;
     if (seconds !== null && Number.isFinite(seconds) && seconds >= 0) {
-      metrics.push(`Benchmark time: ${Math.round(seconds / 60)} min`);
+      metrics.push(`Benchmark time: ${(Math.round(seconds / 6) / 10).toFixed(1)} min`);
     }
     if (metrics.length > 0) {
       const approxTag = candidate.ratingsEffortMatch === "fallback" ? " (approx variant)" : "";
