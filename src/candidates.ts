@@ -65,10 +65,10 @@ export interface RoutingCandidate {
   readonly ratings: BenchmarkRatings | null;
   readonly ratingsEffortMatch: "exact" | "fallback" | "none";
   readonly sessionCosts: SessionCostEstimate;
-  readonly subscriptionQuota?: {
+  readonly weeklyQuota?: Partial<Record<"provider" | "model", {
     readonly remainingPercent: number;
     readonly resetsInMinutes: number | null;
-  };
+  }>>;
 }
 
 export interface CandidateBuildResult {
@@ -256,20 +256,12 @@ function fmtUsd(value: number, decimals: number): string {
 
 /**
  * Format one routing candidate into the compact criterion description sent to
- * Mammoth-1: identity, description, context length, Artificial Analysis metrics,
+ * Mammoth-1: effort, weekly allowances, context length, Artificial Analysis metrics,
  * and estimated session uncached read and output costs.
  */
 export function formatCandidateCriterion(candidate: RoutingCandidate): string {
   const parts: string[] = [];
-  const effortTag =
-    candidate.effortOptionId && candidate.effortValue
-      ? ` (${candidate.effortOptionId}=${candidate.effortValue})`
-      : "";
-  parts.push(`${candidate.modelName}${effortTag} via ${candidate.providerDisplayName}`);
-
-  if (candidate.description) {
-    parts.push(candidate.description);
-  }
+  if (candidate.effortValue) parts.push(`Effort: ${candidate.effortValue}`);
 
   if (candidate.contextLengthTokens !== null) {
     parts.push(`Context: ${candidate.contextLengthTokens.toLocaleString("en-US")} tokens`);
@@ -307,10 +299,11 @@ export function formatCandidateCriterion(candidate: RoutingCandidate): string {
     }
   }
 
-  if (candidate.subscriptionQuota) {
-    const { remainingPercent, resetsInMinutes } = candidate.subscriptionQuota;
-    const reset = resetsInMinutes === null ? "" : `, resets in ${resetsInMinutes} min`;
-    parts.push(`Subscription quota: ${Math.round(remainingPercent * 10) / 10}% remaining${reset}`);
+  for (const scope of ["provider", "model"] as const) {
+    const quota = candidate.weeklyQuota?.[scope];
+    const reset = quota?.resetsInMinutes == null ? "" : `, resets in ${quota.resetsInMinutes} min`;
+    const balance = quota ? `${Math.round(quota.remainingPercent * 10) / 10}% remaining${reset}` : "unknown";
+    parts.push(`Weekly ${scope} quota: ${balance}`);
   }
 
   const costParts: string[] = [];

@@ -283,7 +283,7 @@ describe("buildRoutingCandidates", () => {
     expect(ids.has("gemini-4-neon")).toBe(true);
   });
 
-  test("formats candidate criterion with name, description, context, AA metrics, and session cost estimates", () => {
+  test("formats anonymous effort, context, AA metrics, and session cost estimates", () => {
     const result = buildRoutingCandidates({
       capabilities: CAPABILITIES,
       catalogs: CATALOGS,
@@ -298,9 +298,9 @@ describe("buildRoutingCandidates", () => {
       (c) => c.key === "codex|gpt-6.2-astra|reasoningEffort=high",
     )!;
     const text = formatCandidateCriterion(astraHigh);
-    expect(text).toContain("GPT-6.2 Astra");
-    expect(text).toContain("reasoningEffort=high");
-    expect(text).toContain("Frontier reasoning model for coding and computer use.");
+    expect(text).not.toContain("GPT-6.2 Astra");
+    expect(text).toContain("Effort: high");
+    expect(text).not.toContain("Frontier reasoning model for coding and computer use.");
     expect(text).toContain("1,050,000");
     expect(text).toContain("Intelligence Index: 60.3");
     expect(text).not.toContain("Engineering Index");

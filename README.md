@@ -8,7 +8,7 @@ The binary speaks ACP v1 over stdio using `@agentclientprotocol/sdk` and talks b
 
 1. On every turn, the router reads your enabled favorited models from `orchestrator_capabilities` and expands each model across its advertised reasoning/effort levels (`reasoningEffort`, `effort`, `thought_level`, `variant`).
 2. It filters candidates using `models.dev` so every option supports tool use, required input modalities (text plus image and any attachment types on turn 1, or every modality used so far on turn 2+), and the estimated session context length.
-3. For each surviving candidate, it attaches the model name, description, context length, Artificial Analysis v2 ratings (Intelligence Index, Coding Agent Index when non-null, Cost per task, Time per task or Median E2E latency plus speed, and AA-Omniscience when present on a Pro key), and estimated uncached session read cost and session output cost.
+3. For each surviving candidate, it attaches an anonymous choice ID, effort level, weekly allowances, context length, Artificial Analysis v2 ratings (Intelligence Index, Coding Agent Index when non-null, Cost per task, Time per task or Median E2E latency plus speed, and AA-Omniscience when present on a Pro key), and estimated uncached session read cost and session output cost.
 4. It sends one `choice` decision request to NeuralWatt `mammoth-1` and dispatches the turn to a single persistent **Backing worker thread** inside T3 Code (`delegate_task` on turn 1, then `t3_thread_configure` plus `t3_thread_send` or attachment upload on later turns). T3 Code owns all subscription auth, provider adapters, and cross-provider context handoffs.
 5. It polls `t3_thread_read` incrementally, relays thoughts, tool calls, and assistant replies back onto **Main thread** over ACP, and maps ACP `session/cancel` to `task_cancel`.
 
@@ -50,7 +50,7 @@ Example `~/.config/t3-mammoth-router/config.json`:
 
 ## Subscription quota and model preferences
 
-The router can read native provider quota snapshots from T3's existing WebSocket API. It matches each snapshot to the provider instance that would handle the turn. The router skips models with an applicable exhausted quota and includes the remaining percentage and time to reset in the data it sends to Mammoth. It treats snapshots older than 15 minutes, windows past their reset time, and unavailable responses as unknown. Managed ChatGPT connections can return a link to account usage in place of quota numbers.
+The router can read native provider quota snapshots from T3's existing WebSocket API. It matches each snapshot to the provider instance that would handle the turn. The router skips models with an applicable exhausted quota and sends two weekly readings to Mammoth for each eligible effort level. One covers the provider and one covers the model or model family. Each reading gives the remaining percentage and time to reset when available. A missing reading is `unknown`. Only windows marked weekly or lasting 10,080 minutes qualify. It treats snapshots older than 15 minutes, windows past their reset time, and unavailable responses as unknown. Managed ChatGPT connections can return a link to account usage in place of quota numbers.
 
 Add these keys to the router config if you want to use the same preferences as this example:
 

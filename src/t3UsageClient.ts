@@ -1,5 +1,6 @@
 export interface ProviderUsageWindow {
   readonly id: string;
+  readonly weekly: boolean;
   readonly usedPercent: number;
   /** Unix time in milliseconds, or null when T3 cannot report a reset time. */
   readonly resetsAt: number | null;
@@ -46,6 +47,7 @@ function decodeUsage(value: unknown): ProviderUsageSnapshots {
       const reset = typeof window.resetsAt === "string" ? Date.parse(window.resetsAt) : NaN;
       windows.push({
         id: window.id,
+        weekly: window.kind === "weekly" || window.windowDurationMins === 10080,
         usedPercent: window.usedPercent,
         resetsAt: Number.isFinite(reset) ? reset : null,
       });

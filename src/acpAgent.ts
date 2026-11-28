@@ -379,16 +379,11 @@ export function createRouterAgentApp(deps: RouterAgentDeps): AgentApp {
           return { stopReason: "end_turn" };
         }
 
-        const currentSelectionLabel = session.lastWorkerSelection
-          ? `${session.lastWorkerSelection.providerInstanceId} / ${session.lastWorkerSelection.modelId}`
-          : null;
-
         const state = buildDecisionState({
           turnCount: session.turnCount,
           estimatedInputTokens: estimatedInputAfterPrompt,
           estimatedOutputTokens: session.estimatedOutputTokens,
           modalities: [...requiredModalities],
-          currentSelectionLabel,
           history: session.history,
           currentPrompt: promptText,
         });

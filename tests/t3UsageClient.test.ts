@@ -25,7 +25,7 @@ test("reads provider quota from an authenticated T3 WebSocket and shares an in-f
             { instanceId: "antigravity", usageLimits: {
               checkedAt: "2026-11-28T17:04:00Z",
               windows: [
-                { id: "gemini-weekly", usedPercent: 87, resetsAt: "2026-12-05T17:04:00Z" },
+                { id: "gemini-weekly", windowDurationMins: 10080, usedPercent: 87, resetsAt: "2026-12-05T17:04:00Z" },
                 { id: "invalid", usedPercent: -5 },
               ],
             } },
@@ -47,6 +47,7 @@ test("reads provider quota from an authenticated T3 WebSocket and shares an in-f
       checkedAt: Date.parse("2026-11-28T17:04:00Z"),
       windows: [{
         id: "gemini-weekly",
+        weekly: true,
         usedPercent: 87,
         resetsAt: Date.parse("2026-12-05T17:04:00Z"),
       }],

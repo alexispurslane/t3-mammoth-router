@@ -284,13 +284,13 @@ describe("createRouterAgentApp", () => {
       const resetsAt = checkedAt + 60 * 60_000;
       const quotas = new Map([
         [opus.providerInstanceId, { checkedAt, windows: [
-          { id: "seven_day", usedPercent: opusUsed, resetsAt },
-          { id: "seven_day_fable", usedPercent: 100, resetsAt },
+          { id: "seven_day", weekly: true, usedPercent: opusUsed, resetsAt },
+          { id: "seven_day_fable", weekly: true, usedPercent: 100, resetsAt },
         ] }],
-        [sol.providerInstanceId, { checkedAt, windows: [{ id: "primary", usedPercent: solUsed ?? 18, resetsAt }] }],
+        [sol.providerInstanceId, { checkedAt, windows: [{ id: "primary", weekly: true, usedPercent: solUsed ?? 18, resetsAt }] }],
         [gemini.providerInstanceId, { checkedAt, windows: [
-          { id: "3p-weekly", usedPercent: 100, resetsAt },
-          ...(geminiUsed === undefined ? [] : [{ id: "gemini-weekly", usedPercent: geminiUsed, resetsAt: geminiReset === "past" ? checkedAt - 1 : resetsAt }]),
+          { id: "3p-weekly", weekly: true, usedPercent: 100, resetsAt },
+          ...(geminiUsed === undefined ? [] : [{ id: "gemini-weekly", weekly: true, usedPercent: geminiUsed, resetsAt: geminiReset === "past" ? checkedAt - 1 : resetsAt }]),
         ] }],
       ]);
       const worker = new QuotaWorker();

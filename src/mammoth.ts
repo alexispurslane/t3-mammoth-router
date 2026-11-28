@@ -12,7 +12,6 @@ export interface DecisionStateInput {
   readonly estimatedInputTokens: number;
   readonly estimatedOutputTokens: number;
   readonly modalities: ReadonlyArray<InputModality>;
-  readonly currentSelectionLabel: string | null;
   readonly history: ReadonlyArray<HistoryTurnSummary>;
   readonly currentPrompt: string;
   readonly maxChars?: number;
@@ -71,7 +70,6 @@ export function buildDecisionState(input: DecisionStateInput): string {
     `Turn: ${input.turnCount + 1}`,
     `Estimated session tokens: ${input.estimatedInputTokens} input, ${input.estimatedOutputTokens} output`,
     `Active modalities: ${input.modalities.join(", ")}`,
-    ...(input.currentSelectionLabel ? [`Current worker model: ${input.currentSelectionLabel}`] : []),
   ];
   const header = headerLines.join("\n");
 
@@ -178,9 +176,10 @@ export async function chooseCandidateWithMammoth(
 
   const criteria: Record<string, string> = {};
   const byKey = new Map<string, RoutingCandidate>();
-  for (const candidate of input.candidates) {
-    criteria[candidate.key] = formatCandidateCriterion(candidate);
-    byKey.set(candidate.key, candidate);
+  for (const [index, candidate] of input.candidates.entries()) {
+    const option = `option-${index + 1}`;
+    criteria[option] = formatCandidateCriterion(candidate);
+    byKey.set(option, candidate);
   }
 
   // Reserve budget for criteria + instructions so total stays well below 16,384 tokens.
@@ -191,11 +190,9 @@ export async function chooseCandidateWithMammoth(
   const maxStateChars = Math.max(1_500, 46_000 - criteriaChars);
   const boundedState = clipMiddle(input.state, maxStateChars);
 
-  const quotaInstruction = input.candidates.some(candidate => candidate.subscriptionQuota)
-    ? " When subscription quota is reported, consider the percentage remaining and time to reset. " +
-      "Conserve low balances for turns where they provide a meaningful advantage. " +
-      "Published API costs do not measure remaining subscription allowance."
-    : "";
+  const quotaInstruction = " Consider both weekly allowances and their reset times. " +
+    "Conserve low balances for turns where they provide a meaningful advantage. " +
+    "Unknown means no weekly reading is available. Published API prices do not indicate subscription balance.";
   const fetchFn = input.fetchFn ?? fetch;
   try {
     const response = await fetchFn(input.endpoint, {

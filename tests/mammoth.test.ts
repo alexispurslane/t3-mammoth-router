@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import type { RoutingCandidate } from "../src/candidates.ts";
+import { applyRoutingPolicy } from "../src/routingPolicy.ts";
+import { formatCandidateCriterion, type RoutingCandidate } from "../src/candidates.ts";
 import {
   buildDecisionState,
   chooseCandidateWithMammoth,
@@ -71,7 +72,6 @@ describe("buildDecisionState", () => {
       estimatedInputTokens: 45_000,
       estimatedOutputTokens: 12_000,
       modalities: ["text", "image"],
-      currentSelectionLabel: "Claude Opus 5.5 (effort=high)",
       history: hugeHistory,
       currentPrompt: "Fix the race condition in lock.ts",
       maxChars: 8_000,
@@ -94,7 +94,7 @@ describe("chooseCandidateWithMammoth", () => {
         JSON.stringify({
           answers: {
             route: {
-              choice: "claudeAgent|claude-opus-5-5|effort=high",
+              choice: "option-2",
               confidence: 0.87,
               probabilities: {
                 "claudeAgent|claude-opus-5-5|effort=high": 0.87,
@@ -123,6 +123,12 @@ describe("chooseCandidateWithMammoth", () => {
     expect(questions.route?.type).toBe("choice");
     expect(Object.keys(questions.route?.criteria ?? {})).toHaveLength(2);
 
+    expect(Object.keys(questions.route!.criteria)).toEqual(["option-1", "option-2"]);
+    const criteria = JSON.stringify(questions.route!.criteria);
+    expect(criteria).not.toMatch(/claude|neuralwatt|deepseek/i);
+    expect(criteria).toContain("Weekly provider quota: unknown");
+    expect(criteria).toContain("Weekly model quota: unknown");
+
     expect(decision.source).toBe("mammoth");
     expect(decision.candidate.key).toBe("claudeAgent|claude-opus-5-5|effort=high");
     expect(decision.confidence).toBeCloseTo(0.87, 4);
@@ -150,4 +156,24 @@ describe("chooseCandidateWithMammoth", () => {
     expect(deep.source).toBe("fallback");
     expect(deep.candidate.modelId).toBe("claude-opus-5-5");
   });
+});
+
+
+test("Fable efforts receive both weekly allowances and Opus receives only its shared allowance", () => {
+  const now = Date.now();
+  const opus = CANDIDATES[1]!;
+  const fable = { ...opus, modelId: "claude-fable-5" };
+  const candidates = applyRoutingPolicy({
+    candidates: [opus, fable, { ...fable, effortValue: "low" }],
+    snapshots: new Map([[opus.providerInstanceId, { checkedAt: now, windows: [
+      { id: "five_hour", weekly: false, usedPercent: 97, resetsAt: null },
+      { id: "seven_day", weekly: true, usedPercent: 6, resetsAt: null },
+      { id: "seven_day_fable", weekly: true, usedPercent: 8, resetsAt: null },
+    ] }]]),
+    profile: "deep", now,
+  });
+  const rows = candidates.map(formatCandidateCriterion);
+  for (const row of rows) expect(row).toContain("Weekly provider quota: 94% remaining");
+  expect(rows[0]).toContain("Weekly model quota: unknown");
+  for (const row of rows.slice(1)) expect(row).toContain("Weekly model quota: 92% remaining");
 });
