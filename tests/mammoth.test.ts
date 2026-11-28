@@ -148,6 +148,28 @@ describe("chooseCandidateWithMammoth", () => {
     expect(decision.confidence).toBeCloseTo(0.87, 4);
   });
 
+  for (const profile of ["auto", "fast", "deep"] as const) {
+    test(`${profile} uses the shared Intelligence scale and its own cost guidance`, async () => {
+      let instructions = "";
+      await chooseCandidateWithMammoth({
+        apiKey: "test",
+        endpoint: "https://example.test",
+        model: "mammoth-1",
+        profile,
+        state: "Implement a specified protocol.",
+        candidates: CANDIDATES,
+        fetchFn: (async (_, init) => {
+          instructions = JSON.parse(String(init?.body)).questions.route.instructions;
+          return Response.json({ answers: { route: { choice: "option-1" } } });
+        }) as typeof fetch,
+      });
+
+      expect(instructions).toContain("54 to 56");
+      expect(instructions).toContain("30 to 35");
+      expect(instructions.includes("disproportionately large increase in benchmark cost per task")).toBe(profile === "auto");
+    });
+  }
+
   test("falls back deterministically by profile when NeuralWatt API fails", async () => {
     const failingFetch = (async () => new Response("boom", { status: 503 })) as unknown as typeof fetch;
 
