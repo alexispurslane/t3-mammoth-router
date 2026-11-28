@@ -1,6 +1,6 @@
 ---
 id: tmr-ricm
-status: open
+status: in_progress
 deps: [tmr-lj1r]
 links: []
 created: 2026-11-28T16:25:56Z

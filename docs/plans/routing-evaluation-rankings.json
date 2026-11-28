@@ -1,0 +1,129 @@
+{
+  "notes": [
+    "Extra means xhigh. A3 accepts either listed effort at rank two.",
+    "B3 uses the user's default ordering. D1 has two choices and D3 has no label.",
+    "DeepSeek V4.1 Flash Medium is retained as submitted. The last captured T3 capability list does not offer that effort."
+  ],
+  "rankings": {
+    "A1": [
+      [
+        "antigravity|gemini-4-neon|thought_level=low"
+      ],
+      [
+        "claudeAgent|claude-opus-5-5|effort=low"
+      ],
+      [
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=medium"
+      ]
+    ],
+    "A2": [
+      [
+        "antigravity|gemini-4-neon|thought_level=low"
+      ],
+      [
+        "claudeAgent|claude-opus-5-5|effort=low"
+      ],
+      [
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=medium"
+      ]
+    ],
+    "A3": [
+      [
+        "antigravity|gemini-4-neon|thought_level=high"
+      ],
+      [
+        "claudeAgent|claude-opus-5-5|effort=high",
+        "claudeAgent|claude-opus-5-5|effort=xhigh"
+      ],
+      [
+        "codex|gpt-6.2-astra|reasoningEffort=medium"
+      ]
+    ],
+    "B1": [
+      [
+        "antigravity|gemini-4-neon|thought_level=medium"
+      ],
+      [
+        "claudeAgent|claude-opus-5-5|effort=medium"
+      ],
+      [
+        "codex|gpt-6.2-sol|reasoningEffort=medium"
+      ]
+    ],
+    "B2": [
+      [
+        "antigravity|gemini-4-neon|thought_level=high"
+      ],
+      [
+        "claudeAgent|claude-opus-5-5|effort=high"
+      ],
+      [
+        "codex|gpt-6.2-astra|reasoningEffort=high"
+      ]
+    ],
+    "B3": [
+      [
+        "claudeAgent|claude-opus-5-5|effort=high"
+      ],
+      [
+        "antigravity|gemini-4-neon|thought_level=high"
+      ],
+      [
+        "codex|gpt-6.2-astra|reasoningEffort=high"
+      ]
+    ],
+    "C1": [
+      [
+        "claudeAgent|claude-opus-5-5|effort=high"
+      ],
+      [
+        "antigravity|gemini-4-neon|thought_level=high"
+      ],
+      [
+        "codex|gpt-6.2-astra|reasoningEffort=medium"
+      ]
+    ],
+    "C2": [
+      [
+        "antigravity|gemini-4-neon|thought_level=high"
+      ],
+      [
+        "claudeAgent|claude-opus-5-5|effort=high"
+      ],
+      [
+        "codex|gpt-6.2-sol|reasoningEffort=high"
+      ]
+    ],
+    "C3": [
+      [
+        "claudeAgent|claude-opus-5-5|effort=xhigh"
+      ],
+      [
+        "antigravity|gemini-4-neon|thought_level=xhigh"
+      ],
+      [
+        "codex|gpt-6.2-astra|reasoningEffort=high"
+      ]
+    ],
+    "D1": [
+      [
+        "claudeAgent|claude-opus-5-5|effort=medium"
+      ],
+      [
+        "antigravity|gemini-4-neon|thought_level=medium"
+      ]
+    ],
+    "D2": [
+      [
+        "codex|gpt-6.2-astra|reasoningEffort=high"
+      ],
+      [
+        "claudeAgent|claude-opus-5-5|effort=high"
+      ],
+      [
+        "antigravity|gemini-4-neon|thought_level=high"
+      ]
+    ],
+    "D3": []
+  }
+}

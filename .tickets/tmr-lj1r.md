@@ -1,6 +1,6 @@
 ---
 id: tmr-lj1r
-status: in_progress
+status: closed
 deps: [tmr-a32c]
 links: []
 created: 2026-11-28T16:25:56Z
