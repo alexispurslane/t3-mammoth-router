@@ -46,3 +46,20 @@ The numerical inputs still mattered with names masked. On six sessions in both o
 The candidate layout mattered even with no numbers. On the same six sessions, Codex won all twelve decisions when cards contained only anonymous model and provider labels plus effort. With identical cards, the winning candidate came from the first provider in all twelve decisions. On the four-session control set, cards that showed only the effort and used the same generic name on every card selected Codex twice in eight calls. Changing the numbered IDs put Codex at three of eight. Adding anonymous model and provider labels with their letters rotated put Codex at six of eight.
 
 The results support two factors. Benchmark data increases the probability that Mammoth gives Codex in these inputs. Candidate grouping and order can also favor Codex when Mammoth sees only effort. The tests do not identify Mammoth's internal rule or establish which candidates can perform these tasks best. The first exploratory run hit a rate limit on its last case. The completed control and numerical runs contain 124 decisions. [Decisions and probability totals](routing-evaluation-codex-inputs.json)
+
+## Numbered candidate IDs without identity or effort
+
+I replayed the twelve sessions in the original Codex-first order and the Claude-first order from the earlier rotation. Both runs gave each candidate a numbered ID and held the order, session text, and Auto instruction fixed. Each ID mapped back to the same provider, model, and effort in both orders.
+
+In the numerical version, each criterion contained context size, available Artificial Analysis values, and estimated session costs. It contained no model name, provider name, model description, effort setting, or marker for scores borrowed from a nearby effort. In the ID-only version every criterion was an empty string, which the API accepted.
+
+| Input | Provider listed first | Codex picks, out of 12 | Gemini picks, out of 12 | Claude picks, out of 12 | First choices matched, out of 11 | Any ranked choice matched, out of 11 |
+|---|---|---:|---:|---:|---:|---:|
+| Original | Codex | 12 | 0 | 0 | 0 | 3 |
+| Numbers and numbered IDs | Codex | 7 | 5 | 0 | 3 | 5 |
+| Numbered IDs only | Codex | 10 | 0 | 2 | 0 | 0 |
+| Original | Claude | 7 | 5 | 0 | 2 | 5 |
+| Numbers and numbered IDs | Claude | 2 | 10 | 0 | 2 | 4 |
+| Numbered IDs only | Claude | 0 | 0 | 12 | 0 | 2 |
+
+Both numerical runs chose Gemini 4 Neon High for the live index rebuild and Gemini 4 Neon Medium for stale search results. Both were first choices in the survey. With no data beside the IDs, the first provider still won 22 of 24 calls. The interpretation is limited to the two orders and twelve sessions tested. The numerical run removed identity and effort together, so it cannot attribute the change to either field alone. [Exact criteria, IDs, and probability vectors](routing-evaluation-opaque-ids.json)

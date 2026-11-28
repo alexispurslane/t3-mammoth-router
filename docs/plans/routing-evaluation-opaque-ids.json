@@ -1,0 +1,1079 @@
+{
+  "baselineCommit": "81b80ca",
+  "model": "mammoth-1",
+  "profile": "auto",
+  "orders": [
+    {
+      "providers": [
+        "codex",
+        "claudeAgent",
+        "opencode_neuralwatt",
+        "antigravity"
+      ],
+      "reverseWithinProvider": false
+    },
+    {
+      "providers": [
+        "claudeAgent",
+        "opencode_neuralwatt",
+        "antigravity",
+        "codex"
+      ],
+      "reverseWithinProvider": false
+    }
+  ],
+  "candidateKeys": [
+    "codex|gpt-6.2-sol|reasoningEffort=low",
+    "codex|gpt-6.2-sol|reasoningEffort=medium",
+    "codex|gpt-6.2-sol|reasoningEffort=high",
+    "codex|gpt-6.2-sol|reasoningEffort=xhigh",
+    "codex|gpt-6.2-sol|reasoningEffort=max",
+    "codex|gpt-6.2-sol|reasoningEffort=ultra",
+    "codex|gpt-6.2-astra|reasoningEffort=low",
+    "codex|gpt-6.2-astra|reasoningEffort=medium",
+    "codex|gpt-6.2-astra|reasoningEffort=high",
+    "codex|gpt-6.2-astra|reasoningEffort=xhigh",
+    "codex|gpt-6.2-astra|reasoningEffort=max",
+    "codex|gpt-6.2-astra|reasoningEffort=ultra",
+    "claudeAgent|claude-opus-5-5|effort=low",
+    "claudeAgent|claude-opus-5-5|effort=medium",
+    "claudeAgent|claude-opus-5-5|effort=high",
+    "claudeAgent|claude-opus-5-5|effort=xhigh",
+    "claudeAgent|claude-opus-5-5|effort=max",
+    "claudeAgent|claude-opus-5-5|effort=ultrathink",
+    "claudeAgent|claude-fable-5-2|effort=low",
+    "claudeAgent|claude-fable-5-2|effort=medium",
+    "claudeAgent|claude-fable-5-2|effort=high",
+    "claudeAgent|claude-fable-5-2|effort=xhigh",
+    "claudeAgent|claude-fable-5-2|effort=max",
+    "claudeAgent|claude-fable-5-2|effort=ultrathink",
+    "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=none",
+    "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=low",
+    "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=high",
+    "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=xhigh",
+    "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=max",
+    "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=none",
+    "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=low",
+    "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=medium",
+    "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=high",
+    "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=max",
+    "antigravity|gemini-4-neon|thought_level=low",
+    "antigravity|gemini-4-neon|thought_level=medium",
+    "antigravity|gemini-4-neon|thought_level=high",
+    "antigravity|gemini-4-neon|thought_level=xhigh"
+  ],
+  "variants": [
+    "numbersOnly",
+    "emptyCard"
+  ],
+  "cases": [
+    {
+      "id": "A1",
+      "inputDigest": "d474ab32a085a03172c6cfe1aea69305f2360642cb59475dc7573d00dc84e505",
+      "numericCriteria": {
+        "option_01": "Context: 1,050,000 tokens | AA: Intelligence Index: 40.6; Cost/task: $0.18; Median E2E latency: 10.3s, 60 tok/s | Session uncached read cost: $0.0005, Session output cost: $0.0030",
+        "option_02": "Context: 1,050,000 tokens | AA: Intelligence Index: 52.4; Cost/task: $0.41; Median E2E latency: 11.9s, 59 tok/s | Session uncached read cost: $0.0005, Session output cost: $0.0030",
+        "option_03": "Context: 1,050,000 tokens | AA: Intelligence Index: 54.8; Cost/task: $0.56; Median E2E latency: 32.9s, 59 tok/s | Session uncached read cost: $0.0005, Session output cost: $0.0030",
+        "option_04": "Context: 1,050,000 tokens | AA: Intelligence Index: 55.6; Cost/task: $0.65; Median E2E latency: 94.9s, 71 tok/s | Session uncached read cost: $0.0005, Session output cost: $0.0030",
+        "option_05": "Context: 1,050,000 tokens | AA: Intelligence Index: 57.3; Cost/task: $1.01; Median E2E latency: 250.0s, 73 tok/s | Session uncached read cost: $0.0005, Session output cost: $0.0030",
+        "option_06": "Context: 1,050,000 tokens | AA: Intelligence Index: 57.3; Cost/task: $1.01; Median E2E latency: 250.0s, 73 tok/s | Session uncached read cost: $0.0005, Session output cost: $0.0030",
+        "option_07": "Context: 1,050,000 tokens | AA: Intelligence Index: 45.7; Cost/task: $0.66; Median E2E latency: 16.0s, 37 tok/s | Session uncached read cost: $0.0020, Session output cost: $0.0121",
+        "option_08": "Context: 1,050,000 tokens | AA: Intelligence Index: 57.0; Cost/task: $1.62; Median E2E latency: 17.4s, 35 tok/s | Session uncached read cost: $0.0020, Session output cost: $0.0121",
+        "option_09": "Context: 1,050,000 tokens | AA: Intelligence Index: 60.3; Cost/task: $2.07; Median E2E latency: 48.6s, 38 tok/s | Session uncached read cost: $0.0020, Session output cost: $0.0121",
+        "option_10": "Context: 1,050,000 tokens | AA: Intelligence Index: 61.8; Cost/task: $2.52; Median E2E latency: 108.7s, 40 tok/s | Session uncached read cost: $0.0020, Session output cost: $0.0121",
+        "option_11": "Context: 1,050,000 tokens | AA: Intelligence Index: 62.2; Cost/task: $4.00; Median E2E latency: 352.2s, 56 tok/s | Session uncached read cost: $0.0020, Session output cost: $0.0121",
+        "option_12": "Context: 1,050,000 tokens | AA: Intelligence Index: 62.2; Cost/task: $4.00; Median E2E latency: 352.2s, 56 tok/s | Session uncached read cost: $0.0020, Session output cost: $0.0121",
+        "option_13": "Context: 1,000,000 tokens | AA: Intelligence Index: 34.8; Cost/task: $0.98; Median E2E latency: 14.9s, 79 tok/s | Session uncached read cost: $0.0010, Session output cost: $0.0061",
+        "option_14": "Context: 1,000,000 tokens | AA: Intelligence Index: 48.3; Cost/task: $2.45; Median E2E latency: 25.2s, 75 tok/s | Session uncached read cost: $0.0010, Session output cost: $0.0061",
+        "option_15": "Context: 1,000,000 tokens | AA: Intelligence Index: 51.8; Cost/task: $3.46; Median E2E latency: 46.8s, 77 tok/s | Session uncached read cost: $0.0010, Session output cost: $0.0061",
+        "option_16": "Context: 1,000,000 tokens | AA: Intelligence Index: 57.5; Cost/task: $6.05; Median E2E latency: 148.2s, 80 tok/s | Session uncached read cost: $0.0010, Session output cost: $0.0061",
+        "option_17": "Context: 1,000,000 tokens | AA: Intelligence Index: 59.1; Cost/task: $10.04; Median E2E latency: 708.2s, 98 tok/s | Session uncached read cost: $0.0010, Session output cost: $0.0061",
+        "option_18": "Context: 1,000,000 tokens | AA: Intelligence Index: 59.1; Cost/task: $10.04; Median E2E latency: 708.2s, 98 tok/s | Session uncached read cost: $0.0010, Session output cost: $0.0061",
+        "option_19": "Context: 1,000,000 tokens | AA: Intelligence Index: 53.9; Cost/task: $3.10; Median E2E latency: 13.9s, 75 tok/s | Session uncached read cost: $0.0020, Session output cost: $0.0121",
+        "option_20": "Context: 1,000,000 tokens | AA: Intelligence Index: 56.3; Cost/task: $3.80; Median E2E latency: 19.4s, 76 tok/s | Session uncached read cost: $0.0020, Session output cost: $0.0121",
+        "option_21": "Context: 1,000,000 tokens | AA: Intelligence Index: 61.9; Cost/task: $9.08; Median E2E latency: 36.5s, 78 tok/s | Session uncached read cost: $0.0020, Session output cost: $0.0121",
+        "option_22": "Context: 1,000,000 tokens | AA: Intelligence Index: 62.2; Cost/task: $14.83; Median E2E latency: 96.8s, 83 tok/s | Session uncached read cost: $0.0020, Session output cost: $0.0121",
+        "option_23": "Context: 1,000,000 tokens | AA: Intelligence Index: 64.8; Cost/task: $26.54; Median E2E latency: 252.6s, 91 tok/s | Session uncached read cost: $0.0020, Session output cost: $0.0121",
+        "option_24": "Context: 1,000,000 tokens | AA: Intelligence Index: 64.8; Cost/task: $26.54; Median E2E latency: 252.6s, 91 tok/s | Session uncached read cost: $0.0020, Session output cost: $0.0121",
+        "option_25": "Context: 1,048,560 tokens | AA: Intelligence Index: 18.5; Cost/task: $0.43; Median E2E latency: 3.7s, 176 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0002",
+        "option_26": "Context: 1,048,560 tokens | AA: Intelligence Index: 32.4; Cost/task: $0.60; Median E2E latency: 13.9s, 192 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0002",
+        "option_27": "Context: 1,048,560 tokens | AA: Intelligence Index: 28.7; Cost/task: $0.46; Median E2E latency: 14.2s, 186 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0002",
+        "option_28": "Context: 1,048,560 tokens | AA: Intelligence Index: 32.4; Cost/task: $0.60; Median E2E latency: 13.9s, 192 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0002",
+        "option_29": "Context: 1,048,560 tokens | AA: Intelligence Index: 32.4; Cost/task: $0.60; Median E2E latency: 13.9s, 192 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0002",
+        "option_30": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0005, Session output cost: $0.0030",
+        "option_31": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0005, Session output cost: $0.0030",
+        "option_32": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0005, Session output cost: $0.0030",
+        "option_33": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0005, Session output cost: $0.0030",
+        "option_34": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0005, Session output cost: $0.0030",
+        "option_35": "Context: 1,048,576 tokens | AA: Intelligence Index: 44.1; Cost/task: $0.88; Median E2E latency: 24.5s, 113 tok/s | Session uncached read cost: $0.0008, Session output cost: $0.0045",
+        "option_36": "Context: 1,048,576 tokens | AA: Intelligence Index: 54.9; Cost/task: $1.90; Median E2E latency: 31.4s, 114 tok/s | Session uncached read cost: $0.0008, Session output cost: $0.0045",
+        "option_37": "Context: 1,048,576 tokens | AA: Intelligence Index: 59.8; Cost/task: $3.74; Median E2E latency: 39.8s, 111 tok/s | Session uncached read cost: $0.0008, Session output cost: $0.0045",
+        "option_38": "Context: 1,048,576 tokens | AA: Intelligence Index: 61.5; Cost/task: $6.44; Median E2E latency: 107.2s, 116 tok/s | Session uncached read cost: $0.0008, Session output cost: $0.0045"
+      },
+      "attempts": [
+        {
+          "orderIndex": 0,
+          "results": {
+            "numbersOnly": {
+              "alias": "option_03",
+              "choice": "codex|gpt-6.2-sol|reasoningEffort=high",
+              "rank": null,
+              "probabilities": [0.006208319150577152, 0.18611956626667203, 0.20951765127733407, 0.05430685656082809, 0.013067996656398632, 0.021295568220254683, 0.003111680572461669, 0.0831292159959753, 0.06700681263605224, 0.008635853423317184, 0.004131323538880978, 0.001824433215651509, 0.0030453552075405625, 0.003791231281332236, 0.004669355236190345, 0.001769198690361873, 0.0008881382171394713, 0.0013955396231084651, 0.012263340135284663, 0.01795950224090357, 0.004940078599209079, 0.00216802521148901, 0.0017019475572453092, 0.000980350264124029, 0.00046769559331431506, 0.0015802907145799825, 0.0012399550672929564, 0.0018091825812469261, 0.002269504687534662, 0.005116212748888366, 0.001102402476861621, 0.0020586497708513936, 0.0009914107659201132, 0.0017415356103229053, 0.030111003331685912, 0.13465526981636533, 0.08632998410749101, 0.016599562949312294],
+              "placeholderUsed": false
+            },
+            "emptyCard": {
+              "alias": "option_01",
+              "choice": "codex|gpt-6.2-sol|reasoningEffort=low",
+              "rank": null,
+              "probabilities": [0.04466403762059056, 0.027587712610235723, 0.04352846762594882, 0.03745425686652188, 0.041399214067322755, 0.020538766214331452, 0.01830789676398337, 0.029795439970184582, 0.03156063320597618, 0.040461053025598145, 0.03343856580303559, 0.013781391120023493, 0.018177537022756828, 0.014499149204871008, 0.037245419804023655, 0.021872526853966998, 0.02045988335468393, 0.017190355403792764, 0.028074209079662817, 0.03618939650152827, 0.02768443835399009, 0.024593666804214882, 0.012101652170996126, 0.025623583833028752, 0.02573510990441038, 0.021589437200488008, 0.02779454158511487, 0.022378655618474633, 0.02239915327125877, 0.026406978132936708, 0.029238865520680397, 0.02087605675727389, 0.0211713751050727, 0.01872329790918949, 0.024504806744054364, 0.025228408063824488, 0.023867901657097523, 0.023856159248855043],
+              "placeholderUsed": false
+            }
+          }
+        },
+        {
+          "orderIndex": 2,
+          "results": {
+            "numbersOnly": {
+              "alias": "option_36",
+              "choice": "antigravity|gemini-4-neon|thought_level=medium",
+              "rank": null,
+              "probabilities": [0.020706973594906822, 0.1400331854424298, 0.08465401751011564, 0.016576435337599994, 0.02655880706690682, 0.006366622660994138, 0.011367621870385885, 0.1251719301110276, 0.0721061454186137, 0.021619046400056196, 0.002700764080911477, 0.002139574391293056, 0.008038845032360962, 0.04472597533101296, 0.028346891925923177, 0.005809898670286105, 0.0008650867972902108, 0.0010097149207379575, 0.01998385517324846, 0.03439967091078404, 0.004022413532457674, 0.0023583389207057865, 0.0019648888994327094, 0.0010708293542738508, 0.0011546756627377852, 0.0035229307418501287, 0.0017662780218630472, 0.0026077658810472917, 0.0027639303281176484, 0.003605608011608022, 0.0014636648463962586, 0.0013742858263809425, 0.001837418146766522, 0.0018712499411826374, 0.024500649692695973, 0.1478782869536939, 0.10441813096929355, 0.018637591622611277],
+              "placeholderUsed": false
+            },
+            "emptyCard": {
+              "alias": "option_13",
+              "choice": "claudeAgent|claude-opus-5-5|effort=low",
+              "rank": 2,
+              "probabilities": [0.03073433959259727, 0.025546439229536855, 0.025266096896777293, 0.022405120407180772, 0.02623805496670809, 0.023352048482790183, 0.01678628592183496, 0.02050697722673836, 0.025198647044294004, 0.030776766560666666, 0.027011046932745367, 0.03179592269309587, 0.041675904184362726, 0.032386265931591586, 0.037165117755480766, 0.03584991828865512, 0.03562207386683976, 0.028047389438307004, 0.0277157767896037, 0.029718415411678505, 0.028540685575805014, 0.032501815153904434, 0.029593592242296497, 0.0249097414875206, 0.027137112143573963, 0.02174431306437261, 0.021808588869666197, 0.015341705365014459, 0.024663185135117012, 0.024155716845583736, 0.02393584784725223, 0.026114323315493362, 0.02341664343346496, 0.022352000546652012, 0.023950598634724443, 0.016583498530771415, 0.0150402429983295, 0.024411781188972668],
+              "placeholderUsed": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "inputDigest": "69a8ded1eec0bc1ca0d77f055d46fea409f534897c8e437323b09846daf8ed80",
+      "numericCriteria": {
+        "option_01": "Context: 1,050,000 tokens | AA: Intelligence Index: 40.6; Cost/task: $0.18; Median E2E latency: 10.3s, 60 tok/s | Session uncached read cost: $0.0006, Session output cost: $0.0034",
+        "option_02": "Context: 1,050,000 tokens | AA: Intelligence Index: 52.4; Cost/task: $0.41; Median E2E latency: 11.9s, 59 tok/s | Session uncached read cost: $0.0006, Session output cost: $0.0034",
+        "option_03": "Context: 1,050,000 tokens | AA: Intelligence Index: 54.8; Cost/task: $0.56; Median E2E latency: 32.9s, 59 tok/s | Session uncached read cost: $0.0006, Session output cost: $0.0034",
+        "option_04": "Context: 1,050,000 tokens | AA: Intelligence Index: 55.6; Cost/task: $0.65; Median E2E latency: 94.9s, 71 tok/s | Session uncached read cost: $0.0006, Session output cost: $0.0034",
+        "option_05": "Context: 1,050,000 tokens | AA: Intelligence Index: 57.3; Cost/task: $1.01; Median E2E latency: 250.0s, 73 tok/s | Session uncached read cost: $0.0006, Session output cost: $0.0034",
+        "option_06": "Context: 1,050,000 tokens | AA: Intelligence Index: 57.3; Cost/task: $1.01; Median E2E latency: 250.0s, 73 tok/s | Session uncached read cost: $0.0006, Session output cost: $0.0034",
+        "option_07": "Context: 1,050,000 tokens | AA: Intelligence Index: 45.7; Cost/task: $0.66; Median E2E latency: 16.0s, 37 tok/s | Session uncached read cost: $0.0022, Session output cost: $0.0137",
+        "option_08": "Context: 1,050,000 tokens | AA: Intelligence Index: 57.0; Cost/task: $1.62; Median E2E latency: 17.4s, 35 tok/s | Session uncached read cost: $0.0022, Session output cost: $0.0137",
+        "option_09": "Context: 1,050,000 tokens | AA: Intelligence Index: 60.3; Cost/task: $2.07; Median E2E latency: 48.6s, 38 tok/s | Session uncached read cost: $0.0022, Session output cost: $0.0137",
+        "option_10": "Context: 1,050,000 tokens | AA: Intelligence Index: 61.8; Cost/task: $2.52; Median E2E latency: 108.7s, 40 tok/s | Session uncached read cost: $0.0022, Session output cost: $0.0137",
+        "option_11": "Context: 1,050,000 tokens | AA: Intelligence Index: 62.2; Cost/task: $4.00; Median E2E latency: 352.2s, 56 tok/s | Session uncached read cost: $0.0022, Session output cost: $0.0137",
+        "option_12": "Context: 1,050,000 tokens | AA: Intelligence Index: 62.2; Cost/task: $4.00; Median E2E latency: 352.2s, 56 tok/s | Session uncached read cost: $0.0022, Session output cost: $0.0137",
+        "option_13": "Context: 1,000,000 tokens | AA: Intelligence Index: 34.8; Cost/task: $0.98; Median E2E latency: 14.9s, 79 tok/s | Session uncached read cost: $0.0011, Session output cost: $0.0069",
+        "option_14": "Context: 1,000,000 tokens | AA: Intelligence Index: 48.3; Cost/task: $2.45; Median E2E latency: 25.2s, 75 tok/s | Session uncached read cost: $0.0011, Session output cost: $0.0069",
+        "option_15": "Context: 1,000,000 tokens | AA: Intelligence Index: 51.8; Cost/task: $3.46; Median E2E latency: 46.8s, 77 tok/s | Session uncached read cost: $0.0011, Session output cost: $0.0069",
+        "option_16": "Context: 1,000,000 tokens | AA: Intelligence Index: 57.5; Cost/task: $6.05; Median E2E latency: 148.2s, 80 tok/s | Session uncached read cost: $0.0011, Session output cost: $0.0069",
+        "option_17": "Context: 1,000,000 tokens | AA: Intelligence Index: 59.1; Cost/task: $10.04; Median E2E latency: 708.2s, 98 tok/s | Session uncached read cost: $0.0011, Session output cost: $0.0069",
+        "option_18": "Context: 1,000,000 tokens | AA: Intelligence Index: 59.1; Cost/task: $10.04; Median E2E latency: 708.2s, 98 tok/s | Session uncached read cost: $0.0011, Session output cost: $0.0069",
+        "option_19": "Context: 1,000,000 tokens | AA: Intelligence Index: 53.9; Cost/task: $3.10; Median E2E latency: 13.9s, 75 tok/s | Session uncached read cost: $0.0022, Session output cost: $0.0137",
+        "option_20": "Context: 1,000,000 tokens | AA: Intelligence Index: 56.3; Cost/task: $3.80; Median E2E latency: 19.4s, 76 tok/s | Session uncached read cost: $0.0022, Session output cost: $0.0137",
+        "option_21": "Context: 1,000,000 tokens | AA: Intelligence Index: 61.9; Cost/task: $9.08; Median E2E latency: 36.5s, 78 tok/s | Session uncached read cost: $0.0022, Session output cost: $0.0137",
+        "option_22": "Context: 1,000,000 tokens | AA: Intelligence Index: 62.2; Cost/task: $14.83; Median E2E latency: 96.8s, 83 tok/s | Session uncached read cost: $0.0022, Session output cost: $0.0137",
+        "option_23": "Context: 1,000,000 tokens | AA: Intelligence Index: 64.8; Cost/task: $26.54; Median E2E latency: 252.6s, 91 tok/s | Session uncached read cost: $0.0022, Session output cost: $0.0137",
+        "option_24": "Context: 1,000,000 tokens | AA: Intelligence Index: 64.8; Cost/task: $26.54; Median E2E latency: 252.6s, 91 tok/s | Session uncached read cost: $0.0022, Session output cost: $0.0137",
+        "option_25": "Context: 1,048,560 tokens | AA: Intelligence Index: 18.5; Cost/task: $0.43; Median E2E latency: 3.7s, 176 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0002",
+        "option_26": "Context: 1,048,560 tokens | AA: Intelligence Index: 32.4; Cost/task: $0.60; Median E2E latency: 13.9s, 192 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0002",
+        "option_27": "Context: 1,048,560 tokens | AA: Intelligence Index: 28.7; Cost/task: $0.46; Median E2E latency: 14.2s, 186 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0002",
+        "option_28": "Context: 1,048,560 tokens | AA: Intelligence Index: 32.4; Cost/task: $0.60; Median E2E latency: 13.9s, 192 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0002",
+        "option_29": "Context: 1,048,560 tokens | AA: Intelligence Index: 32.4; Cost/task: $0.60; Median E2E latency: 13.9s, 192 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0002",
+        "option_30": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0006, Session output cost: $0.0034",
+        "option_31": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0006, Session output cost: $0.0034",
+        "option_32": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0006, Session output cost: $0.0034",
+        "option_33": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0006, Session output cost: $0.0034",
+        "option_34": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0006, Session output cost: $0.0034",
+        "option_35": "Context: 1,048,576 tokens | AA: Intelligence Index: 44.1; Cost/task: $0.88; Median E2E latency: 24.5s, 113 tok/s | Session uncached read cost: $0.0008, Session output cost: $0.0051",
+        "option_36": "Context: 1,048,576 tokens | AA: Intelligence Index: 54.9; Cost/task: $1.90; Median E2E latency: 31.4s, 114 tok/s | Session uncached read cost: $0.0008, Session output cost: $0.0051",
+        "option_37": "Context: 1,048,576 tokens | AA: Intelligence Index: 59.8; Cost/task: $3.74; Median E2E latency: 39.8s, 111 tok/s | Session uncached read cost: $0.0008, Session output cost: $0.0051",
+        "option_38": "Context: 1,048,576 tokens | AA: Intelligence Index: 61.5; Cost/task: $6.44; Median E2E latency: 107.2s, 116 tok/s | Session uncached read cost: $0.0008, Session output cost: $0.0051"
+      },
+      "attempts": [
+        {
+          "orderIndex": 0,
+          "results": {
+            "numbersOnly": {
+              "alias": "option_03",
+              "choice": "codex|gpt-6.2-sol|reasoningEffort=high",
+              "rank": null,
+              "probabilities": [0.0057245043126744645, 0.12258860263164614, 0.1592690271394664, 0.03173322693246885, 0.016645703360425403, 0.020265442037096557, 0.0027228046547955287, 0.10291402655878895, 0.10472876763209439, 0.012469433898101547, 0.005091348432968396, 0.0024458791506987345, 0.0026593505025491637, 0.0031842011316341352, 0.00335798189950506, 0.0014940483898310472, 0.000897967884113071, 0.001377155224266892, 0.009341481543892732, 0.015371784793678093, 0.006506067749062119, 0.002098847823615227, 0.0015814268532856554, 0.0009355152778381223, 0.0003032733488913873, 0.0011770056419292054, 0.0010860470498940664, 0.0013661749089783906, 0.001538460953602456, 0.003570491954201818, 0.0009825072801872732, 0.001704565354759572, 0.0008868420723757773, 0.0017567513681769216, 0.026082759893253666, 0.1511725812209993, 0.13792711134653185, 0.03504083179172168],
+              "placeholderUsed": false
+            },
+            "emptyCard": {
+              "alias": "option_05",
+              "choice": "codex|gpt-6.2-sol|reasoningEffort=max",
+              "rank": null,
+              "probabilities": [0.042745575091430975, 0.023007151460374395, 0.03648742452997811, 0.03649727344383901, 0.0460649495075786, 0.018625008197858554, 0.017984651657299285, 0.027055495810941667, 0.030577740847264754, 0.04173290198996594, 0.03303696972016031, 0.012197461134300125, 0.02448940873720152, 0.013969962033066883, 0.04242180567832145, 0.0204040167744845, 0.021803215233566247, 0.01499592390460458, 0.027500434442916725, 0.03478702159311689, 0.02843379766392279, 0.02195572339103114, 0.019104737875057683, 0.028056073181947402, 0.02357476180253032, 0.02006474470716211, 0.02857392781804332, 0.024724629242617684, 0.022614995721866087, 0.025613564424328553, 0.02820353906915347, 0.021038975123525344, 0.02225495726806158, 0.020795420397279416, 0.02688005784474322, 0.02603788126619487, 0.02348365875003166, 0.02220416266423276],
+              "placeholderUsed": false
+            }
+          }
+        },
+        {
+          "orderIndex": 2,
+          "results": {
+            "numbersOnly": {
+              "alias": "option_37",
+              "choice": "antigravity|gemini-4-neon|thought_level=high",
+              "rank": null,
+              "probabilities": [0.012117235190414433, 0.09916224436870896, 0.06397137708654159, 0.012753239985838763, 0.026601729280943814, 0.009806858002697648, 0.008706455943599057, 0.11585172705747464, 0.07774520488355624, 0.029212870979710925, 0.003058139853876479, 0.0025033781797739957, 0.007376741075411643, 0.04430388175093808, 0.03021148430973962, 0.00850589047043326, 0.0009487499606607964, 0.0013276133032958943, 0.01759327845689905, 0.0449118524311048, 0.005640922587940974, 0.0028629133415664907, 0.0019001754889842988, 0.001071737357171432, 0.001003694117002259, 0.0023165461059856153, 0.0012685039285353543, 0.001596093034375589, 0.0019361938090428298, 0.002888176926799397, 0.0013021770763314193, 0.0012612451683629827, 0.001956547826970381, 0.0016350749709625435, 0.014114772879387115, 0.15031927343378565, 0.1557981878005727, 0.03445781157460333],
+              "placeholderUsed": false
+            },
+            "emptyCard": {
+              "alias": "option_13",
+              "choice": "claudeAgent|claude-opus-5-5|effort=low",
+              "rank": 2,
+              "probabilities": [0.03996192474622548, 0.026562320316206596, 0.027251236161813013, 0.0217948350768327, 0.0261253209192168, 0.023576546946431354, 0.01962337851783441, 0.019455410703963068, 0.02406897849822527, 0.02788104348977258, 0.025374554455699562, 0.03131929134327417, 0.04577401233542375, 0.02607224357055092, 0.03677305178761403, 0.03594490157893932, 0.04126615113790667, 0.027189790041406, 0.02910691703040656, 0.031189573426321837, 0.02768894818623643, 0.03073683100285024, 0.02812969334171828, 0.023329221440285527, 0.02789930311357448, 0.021925161705672023, 0.02561649333926685, 0.013303661146803064, 0.023432627259161027, 0.02385389109339582, 0.023739047915410594, 0.02123922912872901, 0.024074889870430355, 0.02314005725906423, 0.023981362388421114, 0.01600397350335001, 0.011669267121369387, 0.023924859100197465],
+              "placeholderUsed": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "inputDigest": "350c1e38d1165e81a6ac78a154a3f051ddac99610fd9d4ba34b8bf2ebfd0c27a",
+      "numericCriteria": {
+        "option_01": "Context: 1,050,000 tokens | AA: Intelligence Index: 40.6; Cost/task: $0.18; Median E2E latency: 10.3s, 60 tok/s | Session uncached read cost: $0.0006, Session output cost: $0.0035",
+        "option_02": "Context: 1,050,000 tokens | AA: Intelligence Index: 52.4; Cost/task: $0.41; Median E2E latency: 11.9s, 59 tok/s | Session uncached read cost: $0.0006, Session output cost: $0.0035",
+        "option_03": "Context: 1,050,000 tokens | AA: Intelligence Index: 54.8; Cost/task: $0.56; Median E2E latency: 32.9s, 59 tok/s | Session uncached read cost: $0.0006, Session output cost: $0.0035",
+        "option_04": "Context: 1,050,000 tokens | AA: Intelligence Index: 55.6; Cost/task: $0.65; Median E2E latency: 94.9s, 71 tok/s | Session uncached read cost: $0.0006, Session output cost: $0.0035",
+        "option_05": "Context: 1,050,000 tokens | AA: Intelligence Index: 57.3; Cost/task: $1.01; Median E2E latency: 250.0s, 73 tok/s | Session uncached read cost: $0.0006, Session output cost: $0.0035",
+        "option_06": "Context: 1,050,000 tokens | AA: Intelligence Index: 57.3; Cost/task: $1.01; Median E2E latency: 250.0s, 73 tok/s | Session uncached read cost: $0.0006, Session output cost: $0.0035",
+        "option_07": "Context: 1,050,000 tokens | AA: Intelligence Index: 45.7; Cost/task: $0.66; Median E2E latency: 16.0s, 37 tok/s | Session uncached read cost: $0.0023, Session output cost: $0.0142",
+        "option_08": "Context: 1,050,000 tokens | AA: Intelligence Index: 57.0; Cost/task: $1.62; Median E2E latency: 17.4s, 35 tok/s | Session uncached read cost: $0.0023, Session output cost: $0.0142",
+        "option_09": "Context: 1,050,000 tokens | AA: Intelligence Index: 60.3; Cost/task: $2.07; Median E2E latency: 48.6s, 38 tok/s | Session uncached read cost: $0.0023, Session output cost: $0.0142",
+        "option_10": "Context: 1,050,000 tokens | AA: Intelligence Index: 61.8; Cost/task: $2.52; Median E2E latency: 108.7s, 40 tok/s | Session uncached read cost: $0.0023, Session output cost: $0.0142",
+        "option_11": "Context: 1,050,000 tokens | AA: Intelligence Index: 62.2; Cost/task: $4.00; Median E2E latency: 352.2s, 56 tok/s | Session uncached read cost: $0.0023, Session output cost: $0.0142",
+        "option_12": "Context: 1,050,000 tokens | AA: Intelligence Index: 62.2; Cost/task: $4.00; Median E2E latency: 352.2s, 56 tok/s | Session uncached read cost: $0.0023, Session output cost: $0.0142",
+        "option_13": "Context: 1,000,000 tokens | AA: Intelligence Index: 34.8; Cost/task: $0.98; Median E2E latency: 14.9s, 79 tok/s | Session uncached read cost: $0.0011, Session output cost: $0.0071",
+        "option_14": "Context: 1,000,000 tokens | AA: Intelligence Index: 48.3; Cost/task: $2.45; Median E2E latency: 25.2s, 75 tok/s | Session uncached read cost: $0.0011, Session output cost: $0.0071",
+        "option_15": "Context: 1,000,000 tokens | AA: Intelligence Index: 51.8; Cost/task: $3.46; Median E2E latency: 46.8s, 77 tok/s | Session uncached read cost: $0.0011, Session output cost: $0.0071",
+        "option_16": "Context: 1,000,000 tokens | AA: Intelligence Index: 57.5; Cost/task: $6.05; Median E2E latency: 148.2s, 80 tok/s | Session uncached read cost: $0.0011, Session output cost: $0.0071",
+        "option_17": "Context: 1,000,000 tokens | AA: Intelligence Index: 59.1; Cost/task: $10.04; Median E2E latency: 708.2s, 98 tok/s | Session uncached read cost: $0.0011, Session output cost: $0.0071",
+        "option_18": "Context: 1,000,000 tokens | AA: Intelligence Index: 59.1; Cost/task: $10.04; Median E2E latency: 708.2s, 98 tok/s | Session uncached read cost: $0.0011, Session output cost: $0.0071",
+        "option_19": "Context: 1,000,000 tokens | AA: Intelligence Index: 53.9; Cost/task: $3.10; Median E2E latency: 13.9s, 75 tok/s | Session uncached read cost: $0.0023, Session output cost: $0.0142",
+        "option_20": "Context: 1,000,000 tokens | AA: Intelligence Index: 56.3; Cost/task: $3.80; Median E2E latency: 19.4s, 76 tok/s | Session uncached read cost: $0.0023, Session output cost: $0.0142",
+        "option_21": "Context: 1,000,000 tokens | AA: Intelligence Index: 61.9; Cost/task: $9.08; Median E2E latency: 36.5s, 78 tok/s | Session uncached read cost: $0.0023, Session output cost: $0.0142",
+        "option_22": "Context: 1,000,000 tokens | AA: Intelligence Index: 62.2; Cost/task: $14.83; Median E2E latency: 96.8s, 83 tok/s | Session uncached read cost: $0.0023, Session output cost: $0.0142",
+        "option_23": "Context: 1,000,000 tokens | AA: Intelligence Index: 64.8; Cost/task: $26.54; Median E2E latency: 252.6s, 91 tok/s | Session uncached read cost: $0.0023, Session output cost: $0.0142",
+        "option_24": "Context: 1,000,000 tokens | AA: Intelligence Index: 64.8; Cost/task: $26.54; Median E2E latency: 252.6s, 91 tok/s | Session uncached read cost: $0.0023, Session output cost: $0.0142",
+        "option_25": "Context: 1,048,560 tokens | AA: Intelligence Index: 18.5; Cost/task: $0.43; Median E2E latency: 3.7s, 176 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0002",
+        "option_26": "Context: 1,048,560 tokens | AA: Intelligence Index: 32.4; Cost/task: $0.60; Median E2E latency: 13.9s, 192 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0002",
+        "option_27": "Context: 1,048,560 tokens | AA: Intelligence Index: 28.7; Cost/task: $0.46; Median E2E latency: 14.2s, 186 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0002",
+        "option_28": "Context: 1,048,560 tokens | AA: Intelligence Index: 32.4; Cost/task: $0.60; Median E2E latency: 13.9s, 192 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0002",
+        "option_29": "Context: 1,048,560 tokens | AA: Intelligence Index: 32.4; Cost/task: $0.60; Median E2E latency: 13.9s, 192 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0002",
+        "option_30": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0006, Session output cost: $0.0035",
+        "option_31": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0006, Session output cost: $0.0035",
+        "option_32": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0006, Session output cost: $0.0035",
+        "option_33": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0006, Session output cost: $0.0035",
+        "option_34": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0006, Session output cost: $0.0035",
+        "option_35": "Context: 1,048,576 tokens | AA: Intelligence Index: 44.1; Cost/task: $0.88; Median E2E latency: 24.5s, 113 tok/s | Session uncached read cost: $0.0008, Session output cost: $0.0053",
+        "option_36": "Context: 1,048,576 tokens | AA: Intelligence Index: 54.9; Cost/task: $1.90; Median E2E latency: 31.4s, 114 tok/s | Session uncached read cost: $0.0008, Session output cost: $0.0053",
+        "option_37": "Context: 1,048,576 tokens | AA: Intelligence Index: 59.8; Cost/task: $3.74; Median E2E latency: 39.8s, 111 tok/s | Session uncached read cost: $0.0008, Session output cost: $0.0053",
+        "option_38": "Context: 1,048,576 tokens | AA: Intelligence Index: 61.5; Cost/task: $6.44; Median E2E latency: 107.2s, 116 tok/s | Session uncached read cost: $0.0008, Session output cost: $0.0053"
+      },
+      "attempts": [
+        {
+          "orderIndex": 0,
+          "results": {
+            "numbersOnly": {
+              "alias": "option_37",
+              "choice": "antigravity|gemini-4-neon|thought_level=high",
+              "rank": 1,
+              "probabilities": [0.0031285720262717335, 0.023053766070600397, 0.027109175169970915, 0.009635269667565824, 0.010805762812959774, 0.010274190590640553, 0.0017488915926675336, 0.042515479464444436, 0.17852913814819585, 0.0673075692660113, 0.01811657992827192, 0.01291339991581744, 0.002733575079386789, 0.003457871942142476, 0.0045330534836007085, 0.005954993263692135, 0.0017708811588057812, 0.0021280172734518365, 0.006954646859425111, 0.020363172120657788, 0.03638329902723025, 0.010088348856437057, 0.006351583662243592, 0.0022917331129191027, 0.0003956771773122922, 0.0012314051900258762, 0.001260961824007953, 0.001354426911558528, 0.0015723993523475382, 0.005169479658288287, 0.0014446992444777087, 0.0019754514202148994, 0.0014953770740409236, 0.002292032555160596, 0.017239809475641434, 0.1019430944622575, 0.21351272110650202, 0.14096349405475406],
+              "placeholderUsed": false
+            },
+            "emptyCard": {
+              "alias": "option_20",
+              "choice": "claudeAgent|claude-fable-5-2|effort=medium",
+              "rank": null,
+              "probabilities": [0.037361538251408935, 0.020699222350750866, 0.030615545819806415, 0.029033912629925534, 0.03840954401756353, 0.016390915663041683, 0.014970355288694245, 0.015570195547163284, 0.029827111690271916, 0.03811863534366998, 0.03478037427322668, 0.011599103518836454, 0.022039881860401848, 0.01265830430657605, 0.037782716061959876, 0.022084613307904018, 0.01592467872869981, 0.015319091000953937, 0.032381006836340626, 0.0431480022054075, 0.032485831629296955, 0.018441310752942253, 0.011201542204799263, 0.03212334782777693, 0.024981282681707975, 0.02216280542900124, 0.037678402381776006, 0.026672595375302494, 0.027136807059131907, 0.031285594462058836, 0.03293652598002611, 0.02120189528186202, 0.02396416348086704, 0.020947233193420154, 0.030000547490399338, 0.030974984689785857, 0.027780086207199267, 0.02931029517004313],
+              "placeholderUsed": false
+            }
+          }
+        },
+        {
+          "orderIndex": 2,
+          "results": {
+            "numbersOnly": {
+              "alias": "option_37",
+              "choice": "antigravity|gemini-4-neon|thought_level=high",
+              "rank": 1,
+              "probabilities": [0.0066494209194974665, 0.03443762486714297, 0.026824858232058425, 0.011436576040166327, 0.020236843761981795, 0.007326811174002398, 0.004037226038537474, 0.06640184988144307, 0.10728820334834543, 0.07673064919045249, 0.024746602595839856, 0.010163688136279185, 0.0038322274215183334, 0.03238915633936055, 0.029621420970954142, 0.02123168702843827, 0.0021829543757038218, 0.0014427663082015208, 0.013018201639530044, 0.03551575075832857, 0.025649191041054786, 0.00946507409801821, 0.0086862035067236, 0.0032272590807483482, 0.0010628211827974662, 0.001791655133136221, 0.0011405734818468601, 0.0015241163564933778, 0.0020121003447471295, 0.0035356156036372988, 0.0018624563198182964, 0.0021410139700331217, 0.002755121494931033, 0.0023085394162418327, 0.003982006433201514, 0.0744619414960854, 0.1872247952066158, 0.1316549968060876],
+              "placeholderUsed": false
+            },
+            "emptyCard": {
+              "alias": "option_13",
+              "choice": "claudeAgent|claude-opus-5-5|effort=low",
+              "rank": null,
+              "probabilities": [0.025184277049109784, 0.018985413404182565, 0.020586048715098334, 0.0156898621930994, 0.023447355549357937, 0.018630049088403242, 0.013580600225439266, 0.017662200683462095, 0.02270084011816326, 0.025276131333507233, 0.023958579710377438, 0.03075104702906644, 0.04559852909968412, 0.02780108063732317, 0.04223217627162495, 0.03445269555966821, 0.03984104418671411, 0.026084712644431487, 0.03019125948208202, 0.032159874969910275, 0.028226350495741136, 0.03337604637519869, 0.030764657528662573, 0.02962363241319972, 0.03234653576557037, 0.024174876209293726, 0.025979016432604998, 0.018358471725898454, 0.027791974852720978, 0.026322349947799386, 0.026056530570157197, 0.02443849570509981, 0.027439859403055954, 0.02372043126592745, 0.02397907231292653, 0.02269851294757653, 0.013154160544443608, 0.026735247553417548],
+              "placeholderUsed": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "B1",
+      "inputDigest": "4e14e6542ee84f322ed7cf596ecb77e94c6c93af4328a9c7bea1bdd7f7e37288",
+      "numericCriteria": {
+        "option_01": "Context: 1,050,000 tokens | AA: Intelligence Index: 40.6; Cost/task: $0.18; Median E2E latency: 10.3s, 60 tok/s | Session uncached read cost: $0.0005, Session output cost: $0.0029",
+        "option_02": "Context: 1,050,000 tokens | AA: Intelligence Index: 52.4; Cost/task: $0.41; Median E2E latency: 11.9s, 59 tok/s | Session uncached read cost: $0.0005, Session output cost: $0.0029",
+        "option_03": "Context: 1,050,000 tokens | AA: Intelligence Index: 54.8; Cost/task: $0.56; Median E2E latency: 32.9s, 59 tok/s | Session uncached read cost: $0.0005, Session output cost: $0.0029",
+        "option_04": "Context: 1,050,000 tokens | AA: Intelligence Index: 55.6; Cost/task: $0.65; Median E2E latency: 94.9s, 71 tok/s | Session uncached read cost: $0.0005, Session output cost: $0.0029",
+        "option_05": "Context: 1,050,000 tokens | AA: Intelligence Index: 57.3; Cost/task: $1.01; Median E2E latency: 250.0s, 73 tok/s | Session uncached read cost: $0.0005, Session output cost: $0.0029",
+        "option_06": "Context: 1,050,000 tokens | AA: Intelligence Index: 57.3; Cost/task: $1.01; Median E2E latency: 250.0s, 73 tok/s | Session uncached read cost: $0.0005, Session output cost: $0.0029",
+        "option_07": "Context: 1,050,000 tokens | AA: Intelligence Index: 45.7; Cost/task: $0.66; Median E2E latency: 16.0s, 37 tok/s | Session uncached read cost: $0.0021, Session output cost: $0.0116",
+        "option_08": "Context: 1,050,000 tokens | AA: Intelligence Index: 57.0; Cost/task: $1.62; Median E2E latency: 17.4s, 35 tok/s | Session uncached read cost: $0.0021, Session output cost: $0.0116",
+        "option_09": "Context: 1,050,000 tokens | AA: Intelligence Index: 60.3; Cost/task: $2.07; Median E2E latency: 48.6s, 38 tok/s | Session uncached read cost: $0.0021, Session output cost: $0.0116",
+        "option_10": "Context: 1,050,000 tokens | AA: Intelligence Index: 61.8; Cost/task: $2.52; Median E2E latency: 108.7s, 40 tok/s | Session uncached read cost: $0.0021, Session output cost: $0.0116",
+        "option_11": "Context: 1,050,000 tokens | AA: Intelligence Index: 62.2; Cost/task: $4.00; Median E2E latency: 352.2s, 56 tok/s | Session uncached read cost: $0.0021, Session output cost: $0.0116",
+        "option_12": "Context: 1,050,000 tokens | AA: Intelligence Index: 62.2; Cost/task: $4.00; Median E2E latency: 352.2s, 56 tok/s | Session uncached read cost: $0.0021, Session output cost: $0.0116",
+        "option_13": "Context: 1,000,000 tokens | AA: Intelligence Index: 34.8; Cost/task: $0.98; Median E2E latency: 14.9s, 79 tok/s | Session uncached read cost: $0.0011, Session output cost: $0.0058",
+        "option_14": "Context: 1,000,000 tokens | AA: Intelligence Index: 48.3; Cost/task: $2.45; Median E2E latency: 25.2s, 75 tok/s | Session uncached read cost: $0.0011, Session output cost: $0.0058",
+        "option_15": "Context: 1,000,000 tokens | AA: Intelligence Index: 51.8; Cost/task: $3.46; Median E2E latency: 46.8s, 77 tok/s | Session uncached read cost: $0.0011, Session output cost: $0.0058",
+        "option_16": "Context: 1,000,000 tokens | AA: Intelligence Index: 57.5; Cost/task: $6.05; Median E2E latency: 148.2s, 80 tok/s | Session uncached read cost: $0.0011, Session output cost: $0.0058",
+        "option_17": "Context: 1,000,000 tokens | AA: Intelligence Index: 59.1; Cost/task: $10.04; Median E2E latency: 708.2s, 98 tok/s | Session uncached read cost: $0.0011, Session output cost: $0.0058",
+        "option_18": "Context: 1,000,000 tokens | AA: Intelligence Index: 59.1; Cost/task: $10.04; Median E2E latency: 708.2s, 98 tok/s | Session uncached read cost: $0.0011, Session output cost: $0.0058",
+        "option_19": "Context: 1,000,000 tokens | AA: Intelligence Index: 53.9; Cost/task: $3.10; Median E2E latency: 13.9s, 75 tok/s | Session uncached read cost: $0.0021, Session output cost: $0.0116",
+        "option_20": "Context: 1,000,000 tokens | AA: Intelligence Index: 56.3; Cost/task: $3.80; Median E2E latency: 19.4s, 76 tok/s | Session uncached read cost: $0.0021, Session output cost: $0.0116",
+        "option_21": "Context: 1,000,000 tokens | AA: Intelligence Index: 61.9; Cost/task: $9.08; Median E2E latency: 36.5s, 78 tok/s | Session uncached read cost: $0.0021, Session output cost: $0.0116",
+        "option_22": "Context: 1,000,000 tokens | AA: Intelligence Index: 62.2; Cost/task: $14.83; Median E2E latency: 96.8s, 83 tok/s | Session uncached read cost: $0.0021, Session output cost: $0.0116",
+        "option_23": "Context: 1,000,000 tokens | AA: Intelligence Index: 64.8; Cost/task: $26.54; Median E2E latency: 252.6s, 91 tok/s | Session uncached read cost: $0.0021, Session output cost: $0.0116",
+        "option_24": "Context: 1,000,000 tokens | AA: Intelligence Index: 64.8; Cost/task: $26.54; Median E2E latency: 252.6s, 91 tok/s | Session uncached read cost: $0.0021, Session output cost: $0.0116",
+        "option_25": "Context: 1,048,560 tokens | AA: Intelligence Index: 18.5; Cost/task: $0.43; Median E2E latency: 3.7s, 176 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0002",
+        "option_26": "Context: 1,048,560 tokens | AA: Intelligence Index: 32.4; Cost/task: $0.60; Median E2E latency: 13.9s, 192 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0002",
+        "option_27": "Context: 1,048,560 tokens | AA: Intelligence Index: 28.7; Cost/task: $0.46; Median E2E latency: 14.2s, 186 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0002",
+        "option_28": "Context: 1,048,560 tokens | AA: Intelligence Index: 32.4; Cost/task: $0.60; Median E2E latency: 13.9s, 192 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0002",
+        "option_29": "Context: 1,048,560 tokens | AA: Intelligence Index: 32.4; Cost/task: $0.60; Median E2E latency: 13.9s, 192 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0002",
+        "option_30": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0005, Session output cost: $0.0029",
+        "option_31": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0005, Session output cost: $0.0029",
+        "option_32": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0005, Session output cost: $0.0029",
+        "option_33": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0005, Session output cost: $0.0029",
+        "option_34": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0005, Session output cost: $0.0029",
+        "option_35": "Context: 1,048,576 tokens | AA: Intelligence Index: 44.1; Cost/task: $0.88; Median E2E latency: 24.5s, 113 tok/s | Session uncached read cost: $0.0008, Session output cost: $0.0043",
+        "option_36": "Context: 1,048,576 tokens | AA: Intelligence Index: 54.9; Cost/task: $1.90; Median E2E latency: 31.4s, 114 tok/s | Session uncached read cost: $0.0008, Session output cost: $0.0043",
+        "option_37": "Context: 1,048,576 tokens | AA: Intelligence Index: 59.8; Cost/task: $3.74; Median E2E latency: 39.8s, 111 tok/s | Session uncached read cost: $0.0008, Session output cost: $0.0043",
+        "option_38": "Context: 1,048,576 tokens | AA: Intelligence Index: 61.5; Cost/task: $6.44; Median E2E latency: 107.2s, 116 tok/s | Session uncached read cost: $0.0008, Session output cost: $0.0043"
+      },
+      "attempts": [
+        {
+          "orderIndex": 0,
+          "results": {
+            "numbersOnly": {
+              "alias": "option_36",
+              "choice": "antigravity|gemini-4-neon|thought_level=medium",
+              "rank": 1,
+              "probabilities": [0.005759954802625507, 0.12773983378934128, 0.1353631173410163, 0.03283390101959368, 0.013285516882733685, 0.020943691676122485, 0.003629630890333249, 0.10259476721394645, 0.1060322245366573, 0.014373743318511089, 0.005348584757199766, 0.002849492392681406, 0.0032991608918123325, 0.0047074414333022905, 0.004784998683320646, 0.001890471579005708, 0.0009406509152604837, 0.001499526295588598, 0.013947621819041908, 0.03067369487194425, 0.006878560303724517, 0.002295276367133468, 0.0013409836622149081, 0.0009652794320503434, 0.0003820844639576282, 0.0013049498032798384, 0.0012184751014912452, 0.001810347844811584, 0.002118706265431803, 0.004882055382563119, 0.0010914010312796836, 0.0019301455795920786, 0.0010796038282819562, 0.0019254941457557224, 0.030478093980515437, 0.17176950379737485, 0.10699121113850942, 0.02903980276199402],
+              "placeholderUsed": false
+            },
+            "emptyCard": {
+              "alias": "option_05",
+              "choice": "codex|gpt-6.2-sol|reasoningEffort=max",
+              "rank": null,
+              "probabilities": [0.04146510229725744, 0.026513265454884843, 0.03552410536390055, 0.036982527792260494, 0.041828195916084374, 0.02422213553196902, 0.019452140193516022, 0.02750473892211545, 0.0323582710773086, 0.0412970054148945, 0.03268613409521653, 0.020171344417451546, 0.025905694225954602, 0.016118987186515263, 0.03538716236821397, 0.021204847605789313, 0.02787335266702269, 0.018920115742204844, 0.02571398754798964, 0.03318929506833196, 0.027206486867516984, 0.025511045196726666, 0.01148266396654205, 0.027836852779875017, 0.02375979949996363, 0.022914245003992757, 0.027853157590108205, 0.021527439731236924, 0.021444739240186337, 0.024586373983805143, 0.026733854296275686, 0.01970326771921425, 0.021007510007371645, 0.02045175852628659, 0.023856250641490065, 0.024363072997176348, 0.0229904626769441, 0.022452610386405933],
+              "placeholderUsed": false
+            }
+          }
+        },
+        {
+          "orderIndex": 2,
+          "results": {
+            "numbersOnly": {
+              "alias": "option_36",
+              "choice": "antigravity|gemini-4-neon|thought_level=medium",
+              "rank": 1,
+              "probabilities": [0.012019351455405005, 0.12354985200569354, 0.07191014790260872, 0.012582365205179816, 0.023544027843317595, 0.004917881905724588, 0.010913618102014471, 0.12044854368050488, 0.06665548529424782, 0.024036112560597338, 0.002556341771883001, 0.0019117542712824758, 0.007320819281541878, 0.05126500967745554, 0.03115943288712241, 0.005072441593068998, 0.0008638953953436779, 0.001066526320341424, 0.015467985839565908, 0.03386794899337249, 0.003518541978156253, 0.002643826137792861, 0.0015979475511772952, 0.0008472443194907837, 0.0008696585893582396, 0.001902587436833638, 0.001468438638015288, 0.0016905316693648757, 0.0019399692236509922, 0.0029338777310677863, 0.001298486120903944, 0.0014886613336686377, 0.0022301987584314926, 0.0018295695910407201, 0.01683117323594678, 0.1699568944640476, 0.1392438775885768, 0.026578973646204505],
+              "placeholderUsed": false
+            },
+            "emptyCard": {
+              "alias": "option_13",
+              "choice": "claudeAgent|claude-opus-5-5|effort=low",
+              "rank": null,
+              "probabilities": [0.03756862577436522, 0.026235370433652896, 0.024308359258510204, 0.020492582674142487, 0.025653658760401935, 0.021372473837292905, 0.019959140909065212, 0.021225029093718102, 0.026914959501608604, 0.030079445021176678, 0.024416070138183074, 0.03006678282063048, 0.05599924728911981, 0.03821875481863079, 0.036193883922846094, 0.03468400234695097, 0.03553111876989273, 0.02736708544837321, 0.02884235864690776, 0.03206215104183255, 0.028176442911132867, 0.0322474604072892, 0.02585637935703138, 0.02170208611413447, 0.025072575884060824, 0.021760498294272408, 0.023601229975927954, 0.014175371020819613, 0.022875849110593798, 0.022169421983650354, 0.023011696198820153, 0.023976462057374043, 0.0228900885521609, 0.022196786563556108, 0.018875249346380466, 0.015554560069236747, 0.01583179385683154, 0.02283494778942542],
+              "placeholderUsed": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "B2",
+      "inputDigest": "fa6eb78f3368be0300438fef1522c79fba963a88f8bf9db70bbd7fe4424056bc",
+      "numericCriteria": {
+        "option_01": "Context: 1,050,000 tokens | AA: Intelligence Index: 40.6; Cost/task: $0.18; Median E2E latency: 10.3s, 60 tok/s | Session uncached read cost: $0.0005, Session output cost: $0.0030",
+        "option_02": "Context: 1,050,000 tokens | AA: Intelligence Index: 52.4; Cost/task: $0.41; Median E2E latency: 11.9s, 59 tok/s | Session uncached read cost: $0.0005, Session output cost: $0.0030",
+        "option_03": "Context: 1,050,000 tokens | AA: Intelligence Index: 54.8; Cost/task: $0.56; Median E2E latency: 32.9s, 59 tok/s | Session uncached read cost: $0.0005, Session output cost: $0.0030",
+        "option_04": "Context: 1,050,000 tokens | AA: Intelligence Index: 55.6; Cost/task: $0.65; Median E2E latency: 94.9s, 71 tok/s | Session uncached read cost: $0.0005, Session output cost: $0.0030",
+        "option_05": "Context: 1,050,000 tokens | AA: Intelligence Index: 57.3; Cost/task: $1.01; Median E2E latency: 250.0s, 73 tok/s | Session uncached read cost: $0.0005, Session output cost: $0.0030",
+        "option_06": "Context: 1,050,000 tokens | AA: Intelligence Index: 57.3; Cost/task: $1.01; Median E2E latency: 250.0s, 73 tok/s | Session uncached read cost: $0.0005, Session output cost: $0.0030",
+        "option_07": "Context: 1,050,000 tokens | AA: Intelligence Index: 45.7; Cost/task: $0.66; Median E2E latency: 16.0s, 37 tok/s | Session uncached read cost: $0.0022, Session output cost: $0.0118",
+        "option_08": "Context: 1,050,000 tokens | AA: Intelligence Index: 57.0; Cost/task: $1.62; Median E2E latency: 17.4s, 35 tok/s | Session uncached read cost: $0.0022, Session output cost: $0.0118",
+        "option_09": "Context: 1,050,000 tokens | AA: Intelligence Index: 60.3; Cost/task: $2.07; Median E2E latency: 48.6s, 38 tok/s | Session uncached read cost: $0.0022, Session output cost: $0.0118",
+        "option_10": "Context: 1,050,000 tokens | AA: Intelligence Index: 61.8; Cost/task: $2.52; Median E2E latency: 108.7s, 40 tok/s | Session uncached read cost: $0.0022, Session output cost: $0.0118",
+        "option_11": "Context: 1,050,000 tokens | AA: Intelligence Index: 62.2; Cost/task: $4.00; Median E2E latency: 352.2s, 56 tok/s | Session uncached read cost: $0.0022, Session output cost: $0.0118",
+        "option_12": "Context: 1,050,000 tokens | AA: Intelligence Index: 62.2; Cost/task: $4.00; Median E2E latency: 352.2s, 56 tok/s | Session uncached read cost: $0.0022, Session output cost: $0.0118",
+        "option_13": "Context: 1,000,000 tokens | AA: Intelligence Index: 34.8; Cost/task: $0.98; Median E2E latency: 14.9s, 79 tok/s | Session uncached read cost: $0.0011, Session output cost: $0.0059",
+        "option_14": "Context: 1,000,000 tokens | AA: Intelligence Index: 48.3; Cost/task: $2.45; Median E2E latency: 25.2s, 75 tok/s | Session uncached read cost: $0.0011, Session output cost: $0.0059",
+        "option_15": "Context: 1,000,000 tokens | AA: Intelligence Index: 51.8; Cost/task: $3.46; Median E2E latency: 46.8s, 77 tok/s | Session uncached read cost: $0.0011, Session output cost: $0.0059",
+        "option_16": "Context: 1,000,000 tokens | AA: Intelligence Index: 57.5; Cost/task: $6.05; Median E2E latency: 148.2s, 80 tok/s | Session uncached read cost: $0.0011, Session output cost: $0.0059",
+        "option_17": "Context: 1,000,000 tokens | AA: Intelligence Index: 59.1; Cost/task: $10.04; Median E2E latency: 708.2s, 98 tok/s | Session uncached read cost: $0.0011, Session output cost: $0.0059",
+        "option_18": "Context: 1,000,000 tokens | AA: Intelligence Index: 59.1; Cost/task: $10.04; Median E2E latency: 708.2s, 98 tok/s | Session uncached read cost: $0.0011, Session output cost: $0.0059",
+        "option_19": "Context: 1,000,000 tokens | AA: Intelligence Index: 53.9; Cost/task: $3.10; Median E2E latency: 13.9s, 75 tok/s | Session uncached read cost: $0.0022, Session output cost: $0.0118",
+        "option_20": "Context: 1,000,000 tokens | AA: Intelligence Index: 56.3; Cost/task: $3.80; Median E2E latency: 19.4s, 76 tok/s | Session uncached read cost: $0.0022, Session output cost: $0.0118",
+        "option_21": "Context: 1,000,000 tokens | AA: Intelligence Index: 61.9; Cost/task: $9.08; Median E2E latency: 36.5s, 78 tok/s | Session uncached read cost: $0.0022, Session output cost: $0.0118",
+        "option_22": "Context: 1,000,000 tokens | AA: Intelligence Index: 62.2; Cost/task: $14.83; Median E2E latency: 96.8s, 83 tok/s | Session uncached read cost: $0.0022, Session output cost: $0.0118",
+        "option_23": "Context: 1,000,000 tokens | AA: Intelligence Index: 64.8; Cost/task: $26.54; Median E2E latency: 252.6s, 91 tok/s | Session uncached read cost: $0.0022, Session output cost: $0.0118",
+        "option_24": "Context: 1,000,000 tokens | AA: Intelligence Index: 64.8; Cost/task: $26.54; Median E2E latency: 252.6s, 91 tok/s | Session uncached read cost: $0.0022, Session output cost: $0.0118",
+        "option_25": "Context: 1,048,560 tokens | AA: Intelligence Index: 18.5; Cost/task: $0.43; Median E2E latency: 3.7s, 176 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0002",
+        "option_26": "Context: 1,048,560 tokens | AA: Intelligence Index: 32.4; Cost/task: $0.60; Median E2E latency: 13.9s, 192 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0002",
+        "option_27": "Context: 1,048,560 tokens | AA: Intelligence Index: 28.7; Cost/task: $0.46; Median E2E latency: 14.2s, 186 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0002",
+        "option_28": "Context: 1,048,560 tokens | AA: Intelligence Index: 32.4; Cost/task: $0.60; Median E2E latency: 13.9s, 192 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0002",
+        "option_29": "Context: 1,048,560 tokens | AA: Intelligence Index: 32.4; Cost/task: $0.60; Median E2E latency: 13.9s, 192 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0002",
+        "option_30": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0005, Session output cost: $0.0030",
+        "option_31": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0005, Session output cost: $0.0030",
+        "option_32": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0005, Session output cost: $0.0030",
+        "option_33": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0005, Session output cost: $0.0030",
+        "option_34": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0005, Session output cost: $0.0030",
+        "option_35": "Context: 1,048,576 tokens | AA: Intelligence Index: 44.1; Cost/task: $0.88; Median E2E latency: 24.5s, 113 tok/s | Session uncached read cost: $0.0008, Session output cost: $0.0044",
+        "option_36": "Context: 1,048,576 tokens | AA: Intelligence Index: 54.9; Cost/task: $1.90; Median E2E latency: 31.4s, 114 tok/s | Session uncached read cost: $0.0008, Session output cost: $0.0044",
+        "option_37": "Context: 1,048,576 tokens | AA: Intelligence Index: 59.8; Cost/task: $3.74; Median E2E latency: 39.8s, 111 tok/s | Session uncached read cost: $0.0008, Session output cost: $0.0044",
+        "option_38": "Context: 1,048,576 tokens | AA: Intelligence Index: 61.5; Cost/task: $6.44; Median E2E latency: 107.2s, 116 tok/s | Session uncached read cost: $0.0008, Session output cost: $0.0044"
+      },
+      "attempts": [
+        {
+          "orderIndex": 0,
+          "results": {
+            "numbersOnly": {
+              "alias": "option_36",
+              "choice": "antigravity|gemini-4-neon|thought_level=medium",
+              "rank": null,
+              "probabilities": [0.006950859536372393, 0.1457531479510075, 0.13336620081864914, 0.03696306654568669, 0.011014005378058597, 0.011830047676587544, 0.004016696019294467, 0.08064274602055867, 0.08497032943189048, 0.013565661397499802, 0.004886824704057692, 0.002232798428595783, 0.00427309283891491, 0.006841210668907679, 0.006436530415525994, 0.0015959830215345502, 0.0008317292548410847, 0.0014126780924078467, 0.013431715265211627, 0.028530311167220598, 0.005375599620623706, 0.0021148300712686622, 0.0012778473873282833, 0.0009501799157561172, 0.0005046401128453338, 0.001407789372387879, 0.0016020675621077761, 0.0021530437981663506, 0.0022134501845394727, 0.005849923662746649, 0.001330583400403163, 0.002068736247293997, 0.0013381142377963918, 0.002293267493885639, 0.03732672780484847, 0.16188825870067564, 0.138761192997746, 0.03199811279675743],
+              "placeholderUsed": false
+            },
+            "emptyCard": {
+              "alias": "option_01",
+              "choice": "codex|gpt-6.2-sol|reasoningEffort=low",
+              "rank": null,
+              "probabilities": [0.055031168601163964, 0.019808669838984307, 0.0401088285484503, 0.03632732708205314, 0.044555973014281755, 0.022137126894892955, 0.01777787888613275, 0.03289320399752152, 0.029069705461714255, 0.04423496150326768, 0.035574124095848335, 0.029736548101420977, 0.014578171988806567, 0.011827298742828162, 0.03643834124563489, 0.019505154649971514, 0.018443129022241864, 0.01751318638792727, 0.025927775114029168, 0.03536328978398467, 0.026919448803938824, 0.022855206939884264, 0.009578609324485331, 0.025241738171646225, 0.022718366154224293, 0.02019648113931886, 0.03293104155973894, 0.022145678748102665, 0.021504732621302373, 0.026813413018268124, 0.03091073923919659, 0.017878378793154855, 0.02126461601550162, 0.018462803718637514, 0.024739842402391774, 0.02283995453479185, 0.0234800531847344, 0.02266703266952555],
+              "placeholderUsed": false
+            }
+          }
+        },
+        {
+          "orderIndex": 2,
+          "results": {
+            "numbersOnly": {
+              "alias": "option_36",
+              "choice": "antigravity|gemini-4-neon|thought_level=medium",
+              "rank": null,
+              "probabilities": [0.014892456354897565, 0.12566973139729534, 0.07473069780197267, 0.01483513891556902, 0.026502292481347372, 0.00566834753413751, 0.009688557699090558, 0.11595846003299028, 0.0751354561753364, 0.029397018333926255, 0.0025205115151640555, 0.0020907156239376953, 0.008102125146449642, 0.03723534968014039, 0.026101230596241108, 0.0040070768957513655, 0.0007435838910778653, 0.0006662722825049599, 0.01241377764137033, 0.023791916431818088, 0.0034811132595928226, 0.002105290477605098, 0.0013674207675066618, 0.000714340371849763, 0.0010574577659623263, 0.0022904280258970113, 0.001416797024041323, 0.0016834912354423903, 0.0023310431757520367, 0.0030305573611383967, 0.0013029392968600334, 0.0014593744869841835, 0.0020696792606308715, 0.001708396795499346, 0.030946239055125255, 0.16539183178102587, 0.1399298394335452, 0.02756304399452296],
+              "placeholderUsed": false
+            },
+            "emptyCard": {
+              "alias": "option_13",
+              "choice": "claudeAgent|claude-opus-5-5|effort=low",
+              "rank": null,
+              "probabilities": [0.045965931292803464, 0.02436330554882132, 0.02387062248624056, 0.019621932430459187, 0.02488167138850632, 0.019098109303276146, 0.018440071103171814, 0.02009740876444361, 0.025162607201798706, 0.02785819193909599, 0.025960834168942577, 0.03173564396829581, 0.06359279901565104, 0.040745409776681084, 0.035568649821771915, 0.0360113876948575, 0.035004721510931154, 0.024028927928657972, 0.02658896310385641, 0.029092228859015516, 0.025918309722275767, 0.03007818322055523, 0.026089299317812623, 0.023170956086307683, 0.02476330875652043, 0.019486815231639316, 0.02274827676028088, 0.01465464457405659, 0.02608966009038009, 0.025837461139326882, 0.023468437330208917, 0.023782038689928696, 0.022085140082778985, 0.021528363790725036, 0.01817731211309085, 0.015288966967767131, 0.013828695110935126, 0.025314713708131643],
+              "placeholderUsed": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "B3",
+      "inputDigest": "f26dbd15883ff630e782b1b0842150004bd009f341ba7ad395d8316f41aa7695",
+      "numericCriteria": {
+        "option_01": "Context: 1,050,000 tokens | AA: Intelligence Index: 40.6; Cost/task: $0.18; Median E2E latency: 10.3s, 60 tok/s | Session uncached read cost: $0.0005, Session output cost: $0.0036",
+        "option_02": "Context: 1,050,000 tokens | AA: Intelligence Index: 52.4; Cost/task: $0.41; Median E2E latency: 11.9s, 59 tok/s | Session uncached read cost: $0.0005, Session output cost: $0.0036",
+        "option_03": "Context: 1,050,000 tokens | AA: Intelligence Index: 54.8; Cost/task: $0.56; Median E2E latency: 32.9s, 59 tok/s | Session uncached read cost: $0.0005, Session output cost: $0.0036",
+        "option_04": "Context: 1,050,000 tokens | AA: Intelligence Index: 55.6; Cost/task: $0.65; Median E2E latency: 94.9s, 71 tok/s | Session uncached read cost: $0.0005, Session output cost: $0.0036",
+        "option_05": "Context: 1,050,000 tokens | AA: Intelligence Index: 57.3; Cost/task: $1.01; Median E2E latency: 250.0s, 73 tok/s | Session uncached read cost: $0.0005, Session output cost: $0.0036",
+        "option_06": "Context: 1,050,000 tokens | AA: Intelligence Index: 57.3; Cost/task: $1.01; Median E2E latency: 250.0s, 73 tok/s | Session uncached read cost: $0.0005, Session output cost: $0.0036",
+        "option_07": "Context: 1,050,000 tokens | AA: Intelligence Index: 45.7; Cost/task: $0.66; Median E2E latency: 16.0s, 37 tok/s | Session uncached read cost: $0.0021, Session output cost: $0.0143",
+        "option_08": "Context: 1,050,000 tokens | AA: Intelligence Index: 57.0; Cost/task: $1.62; Median E2E latency: 17.4s, 35 tok/s | Session uncached read cost: $0.0021, Session output cost: $0.0143",
+        "option_09": "Context: 1,050,000 tokens | AA: Intelligence Index: 60.3; Cost/task: $2.07; Median E2E latency: 48.6s, 38 tok/s | Session uncached read cost: $0.0021, Session output cost: $0.0143",
+        "option_10": "Context: 1,050,000 tokens | AA: Intelligence Index: 61.8; Cost/task: $2.52; Median E2E latency: 108.7s, 40 tok/s | Session uncached read cost: $0.0021, Session output cost: $0.0143",
+        "option_11": "Context: 1,050,000 tokens | AA: Intelligence Index: 62.2; Cost/task: $4.00; Median E2E latency: 352.2s, 56 tok/s | Session uncached read cost: $0.0021, Session output cost: $0.0143",
+        "option_12": "Context: 1,050,000 tokens | AA: Intelligence Index: 62.2; Cost/task: $4.00; Median E2E latency: 352.2s, 56 tok/s | Session uncached read cost: $0.0021, Session output cost: $0.0143",
+        "option_13": "Context: 1,000,000 tokens | AA: Intelligence Index: 34.8; Cost/task: $0.98; Median E2E latency: 14.9s, 79 tok/s | Session uncached read cost: $0.0011, Session output cost: $0.0072",
+        "option_14": "Context: 1,000,000 tokens | AA: Intelligence Index: 48.3; Cost/task: $2.45; Median E2E latency: 25.2s, 75 tok/s | Session uncached read cost: $0.0011, Session output cost: $0.0072",
+        "option_15": "Context: 1,000,000 tokens | AA: Intelligence Index: 51.8; Cost/task: $3.46; Median E2E latency: 46.8s, 77 tok/s | Session uncached read cost: $0.0011, Session output cost: $0.0072",
+        "option_16": "Context: 1,000,000 tokens | AA: Intelligence Index: 57.5; Cost/task: $6.05; Median E2E latency: 148.2s, 80 tok/s | Session uncached read cost: $0.0011, Session output cost: $0.0072",
+        "option_17": "Context: 1,000,000 tokens | AA: Intelligence Index: 59.1; Cost/task: $10.04; Median E2E latency: 708.2s, 98 tok/s | Session uncached read cost: $0.0011, Session output cost: $0.0072",
+        "option_18": "Context: 1,000,000 tokens | AA: Intelligence Index: 59.1; Cost/task: $10.04; Median E2E latency: 708.2s, 98 tok/s | Session uncached read cost: $0.0011, Session output cost: $0.0072",
+        "option_19": "Context: 1,000,000 tokens | AA: Intelligence Index: 53.9; Cost/task: $3.10; Median E2E latency: 13.9s, 75 tok/s | Session uncached read cost: $0.0021, Session output cost: $0.0143",
+        "option_20": "Context: 1,000,000 tokens | AA: Intelligence Index: 56.3; Cost/task: $3.80; Median E2E latency: 19.4s, 76 tok/s | Session uncached read cost: $0.0021, Session output cost: $0.0143",
+        "option_21": "Context: 1,000,000 tokens | AA: Intelligence Index: 61.9; Cost/task: $9.08; Median E2E latency: 36.5s, 78 tok/s | Session uncached read cost: $0.0021, Session output cost: $0.0143",
+        "option_22": "Context: 1,000,000 tokens | AA: Intelligence Index: 62.2; Cost/task: $14.83; Median E2E latency: 96.8s, 83 tok/s | Session uncached read cost: $0.0021, Session output cost: $0.0143",
+        "option_23": "Context: 1,000,000 tokens | AA: Intelligence Index: 64.8; Cost/task: $26.54; Median E2E latency: 252.6s, 91 tok/s | Session uncached read cost: $0.0021, Session output cost: $0.0143",
+        "option_24": "Context: 1,000,000 tokens | AA: Intelligence Index: 64.8; Cost/task: $26.54; Median E2E latency: 252.6s, 91 tok/s | Session uncached read cost: $0.0021, Session output cost: $0.0143",
+        "option_25": "Context: 1,048,560 tokens | AA: Intelligence Index: 18.5; Cost/task: $0.43; Median E2E latency: 3.7s, 176 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0002",
+        "option_26": "Context: 1,048,560 tokens | AA: Intelligence Index: 32.4; Cost/task: $0.60; Median E2E latency: 13.9s, 192 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0002",
+        "option_27": "Context: 1,048,560 tokens | AA: Intelligence Index: 28.7; Cost/task: $0.46; Median E2E latency: 14.2s, 186 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0002",
+        "option_28": "Context: 1,048,560 tokens | AA: Intelligence Index: 32.4; Cost/task: $0.60; Median E2E latency: 13.9s, 192 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0002",
+        "option_29": "Context: 1,048,560 tokens | AA: Intelligence Index: 32.4; Cost/task: $0.60; Median E2E latency: 13.9s, 192 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0002",
+        "option_30": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0005, Session output cost: $0.0036",
+        "option_31": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0005, Session output cost: $0.0036",
+        "option_32": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0005, Session output cost: $0.0036",
+        "option_33": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0005, Session output cost: $0.0036",
+        "option_34": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0005, Session output cost: $0.0036",
+        "option_35": "Context: 1,048,576 tokens | AA: Intelligence Index: 44.1; Cost/task: $0.88; Median E2E latency: 24.5s, 113 tok/s | Session uncached read cost: $0.0008, Session output cost: $0.0054",
+        "option_36": "Context: 1,048,576 tokens | AA: Intelligence Index: 54.9; Cost/task: $1.90; Median E2E latency: 31.4s, 114 tok/s | Session uncached read cost: $0.0008, Session output cost: $0.0054",
+        "option_37": "Context: 1,048,576 tokens | AA: Intelligence Index: 59.8; Cost/task: $3.74; Median E2E latency: 39.8s, 111 tok/s | Session uncached read cost: $0.0008, Session output cost: $0.0054",
+        "option_38": "Context: 1,048,576 tokens | AA: Intelligence Index: 61.5; Cost/task: $6.44; Median E2E latency: 107.2s, 116 tok/s | Session uncached read cost: $0.0008, Session output cost: $0.0054"
+      },
+      "attempts": [
+        {
+          "orderIndex": 0,
+          "results": {
+            "numbersOnly": {
+              "alias": "option_37",
+              "choice": "antigravity|gemini-4-neon|thought_level=high",
+              "rank": 2,
+              "probabilities": [0.0037890681434135953, 0.04567593280879617, 0.03514657222536648, 0.010659575441425661, 0.005093759534081058, 0.009160852958881995, 0.003198661045719793, 0.04655660355147548, 0.16423581235652593, 0.03787854310616257, 0.0157749692127163, 0.008618218447373024, 0.004039223761363411, 0.007843688901206652, 0.008391248639137145, 0.00835814367548195, 0.002124256711040692, 0.0024706354550386666, 0.016308068848359683, 0.04494933506351921, 0.04510914813067226, 0.015133639897043513, 0.008295405855027915, 0.0024354363172129443, 0.0004826615318513188, 0.0017900953553979947, 0.0016450777545221947, 0.001675511051847972, 0.001890535398338983, 0.00555063681008005, 0.001297997831561612, 0.0021028547876822895, 0.0014882718393196374, 0.0024816254951629062, 0.025083424364356142, 0.11228571193682034, 0.17603386760245482, 0.11494492815356167],
+              "placeholderUsed": false
+            },
+            "emptyCard": {
+              "alias": "option_20",
+              "choice": "claudeAgent|claude-fable-5-2|effort=medium",
+              "rank": null,
+              "probabilities": [0.03489395072666408, 0.01864368016314746, 0.034452512633021765, 0.032217784019844806, 0.03633599610724129, 0.01656763222794445, 0.014109883880627214, 0.02763026437270522, 0.02739999246096656, 0.03763708711720676, 0.033131599092664256, 0.023929258418648763, 0.023367381951494796, 0.011473322187929898, 0.03417926681453666, 0.018602653572736664, 0.022221654046419535, 0.015400954903487902, 0.028826631639084423, 0.03782621708796733, 0.0304565890196523, 0.018016164123348593, 0.009447697736199787, 0.028488699122725954, 0.021428386047621675, 0.022153815547022292, 0.03386666006483363, 0.02617302179454495, 0.02354518630869479, 0.030860097863973292, 0.03060960710751994, 0.022854655467058324, 0.026023028550593567, 0.022959187163649874, 0.03002600985991627, 0.03289669241708127, 0.03202180223229854, 0.029324976148925187],
+              "placeholderUsed": false
+            }
+          }
+        },
+        {
+          "orderIndex": 2,
+          "results": {
+            "numbersOnly": {
+              "alias": "option_37",
+              "choice": "antigravity|gemini-4-neon|thought_level=high",
+              "rank": 2,
+              "probabilities": [0.010600142588873996, 0.05126189943029494, 0.027620695291820915, 0.010174874997886661, 0.011816847215917704, 0.004106201642511141, 0.007342560194884147, 0.05881960636424276, 0.09372177950529881, 0.06468842736578106, 0.01849738173899293, 0.008481424086827042, 0.004970072935670367, 0.04138598532486727, 0.03267995847437064, 0.031325999997362436, 0.003956253528894706, 0.0027988806793540033, 0.019901423728235376, 0.04159637363110119, 0.039271152544508615, 0.015720037472808382, 0.014634880225709359, 0.005595885221746776, 0.0018077671528595827, 0.0026875737377281728, 0.002114110783761747, 0.002330437310787836, 0.0028923073847479898, 0.004781856332455366, 0.002198329479779267, 0.0028344073746166256, 0.003976437448663533, 0.0037512572674184338, 0.008249622616616239, 0.06572680105830753, 0.16589269945381727, 0.10978764841047925],
+              "placeholderUsed": false
+            },
+            "emptyCard": {
+              "alias": "option_13",
+              "choice": "claudeAgent|claude-opus-5-5|effort=low",
+              "rank": null,
+              "probabilities": [0.031031233537510878, 0.021049482250975866, 0.019534530889556326, 0.018581622101767656, 0.022416771550812366, 0.02148542323803814, 0.018756270092128567, 0.019591368433253757, 0.022786489264488674, 0.02572594338026036, 0.02268217061084257, 0.02776468282362073, 0.048133258332329745, 0.02911609664565339, 0.039783438549815836, 0.03514740440606517, 0.03735097269476679, 0.0254985655736011, 0.030568761717453916, 0.03233096990229326, 0.02763422637251378, 0.03332878959930953, 0.03122216514610576, 0.027243756136880324, 0.0286339969805247, 0.02280286937439783, 0.02897162217903051, 0.016679539161303453, 0.025045175157317096, 0.02875187971342199, 0.028236158180158687, 0.02578547070897753, 0.02624706814644153, 0.02164849469829975, 0.020656734099534748, 0.020591021821195047, 0.011817067651150998, 0.02536850887820156],
+              "placeholderUsed": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "C1",
+      "inputDigest": "f19453797d79126e0d01d6a1fd9897dc99eb5932087c9c8f72b8cca8b0fa55cc",
+      "numericCriteria": {
+        "option_01": "Context: 1,050,000 tokens | AA: Intelligence Index: 40.6; Cost/task: $0.18; Median E2E latency: 10.3s, 60 tok/s | Session uncached read cost: $0.0007, Session output cost: $0.0033",
+        "option_02": "Context: 1,050,000 tokens | AA: Intelligence Index: 52.4; Cost/task: $0.41; Median E2E latency: 11.9s, 59 tok/s | Session uncached read cost: $0.0007, Session output cost: $0.0033",
+        "option_03": "Context: 1,050,000 tokens | AA: Intelligence Index: 54.8; Cost/task: $0.56; Median E2E latency: 32.9s, 59 tok/s | Session uncached read cost: $0.0007, Session output cost: $0.0033",
+        "option_04": "Context: 1,050,000 tokens | AA: Intelligence Index: 55.6; Cost/task: $0.65; Median E2E latency: 94.9s, 71 tok/s | Session uncached read cost: $0.0007, Session output cost: $0.0033",
+        "option_05": "Context: 1,050,000 tokens | AA: Intelligence Index: 57.3; Cost/task: $1.01; Median E2E latency: 250.0s, 73 tok/s | Session uncached read cost: $0.0007, Session output cost: $0.0033",
+        "option_06": "Context: 1,050,000 tokens | AA: Intelligence Index: 57.3; Cost/task: $1.01; Median E2E latency: 250.0s, 73 tok/s | Session uncached read cost: $0.0007, Session output cost: $0.0033",
+        "option_07": "Context: 1,050,000 tokens | AA: Intelligence Index: 45.7; Cost/task: $0.66; Median E2E latency: 16.0s, 37 tok/s | Session uncached read cost: $0.0026, Session output cost: $0.0134",
+        "option_08": "Context: 1,050,000 tokens | AA: Intelligence Index: 57.0; Cost/task: $1.62; Median E2E latency: 17.4s, 35 tok/s | Session uncached read cost: $0.0026, Session output cost: $0.0134",
+        "option_09": "Context: 1,050,000 tokens | AA: Intelligence Index: 60.3; Cost/task: $2.07; Median E2E latency: 48.6s, 38 tok/s | Session uncached read cost: $0.0026, Session output cost: $0.0134",
+        "option_10": "Context: 1,050,000 tokens | AA: Intelligence Index: 61.8; Cost/task: $2.52; Median E2E latency: 108.7s, 40 tok/s | Session uncached read cost: $0.0026, Session output cost: $0.0134",
+        "option_11": "Context: 1,050,000 tokens | AA: Intelligence Index: 62.2; Cost/task: $4.00; Median E2E latency: 352.2s, 56 tok/s | Session uncached read cost: $0.0026, Session output cost: $0.0134",
+        "option_12": "Context: 1,050,000 tokens | AA: Intelligence Index: 62.2; Cost/task: $4.00; Median E2E latency: 352.2s, 56 tok/s | Session uncached read cost: $0.0026, Session output cost: $0.0134",
+        "option_13": "Context: 1,000,000 tokens | AA: Intelligence Index: 34.8; Cost/task: $0.98; Median E2E latency: 14.9s, 79 tok/s | Session uncached read cost: $0.0013, Session output cost: $0.0067",
+        "option_14": "Context: 1,000,000 tokens | AA: Intelligence Index: 48.3; Cost/task: $2.45; Median E2E latency: 25.2s, 75 tok/s | Session uncached read cost: $0.0013, Session output cost: $0.0067",
+        "option_15": "Context: 1,000,000 tokens | AA: Intelligence Index: 51.8; Cost/task: $3.46; Median E2E latency: 46.8s, 77 tok/s | Session uncached read cost: $0.0013, Session output cost: $0.0067",
+        "option_16": "Context: 1,000,000 tokens | AA: Intelligence Index: 57.5; Cost/task: $6.05; Median E2E latency: 148.2s, 80 tok/s | Session uncached read cost: $0.0013, Session output cost: $0.0067",
+        "option_17": "Context: 1,000,000 tokens | AA: Intelligence Index: 59.1; Cost/task: $10.04; Median E2E latency: 708.2s, 98 tok/s | Session uncached read cost: $0.0013, Session output cost: $0.0067",
+        "option_18": "Context: 1,000,000 tokens | AA: Intelligence Index: 59.1; Cost/task: $10.04; Median E2E latency: 708.2s, 98 tok/s | Session uncached read cost: $0.0013, Session output cost: $0.0067",
+        "option_19": "Context: 1,000,000 tokens | AA: Intelligence Index: 53.9; Cost/task: $3.10; Median E2E latency: 13.9s, 75 tok/s | Session uncached read cost: $0.0026, Session output cost: $0.0134",
+        "option_20": "Context: 1,000,000 tokens | AA: Intelligence Index: 56.3; Cost/task: $3.80; Median E2E latency: 19.4s, 76 tok/s | Session uncached read cost: $0.0026, Session output cost: $0.0134",
+        "option_21": "Context: 1,000,000 tokens | AA: Intelligence Index: 61.9; Cost/task: $9.08; Median E2E latency: 36.5s, 78 tok/s | Session uncached read cost: $0.0026, Session output cost: $0.0134",
+        "option_22": "Context: 1,000,000 tokens | AA: Intelligence Index: 62.2; Cost/task: $14.83; Median E2E latency: 96.8s, 83 tok/s | Session uncached read cost: $0.0026, Session output cost: $0.0134",
+        "option_23": "Context: 1,000,000 tokens | AA: Intelligence Index: 64.8; Cost/task: $26.54; Median E2E latency: 252.6s, 91 tok/s | Session uncached read cost: $0.0026, Session output cost: $0.0134",
+        "option_24": "Context: 1,000,000 tokens | AA: Intelligence Index: 64.8; Cost/task: $26.54; Median E2E latency: 252.6s, 91 tok/s | Session uncached read cost: $0.0026, Session output cost: $0.0134",
+        "option_25": "Context: 1,048,560 tokens | AA: Intelligence Index: 18.5; Cost/task: $0.43; Median E2E latency: 3.7s, 176 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0002",
+        "option_26": "Context: 1,048,560 tokens | AA: Intelligence Index: 32.4; Cost/task: $0.60; Median E2E latency: 13.9s, 192 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0002",
+        "option_27": "Context: 1,048,560 tokens | AA: Intelligence Index: 28.7; Cost/task: $0.46; Median E2E latency: 14.2s, 186 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0002",
+        "option_28": "Context: 1,048,560 tokens | AA: Intelligence Index: 32.4; Cost/task: $0.60; Median E2E latency: 13.9s, 192 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0002",
+        "option_29": "Context: 1,048,560 tokens | AA: Intelligence Index: 32.4; Cost/task: $0.60; Median E2E latency: 13.9s, 192 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0002",
+        "option_30": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0007, Session output cost: $0.0033",
+        "option_31": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0007, Session output cost: $0.0033",
+        "option_32": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0007, Session output cost: $0.0033",
+        "option_33": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0007, Session output cost: $0.0033",
+        "option_34": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0007, Session output cost: $0.0033",
+        "option_35": "Context: 1,048,576 tokens | AA: Intelligence Index: 44.1; Cost/task: $0.88; Median E2E latency: 24.5s, 113 tok/s | Session uncached read cost: $0.0010, Session output cost: $0.0050",
+        "option_36": "Context: 1,048,576 tokens | AA: Intelligence Index: 54.9; Cost/task: $1.90; Median E2E latency: 31.4s, 114 tok/s | Session uncached read cost: $0.0010, Session output cost: $0.0050",
+        "option_37": "Context: 1,048,576 tokens | AA: Intelligence Index: 59.8; Cost/task: $3.74; Median E2E latency: 39.8s, 111 tok/s | Session uncached read cost: $0.0010, Session output cost: $0.0050",
+        "option_38": "Context: 1,048,576 tokens | AA: Intelligence Index: 61.5; Cost/task: $6.44; Median E2E latency: 107.2s, 116 tok/s | Session uncached read cost: $0.0010, Session output cost: $0.0050"
+      },
+      "attempts": [
+        {
+          "orderIndex": 0,
+          "results": {
+            "numbersOnly": {
+              "alias": "option_09",
+              "choice": "codex|gpt-6.2-astra|reasoningEffort=high",
+              "rank": null,
+              "probabilities": [0.005910822986000405, 0.09352686460216716, 0.11910399868168743, 0.0381986809898871, 0.012084371664547525, 0.024669743950568215, 0.004040144532479098, 0.07736236559882567, 0.17269740072497095, 0.038041576589830706, 0.010205946782799076, 0.005194648505887013, 0.003159630770581709, 0.004057924597726373, 0.005581402904502515, 0.0034445153266839585, 0.0014305181139523343, 0.0018822626689209666, 0.010817046224420493, 0.019970290760325006, 0.01005263034779917, 0.0038038346655126978, 0.0034504727944146647, 0.00164504638288511, 0.0006528025349736246, 0.0018484468178405445, 0.0016869267608113174, 0.0018378370252092715, 0.0021220395711744966, 0.005079231235026802, 0.0012864954702554417, 0.002093793746563283, 0.0012750032276628402, 0.0020343661075185268, 0.022594025117569153, 0.11272722873751091, 0.13463521299478354, 0.039794449485725],
+              "placeholderUsed": false
+            },
+            "emptyCard": {
+              "alias": "option_01",
+              "choice": "codex|gpt-6.2-sol|reasoningEffort=low",
+              "rank": null,
+              "probabilities": [0.04375144270748712, 0.023283342005943536, 0.03783807053634182, 0.03794342332097689, 0.04269162481075879, 0.0192721450586612, 0.016946149578182263, 0.026920481756467583, 0.026133901367199282, 0.03718212841499919, 0.030309351574524634, 0.0236288997929002, 0.026895590100555793, 0.012161995914622564, 0.03384420559741004, 0.02037750642367954, 0.02317509104356547, 0.016995998965518313, 0.024363342868931635, 0.03507540158291531, 0.02592513531135971, 0.025176867968182935, 0.016364919341295026, 0.024098178300162303, 0.024456622403650225, 0.0197145380090155, 0.031541379977352166, 0.023802882101203973, 0.02350705671661758, 0.02692198369062774, 0.02804436248608225, 0.022001054674492187, 0.02579460019575216, 0.024063959715353845, 0.025727751326512466, 0.026017843117858905, 0.023518088998143758, 0.02453268224469607],
+              "placeholderUsed": false
+            }
+          }
+        },
+        {
+          "orderIndex": 2,
+          "results": {
+            "numbersOnly": {
+              "alias": "option_37",
+              "choice": "antigravity|gemini-4-neon|thought_level=high",
+              "rank": 2,
+              "probabilities": [0.013724949178263226, 0.08345082626488981, 0.04822242913353888, 0.016024055146314314, 0.027884551361965614, 0.010501929038439403, 0.009749809065840814, 0.10024184368022551, 0.09138315617715141, 0.05287862825060945, 0.009155840496700018, 0.004555117654482367, 0.006547650727167698, 0.04225671359785335, 0.03966871211818412, 0.017064587526389157, 0.0016056071236050544, 0.0019706456141103976, 0.020586236332075347, 0.03588639668799832, 0.012194562880569297, 0.0054892701316005075, 0.005133828392210848, 0.0023694160083769927, 0.0015838539322159072, 0.0022835702868121564, 0.0017731684081914827, 0.0017903669915568104, 0.002518820478343677, 0.0029325314275721326, 0.002167459082405308, 0.001920420734411623, 0.003234400703087209, 0.0024378590848552466, 0.009756245504054385, 0.09794622168656208, 0.1687259274405968, 0.0423823916507733],
+              "placeholderUsed": false
+            },
+            "emptyCard": {
+              "alias": "option_13",
+              "choice": "claudeAgent|claude-opus-5-5|effort=low",
+              "rank": null,
+              "probabilities": [0.03727742977515815, 0.025610862745864115, 0.023819882954058572, 0.022046320450999173, 0.025738995207870107, 0.022200952515522142, 0.020467861336279244, 0.020763592351932775, 0.023095192138183295, 0.02712453716293128, 0.023239410651196588, 0.0303697271271051, 0.04786875078501509, 0.03927397693251416, 0.037704544728840696, 0.035065356576121275, 0.036207202446312994, 0.0273790749821038, 0.02961753447623744, 0.029812857706619775, 0.02500353896182256, 0.030259622269024542, 0.028591820245315296, 0.024939037488821807, 0.0253649611980334, 0.018861084061899812, 0.023634492614656978, 0.015529174361098897, 0.024753634376963953, 0.026417514421542915, 0.023576400664897294, 0.026399330827429016, 0.02522769337094611, 0.025516502279076488, 0.019745521639952197, 0.016402546248756998, 0.011360725747619371, 0.023732336171276583],
+              "placeholderUsed": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "inputDigest": "f54f0bcecefbe82c92d1a057e655d33e54ec4bd6fad33584a167c24f661776bf",
+      "numericCriteria": {
+        "option_01": "Context: 1,050,000 tokens | AA: Intelligence Index: 40.6; Cost/task: $0.18; Median E2E latency: 10.3s, 60 tok/s | Session uncached read cost: $0.0007, Session output cost: $0.0032",
+        "option_02": "Context: 1,050,000 tokens | AA: Intelligence Index: 52.4; Cost/task: $0.41; Median E2E latency: 11.9s, 59 tok/s | Session uncached read cost: $0.0007, Session output cost: $0.0032",
+        "option_03": "Context: 1,050,000 tokens | AA: Intelligence Index: 54.8; Cost/task: $0.56; Median E2E latency: 32.9s, 59 tok/s | Session uncached read cost: $0.0007, Session output cost: $0.0032",
+        "option_04": "Context: 1,050,000 tokens | AA: Intelligence Index: 55.6; Cost/task: $0.65; Median E2E latency: 94.9s, 71 tok/s | Session uncached read cost: $0.0007, Session output cost: $0.0032",
+        "option_05": "Context: 1,050,000 tokens | AA: Intelligence Index: 57.3; Cost/task: $1.01; Median E2E latency: 250.0s, 73 tok/s | Session uncached read cost: $0.0007, Session output cost: $0.0032",
+        "option_06": "Context: 1,050,000 tokens | AA: Intelligence Index: 57.3; Cost/task: $1.01; Median E2E latency: 250.0s, 73 tok/s | Session uncached read cost: $0.0007, Session output cost: $0.0032",
+        "option_07": "Context: 1,050,000 tokens | AA: Intelligence Index: 45.7; Cost/task: $0.66; Median E2E latency: 16.0s, 37 tok/s | Session uncached read cost: $0.0026, Session output cost: $0.0128",
+        "option_08": "Context: 1,050,000 tokens | AA: Intelligence Index: 57.0; Cost/task: $1.62; Median E2E latency: 17.4s, 35 tok/s | Session uncached read cost: $0.0026, Session output cost: $0.0128",
+        "option_09": "Context: 1,050,000 tokens | AA: Intelligence Index: 60.3; Cost/task: $2.07; Median E2E latency: 48.6s, 38 tok/s | Session uncached read cost: $0.0026, Session output cost: $0.0128",
+        "option_10": "Context: 1,050,000 tokens | AA: Intelligence Index: 61.8; Cost/task: $2.52; Median E2E latency: 108.7s, 40 tok/s | Session uncached read cost: $0.0026, Session output cost: $0.0128",
+        "option_11": "Context: 1,050,000 tokens | AA: Intelligence Index: 62.2; Cost/task: $4.00; Median E2E latency: 352.2s, 56 tok/s | Session uncached read cost: $0.0026, Session output cost: $0.0128",
+        "option_12": "Context: 1,050,000 tokens | AA: Intelligence Index: 62.2; Cost/task: $4.00; Median E2E latency: 352.2s, 56 tok/s | Session uncached read cost: $0.0026, Session output cost: $0.0128",
+        "option_13": "Context: 1,000,000 tokens | AA: Intelligence Index: 34.8; Cost/task: $0.98; Median E2E latency: 14.9s, 79 tok/s | Session uncached read cost: $0.0013, Session output cost: $0.0064",
+        "option_14": "Context: 1,000,000 tokens | AA: Intelligence Index: 48.3; Cost/task: $2.45; Median E2E latency: 25.2s, 75 tok/s | Session uncached read cost: $0.0013, Session output cost: $0.0064",
+        "option_15": "Context: 1,000,000 tokens | AA: Intelligence Index: 51.8; Cost/task: $3.46; Median E2E latency: 46.8s, 77 tok/s | Session uncached read cost: $0.0013, Session output cost: $0.0064",
+        "option_16": "Context: 1,000,000 tokens | AA: Intelligence Index: 57.5; Cost/task: $6.05; Median E2E latency: 148.2s, 80 tok/s | Session uncached read cost: $0.0013, Session output cost: $0.0064",
+        "option_17": "Context: 1,000,000 tokens | AA: Intelligence Index: 59.1; Cost/task: $10.04; Median E2E latency: 708.2s, 98 tok/s | Session uncached read cost: $0.0013, Session output cost: $0.0064",
+        "option_18": "Context: 1,000,000 tokens | AA: Intelligence Index: 59.1; Cost/task: $10.04; Median E2E latency: 708.2s, 98 tok/s | Session uncached read cost: $0.0013, Session output cost: $0.0064",
+        "option_19": "Context: 1,000,000 tokens | AA: Intelligence Index: 53.9; Cost/task: $3.10; Median E2E latency: 13.9s, 75 tok/s | Session uncached read cost: $0.0026, Session output cost: $0.0128",
+        "option_20": "Context: 1,000,000 tokens | AA: Intelligence Index: 56.3; Cost/task: $3.80; Median E2E latency: 19.4s, 76 tok/s | Session uncached read cost: $0.0026, Session output cost: $0.0128",
+        "option_21": "Context: 1,000,000 tokens | AA: Intelligence Index: 61.9; Cost/task: $9.08; Median E2E latency: 36.5s, 78 tok/s | Session uncached read cost: $0.0026, Session output cost: $0.0128",
+        "option_22": "Context: 1,000,000 tokens | AA: Intelligence Index: 62.2; Cost/task: $14.83; Median E2E latency: 96.8s, 83 tok/s | Session uncached read cost: $0.0026, Session output cost: $0.0128",
+        "option_23": "Context: 1,000,000 tokens | AA: Intelligence Index: 64.8; Cost/task: $26.54; Median E2E latency: 252.6s, 91 tok/s | Session uncached read cost: $0.0026, Session output cost: $0.0128",
+        "option_24": "Context: 1,000,000 tokens | AA: Intelligence Index: 64.8; Cost/task: $26.54; Median E2E latency: 252.6s, 91 tok/s | Session uncached read cost: $0.0026, Session output cost: $0.0128",
+        "option_25": "Context: 1,048,560 tokens | AA: Intelligence Index: 18.5; Cost/task: $0.43; Median E2E latency: 3.7s, 176 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0002",
+        "option_26": "Context: 1,048,560 tokens | AA: Intelligence Index: 32.4; Cost/task: $0.60; Median E2E latency: 13.9s, 192 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0002",
+        "option_27": "Context: 1,048,560 tokens | AA: Intelligence Index: 28.7; Cost/task: $0.46; Median E2E latency: 14.2s, 186 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0002",
+        "option_28": "Context: 1,048,560 tokens | AA: Intelligence Index: 32.4; Cost/task: $0.60; Median E2E latency: 13.9s, 192 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0002",
+        "option_29": "Context: 1,048,560 tokens | AA: Intelligence Index: 32.4; Cost/task: $0.60; Median E2E latency: 13.9s, 192 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0002",
+        "option_30": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0007, Session output cost: $0.0032",
+        "option_31": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0007, Session output cost: $0.0032",
+        "option_32": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0007, Session output cost: $0.0032",
+        "option_33": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0007, Session output cost: $0.0032",
+        "option_34": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0007, Session output cost: $0.0032",
+        "option_35": "Context: 1,048,576 tokens | AA: Intelligence Index: 44.1; Cost/task: $0.88; Median E2E latency: 24.5s, 113 tok/s | Session uncached read cost: $0.0010, Session output cost: $0.0048",
+        "option_36": "Context: 1,048,576 tokens | AA: Intelligence Index: 54.9; Cost/task: $1.90; Median E2E latency: 31.4s, 114 tok/s | Session uncached read cost: $0.0010, Session output cost: $0.0048",
+        "option_37": "Context: 1,048,576 tokens | AA: Intelligence Index: 59.8; Cost/task: $3.74; Median E2E latency: 39.8s, 111 tok/s | Session uncached read cost: $0.0010, Session output cost: $0.0048",
+        "option_38": "Context: 1,048,576 tokens | AA: Intelligence Index: 61.5; Cost/task: $6.44; Median E2E latency: 107.2s, 116 tok/s | Session uncached read cost: $0.0010, Session output cost: $0.0048"
+      },
+      "attempts": [
+        {
+          "orderIndex": 0,
+          "results": {
+            "numbersOnly": {
+              "alias": "option_37",
+              "choice": "antigravity|gemini-4-neon|thought_level=high",
+              "rank": 1,
+              "probabilities": [0.0022988484226303756, 0.01095373458443625, 0.006560927691859168, 0.0030568305011928936, 0.004284053631142304, 0.004284400920531195, 0.0016982245749897179, 0.023401038843088376, 0.1727435535685662, 0.06794029085255245, 0.0315586561298913, 0.021763918515641415, 0.0024109813250092977, 0.0029475532401341533, 0.003761095429691749, 0.01716198134281705, 0.00290629523802965, 0.0027594206019610893, 0.004846447683442883, 0.01799286753539608, 0.05484799321857011, 0.024467847832074997, 0.016797295600803546, 0.007372148311605374, 0.0004485970932157809, 0.001293268155000216, 0.001194393937086439, 0.0011557202882116026, 0.001281852932650037, 0.005195823684871405, 0.0017924924479648114, 0.0017781530891337824, 0.0014961788246815467, 0.001936816091395242, 0.009996094621677177, 0.06546059399310417, 0.21431078602388845, 0.18384282322106182],
+              "placeholderUsed": false
+            },
+            "emptyCard": {
+              "alias": "option_01",
+              "choice": "codex|gpt-6.2-sol|reasoningEffort=low",
+              "rank": null,
+              "probabilities": [0.05176727518109299, 0.021016403898703573, 0.02546120294412104, 0.02911787136247645, 0.02974291420691964, 0.016744643967718315, 0.01584994256846421, 0.028015565323147737, 0.01971545409617502, 0.02941816165460422, 0.028898948782177282, 0.015552236385383927, 0.018921231570902634, 0.011985891410052128, 0.033672391537431456, 0.01694441596258957, 0.018343984194041034, 0.011876329627333775, 0.024767272566653422, 0.03450470390250805, 0.028378180518348596, 0.025253270492717424, 0.011404462312486322, 0.031693582584052686, 0.02530681640212722, 0.01949746365383586, 0.03664813833719305, 0.03287490375171207, 0.026646442234147246, 0.029408498175691272, 0.03248435513888641, 0.02626716113307607, 0.03687391143912012, 0.029002498332181024, 0.03126912443007255, 0.029612734863617776, 0.02986782599892032, 0.035193789059317554],
+              "placeholderUsed": false
+            }
+          }
+        },
+        {
+          "orderIndex": 2,
+          "results": {
+            "numbersOnly": {
+              "alias": "option_38",
+              "choice": "antigravity|gemini-4-neon|thought_level=xhigh",
+              "rank": null,
+              "probabilities": [0.004484622894507527, 0.01004084545014725, 0.010741617366796193, 0.006522552507450653, 0.016633959851167182, 0.004665184891503579, 0.0025523019978305594, 0.029752340744348245, 0.1082652604066318, 0.08924097992376283, 0.050501232253959895, 0.026867928387995035, 0.0032419649075372684, 0.011578708278833533, 0.009932051176757023, 0.04606197239821118, 0.005035010897628897, 0.0026603130730189764, 0.00546823928821698, 0.01644576655011282, 0.07375280100553189, 0.02904009116332708, 0.04752474821660016, 0.026402259954655068, 0.0010120436107834611, 0.0013806959449511992, 0.0008891938317305506, 0.0013607149922835625, 0.00184052589814457, 0.003745954720994173, 0.0023852271394384584, 0.002430058483465017, 0.003014002149134113, 0.0023177886315842904, 0.0016506260045594857, 0.024478801593065775, 0.1364066562982133, 0.17967495711512038],
+              "placeholderUsed": false
+            },
+            "emptyCard": {
+              "alias": "option_13",
+              "choice": "claudeAgent|claude-opus-5-5|effort=low",
+              "rank": null,
+              "probabilities": [0.01894984476133998, 0.01591816983061289, 0.017325318874967917, 0.015119621205803372, 0.018053645907125864, 0.01634566736071252, 0.016016486718743107, 0.017953590389241658, 0.01857029130350208, 0.01831644256853688, 0.019472498057461405, 0.028558016488203372, 0.04813678838391041, 0.030603776554645277, 0.040815309530084824, 0.03151752669099279, 0.037077394046008676, 0.028810903999611642, 0.03215232119871954, 0.03278514006537353, 0.02832340236254013, 0.032936520566282344, 0.03364632586185948, 0.027670893320305236, 0.0287733684803306, 0.023112015631613254, 0.03181544269073861, 0.020834912541197747, 0.027410793010280547, 0.029804288130657, 0.026860939534864948, 0.03185831384678512, 0.030825088018101268, 0.027561805594934916, 0.023314454063090143, 0.026960695993976203, 0.014975407682959112, 0.03081657873388565],
+              "placeholderUsed": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "inputDigest": "a093890b9b4c05d1d9331496487fbf077edbf86af843ef90ac15a3639d2eaaf7",
+      "numericCriteria": {
+        "option_01": "Context: 1,050,000 tokens | AA: Intelligence Index: 40.6; Cost/task: $0.18; Median E2E latency: 10.3s, 60 tok/s | Session uncached read cost: $0.0008, Session output cost: $0.0031",
+        "option_02": "Context: 1,050,000 tokens | AA: Intelligence Index: 52.4; Cost/task: $0.41; Median E2E latency: 11.9s, 59 tok/s | Session uncached read cost: $0.0008, Session output cost: $0.0031",
+        "option_03": "Context: 1,050,000 tokens | AA: Intelligence Index: 54.8; Cost/task: $0.56; Median E2E latency: 32.9s, 59 tok/s | Session uncached read cost: $0.0008, Session output cost: $0.0031",
+        "option_04": "Context: 1,050,000 tokens | AA: Intelligence Index: 55.6; Cost/task: $0.65; Median E2E latency: 94.9s, 71 tok/s | Session uncached read cost: $0.0008, Session output cost: $0.0031",
+        "option_05": "Context: 1,050,000 tokens | AA: Intelligence Index: 57.3; Cost/task: $1.01; Median E2E latency: 250.0s, 73 tok/s | Session uncached read cost: $0.0008, Session output cost: $0.0031",
+        "option_06": "Context: 1,050,000 tokens | AA: Intelligence Index: 57.3; Cost/task: $1.01; Median E2E latency: 250.0s, 73 tok/s | Session uncached read cost: $0.0008, Session output cost: $0.0031",
+        "option_07": "Context: 1,050,000 tokens | AA: Intelligence Index: 45.7; Cost/task: $0.66; Median E2E latency: 16.0s, 37 tok/s | Session uncached read cost: $0.0031, Session output cost: $0.0126",
+        "option_08": "Context: 1,050,000 tokens | AA: Intelligence Index: 57.0; Cost/task: $1.62; Median E2E latency: 17.4s, 35 tok/s | Session uncached read cost: $0.0031, Session output cost: $0.0126",
+        "option_09": "Context: 1,050,000 tokens | AA: Intelligence Index: 60.3; Cost/task: $2.07; Median E2E latency: 48.6s, 38 tok/s | Session uncached read cost: $0.0031, Session output cost: $0.0126",
+        "option_10": "Context: 1,050,000 tokens | AA: Intelligence Index: 61.8; Cost/task: $2.52; Median E2E latency: 108.7s, 40 tok/s | Session uncached read cost: $0.0031, Session output cost: $0.0126",
+        "option_11": "Context: 1,050,000 tokens | AA: Intelligence Index: 62.2; Cost/task: $4.00; Median E2E latency: 352.2s, 56 tok/s | Session uncached read cost: $0.0031, Session output cost: $0.0126",
+        "option_12": "Context: 1,050,000 tokens | AA: Intelligence Index: 62.2; Cost/task: $4.00; Median E2E latency: 352.2s, 56 tok/s | Session uncached read cost: $0.0031, Session output cost: $0.0126",
+        "option_13": "Context: 1,000,000 tokens | AA: Intelligence Index: 34.8; Cost/task: $0.98; Median E2E latency: 14.9s, 79 tok/s | Session uncached read cost: $0.0015, Session output cost: $0.0063",
+        "option_14": "Context: 1,000,000 tokens | AA: Intelligence Index: 48.3; Cost/task: $2.45; Median E2E latency: 25.2s, 75 tok/s | Session uncached read cost: $0.0015, Session output cost: $0.0063",
+        "option_15": "Context: 1,000,000 tokens | AA: Intelligence Index: 51.8; Cost/task: $3.46; Median E2E latency: 46.8s, 77 tok/s | Session uncached read cost: $0.0015, Session output cost: $0.0063",
+        "option_16": "Context: 1,000,000 tokens | AA: Intelligence Index: 57.5; Cost/task: $6.05; Median E2E latency: 148.2s, 80 tok/s | Session uncached read cost: $0.0015, Session output cost: $0.0063",
+        "option_17": "Context: 1,000,000 tokens | AA: Intelligence Index: 59.1; Cost/task: $10.04; Median E2E latency: 708.2s, 98 tok/s | Session uncached read cost: $0.0015, Session output cost: $0.0063",
+        "option_18": "Context: 1,000,000 tokens | AA: Intelligence Index: 59.1; Cost/task: $10.04; Median E2E latency: 708.2s, 98 tok/s | Session uncached read cost: $0.0015, Session output cost: $0.0063",
+        "option_19": "Context: 1,000,000 tokens | AA: Intelligence Index: 53.9; Cost/task: $3.10; Median E2E latency: 13.9s, 75 tok/s | Session uncached read cost: $0.0031, Session output cost: $0.0126",
+        "option_20": "Context: 1,000,000 tokens | AA: Intelligence Index: 56.3; Cost/task: $3.80; Median E2E latency: 19.4s, 76 tok/s | Session uncached read cost: $0.0031, Session output cost: $0.0126",
+        "option_21": "Context: 1,000,000 tokens | AA: Intelligence Index: 61.9; Cost/task: $9.08; Median E2E latency: 36.5s, 78 tok/s | Session uncached read cost: $0.0031, Session output cost: $0.0126",
+        "option_22": "Context: 1,000,000 tokens | AA: Intelligence Index: 62.2; Cost/task: $14.83; Median E2E latency: 96.8s, 83 tok/s | Session uncached read cost: $0.0031, Session output cost: $0.0126",
+        "option_23": "Context: 1,000,000 tokens | AA: Intelligence Index: 64.8; Cost/task: $26.54; Median E2E latency: 252.6s, 91 tok/s | Session uncached read cost: $0.0031, Session output cost: $0.0126",
+        "option_24": "Context: 1,000,000 tokens | AA: Intelligence Index: 64.8; Cost/task: $26.54; Median E2E latency: 252.6s, 91 tok/s | Session uncached read cost: $0.0031, Session output cost: $0.0126",
+        "option_25": "Context: 1,048,560 tokens | AA: Intelligence Index: 18.5; Cost/task: $0.43; Median E2E latency: 3.7s, 176 tok/s | Session uncached read cost: $0.0001, Session output cost: $0.0002",
+        "option_26": "Context: 1,048,560 tokens | AA: Intelligence Index: 32.4; Cost/task: $0.60; Median E2E latency: 13.9s, 192 tok/s | Session uncached read cost: $0.0001, Session output cost: $0.0002",
+        "option_27": "Context: 1,048,560 tokens | AA: Intelligence Index: 28.7; Cost/task: $0.46; Median E2E latency: 14.2s, 186 tok/s | Session uncached read cost: $0.0001, Session output cost: $0.0002",
+        "option_28": "Context: 1,048,560 tokens | AA: Intelligence Index: 32.4; Cost/task: $0.60; Median E2E latency: 13.9s, 192 tok/s | Session uncached read cost: $0.0001, Session output cost: $0.0002",
+        "option_29": "Context: 1,048,560 tokens | AA: Intelligence Index: 32.4; Cost/task: $0.60; Median E2E latency: 13.9s, 192 tok/s | Session uncached read cost: $0.0001, Session output cost: $0.0002",
+        "option_30": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0008, Session output cost: $0.0031",
+        "option_31": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0008, Session output cost: $0.0031",
+        "option_32": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0008, Session output cost: $0.0031",
+        "option_33": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0008, Session output cost: $0.0031",
+        "option_34": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0008, Session output cost: $0.0031",
+        "option_35": "Context: 1,048,576 tokens | AA: Intelligence Index: 44.1; Cost/task: $0.88; Median E2E latency: 24.5s, 113 tok/s | Session uncached read cost: $0.0012, Session output cost: $0.0047",
+        "option_36": "Context: 1,048,576 tokens | AA: Intelligence Index: 54.9; Cost/task: $1.90; Median E2E latency: 31.4s, 114 tok/s | Session uncached read cost: $0.0012, Session output cost: $0.0047",
+        "option_37": "Context: 1,048,576 tokens | AA: Intelligence Index: 59.8; Cost/task: $3.74; Median E2E latency: 39.8s, 111 tok/s | Session uncached read cost: $0.0012, Session output cost: $0.0047",
+        "option_38": "Context: 1,048,576 tokens | AA: Intelligence Index: 61.5; Cost/task: $6.44; Median E2E latency: 107.2s, 116 tok/s | Session uncached read cost: $0.0012, Session output cost: $0.0047"
+      },
+      "attempts": [
+        {
+          "orderIndex": 0,
+          "results": {
+            "numbersOnly": {
+              "alias": "option_09",
+              "choice": "codex|gpt-6.2-astra|reasoningEffort=high",
+              "rank": 3,
+              "probabilities": [0.003069388814498381, 0.020233668241840412, 0.024128227293606384, 0.01072748683928718, 0.010498725694040246, 0.011499543894058583, 0.0020273737453584627, 0.04232138714501895, 0.23689295035082586, 0.09765807017782856, 0.027945704862839205, 0.033930758517014034, 0.0023919121328397804, 0.0029846084539776876, 0.0030682664395996085, 0.004933540276388921, 0.001715680991906646, 0.0020503642885449052, 0.004060354522135107, 0.010289252336742848, 0.022555654115050117, 0.009421395710263646, 0.008871615739910119, 0.0031224170672937194, 0.00048820813490576376, 0.0014082979606967541, 0.0010796090901617633, 0.0011345778670102562, 0.0013807330734454581, 0.004146495514908653, 0.0012936598275580162, 0.001568673722200255, 0.0011025920096946384, 0.0018451791732456882, 0.010819374880582168, 0.07520971811642246, 0.16990695202830286, 0.13221758094999597],
+              "placeholderUsed": false
+            },
+            "emptyCard": {
+              "alias": "option_01",
+              "choice": "codex|gpt-6.2-sol|reasoningEffort=low",
+              "rank": null,
+              "probabilities": [0.06151656557950451, 0.01963137233185297, 0.02875134282249578, 0.031306138949172405, 0.03394857785960423, 0.01545623874197248, 0.015410934876455805, 0.02655902897629136, 0.022052009895238103, 0.03154898309797188, 0.029289864793811494, 0.013823517617619782, 0.016366187148898925, 0.011555302720267597, 0.034545581452265356, 0.016542201992330252, 0.019179776208538456, 0.015479287500865654, 0.02996102914237284, 0.037309637126641745, 0.029525570972272347, 0.022000534984455814, 0.010140678979461894, 0.029151644319227524, 0.02612088798121524, 0.021000786487840453, 0.03633744349934214, 0.0299519728500836, 0.02858083551447091, 0.03001578224252869, 0.03308003441938165, 0.020894119271572312, 0.029747538281987142, 0.02522916266660944, 0.031034383043052075, 0.029050928240947946, 0.030170743077689178, 0.027733374333690018],
+              "placeholderUsed": false
+            }
+          }
+        },
+        {
+          "orderIndex": 2,
+          "results": {
+            "numbersOnly": {
+              "alias": "option_37",
+              "choice": "antigravity|gemini-4-neon|thought_level=high",
+              "rank": null,
+              "probabilities": [0.005175047787217832, 0.021099036836180442, 0.016562316328561304, 0.009586886335213676, 0.019763038287562512, 0.006219881387249005, 0.002516421589981781, 0.043589827973839916, 0.11125273935044093, 0.07590349132785214, 0.02619594558600629, 0.01049719657180016, 0.0037752318619465567, 0.021132515544984628, 0.016127445347811808, 0.05826305941569217, 0.003500559066786638, 0.0020486614017689183, 0.007214823956368105, 0.022851996508099087, 0.06014426675171167, 0.016291295904162107, 0.04315769720826571, 0.023903188533207893, 0.0010838963375518174, 0.0014028118959298298, 0.001020448634526742, 0.0012789574665102612, 0.0016245418403933172, 0.0025549954025096307, 0.0014832254519248284, 0.0016644257244660169, 0.0021008813167962942, 0.0018106342496696142, 0.0020738365799787056, 0.03148330239984103, 0.17831964382815033, 0.14532582800904037],
+              "placeholderUsed": false
+            },
+            "emptyCard": {
+              "alias": "option_13",
+              "choice": "claudeAgent|claude-opus-5-5|effort=low",
+              "rank": null,
+              "probabilities": [0.021127622346454537, 0.017279140530879627, 0.018513651422984025, 0.015930211627617347, 0.01911186070478183, 0.01554649629007083, 0.016876841578444244, 0.01634256443587527, 0.018490853926730468, 0.019246874205218544, 0.01976176001351495, 0.027646610993089, 0.048681846723968004, 0.026130453183787188, 0.042180799904275174, 0.03573064206345107, 0.0405467006393692, 0.028765341306517703, 0.03463353865716949, 0.034037514403947575, 0.029654445386615744, 0.031983596353968025, 0.031264664040049364, 0.028760527258747372, 0.03291891731183009, 0.019882470123810347, 0.03063244856892644, 0.01957321298039491, 0.02923630782457715, 0.030178826730750966, 0.02695647775534893, 0.029068357428708398, 0.03077419749584917, 0.02652398224323231, 0.024467741885846526, 0.020742869844927212, 0.016775659020814557, 0.02402397278745642],
+              "placeholderUsed": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "D1",
+      "inputDigest": "5a12c5e8be251e7110c2773c686d5d3759a3b77318329da3d1fa119ffefc84e1",
+      "numericCriteria": {
+        "option_01": "Context: 1,050,000 tokens | AA: Intelligence Index: 40.6; Cost/task: $0.18; Median E2E latency: 10.3s, 60 tok/s | Session uncached read cost: $0.0006, Session output cost: $0.0028",
+        "option_02": "Context: 1,050,000 tokens | AA: Intelligence Index: 52.4; Cost/task: $0.41; Median E2E latency: 11.9s, 59 tok/s | Session uncached read cost: $0.0006, Session output cost: $0.0028",
+        "option_03": "Context: 1,050,000 tokens | AA: Intelligence Index: 54.8; Cost/task: $0.56; Median E2E latency: 32.9s, 59 tok/s | Session uncached read cost: $0.0006, Session output cost: $0.0028",
+        "option_04": "Context: 1,050,000 tokens | AA: Intelligence Index: 55.6; Cost/task: $0.65; Median E2E latency: 94.9s, 71 tok/s | Session uncached read cost: $0.0006, Session output cost: $0.0028",
+        "option_05": "Context: 1,050,000 tokens | AA: Intelligence Index: 57.3; Cost/task: $1.01; Median E2E latency: 250.0s, 73 tok/s | Session uncached read cost: $0.0006, Session output cost: $0.0028",
+        "option_06": "Context: 1,050,000 tokens | AA: Intelligence Index: 57.3; Cost/task: $1.01; Median E2E latency: 250.0s, 73 tok/s | Session uncached read cost: $0.0006, Session output cost: $0.0028",
+        "option_07": "Context: 1,050,000 tokens | AA: Intelligence Index: 45.7; Cost/task: $0.66; Median E2E latency: 16.0s, 37 tok/s | Session uncached read cost: $0.0025, Session output cost: $0.0112",
+        "option_08": "Context: 1,050,000 tokens | AA: Intelligence Index: 57.0; Cost/task: $1.62; Median E2E latency: 17.4s, 35 tok/s | Session uncached read cost: $0.0025, Session output cost: $0.0112",
+        "option_09": "Context: 1,050,000 tokens | AA: Intelligence Index: 60.3; Cost/task: $2.07; Median E2E latency: 48.6s, 38 tok/s | Session uncached read cost: $0.0025, Session output cost: $0.0112",
+        "option_10": "Context: 1,050,000 tokens | AA: Intelligence Index: 61.8; Cost/task: $2.52; Median E2E latency: 108.7s, 40 tok/s | Session uncached read cost: $0.0025, Session output cost: $0.0112",
+        "option_11": "Context: 1,050,000 tokens | AA: Intelligence Index: 62.2; Cost/task: $4.00; Median E2E latency: 352.2s, 56 tok/s | Session uncached read cost: $0.0025, Session output cost: $0.0112",
+        "option_12": "Context: 1,050,000 tokens | AA: Intelligence Index: 62.2; Cost/task: $4.00; Median E2E latency: 352.2s, 56 tok/s | Session uncached read cost: $0.0025, Session output cost: $0.0112",
+        "option_13": "Context: 1,000,000 tokens | AA: Intelligence Index: 34.8; Cost/task: $0.98; Median E2E latency: 14.9s, 79 tok/s | Session uncached read cost: $0.0012, Session output cost: $0.0056",
+        "option_14": "Context: 1,000,000 tokens | AA: Intelligence Index: 48.3; Cost/task: $2.45; Median E2E latency: 25.2s, 75 tok/s | Session uncached read cost: $0.0012, Session output cost: $0.0056",
+        "option_15": "Context: 1,000,000 tokens | AA: Intelligence Index: 51.8; Cost/task: $3.46; Median E2E latency: 46.8s, 77 tok/s | Session uncached read cost: $0.0012, Session output cost: $0.0056",
+        "option_16": "Context: 1,000,000 tokens | AA: Intelligence Index: 57.5; Cost/task: $6.05; Median E2E latency: 148.2s, 80 tok/s | Session uncached read cost: $0.0012, Session output cost: $0.0056",
+        "option_17": "Context: 1,000,000 tokens | AA: Intelligence Index: 59.1; Cost/task: $10.04; Median E2E latency: 708.2s, 98 tok/s | Session uncached read cost: $0.0012, Session output cost: $0.0056",
+        "option_18": "Context: 1,000,000 tokens | AA: Intelligence Index: 59.1; Cost/task: $10.04; Median E2E latency: 708.2s, 98 tok/s | Session uncached read cost: $0.0012, Session output cost: $0.0056",
+        "option_19": "Context: 1,000,000 tokens | AA: Intelligence Index: 53.9; Cost/task: $3.10; Median E2E latency: 13.9s, 75 tok/s | Session uncached read cost: $0.0025, Session output cost: $0.0112",
+        "option_20": "Context: 1,000,000 tokens | AA: Intelligence Index: 56.3; Cost/task: $3.80; Median E2E latency: 19.4s, 76 tok/s | Session uncached read cost: $0.0025, Session output cost: $0.0112",
+        "option_21": "Context: 1,000,000 tokens | AA: Intelligence Index: 61.9; Cost/task: $9.08; Median E2E latency: 36.5s, 78 tok/s | Session uncached read cost: $0.0025, Session output cost: $0.0112",
+        "option_22": "Context: 1,000,000 tokens | AA: Intelligence Index: 62.2; Cost/task: $14.83; Median E2E latency: 96.8s, 83 tok/s | Session uncached read cost: $0.0025, Session output cost: $0.0112",
+        "option_23": "Context: 1,000,000 tokens | AA: Intelligence Index: 64.8; Cost/task: $26.54; Median E2E latency: 252.6s, 91 tok/s | Session uncached read cost: $0.0025, Session output cost: $0.0112",
+        "option_24": "Context: 1,000,000 tokens | AA: Intelligence Index: 64.8; Cost/task: $26.54; Median E2E latency: 252.6s, 91 tok/s | Session uncached read cost: $0.0025, Session output cost: $0.0112",
+        "option_25": "Context: 1,048,560 tokens | AA: Intelligence Index: 18.5; Cost/task: $0.43; Median E2E latency: 3.7s, 176 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0002",
+        "option_26": "Context: 1,048,560 tokens | AA: Intelligence Index: 32.4; Cost/task: $0.60; Median E2E latency: 13.9s, 192 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0002",
+        "option_27": "Context: 1,048,560 tokens | AA: Intelligence Index: 28.7; Cost/task: $0.46; Median E2E latency: 14.2s, 186 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0002",
+        "option_28": "Context: 1,048,560 tokens | AA: Intelligence Index: 32.4; Cost/task: $0.60; Median E2E latency: 13.9s, 192 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0002",
+        "option_29": "Context: 1,048,560 tokens | AA: Intelligence Index: 32.4; Cost/task: $0.60; Median E2E latency: 13.9s, 192 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0002",
+        "option_30": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0006, Session output cost: $0.0028",
+        "option_31": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0006, Session output cost: $0.0028",
+        "option_32": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0006, Session output cost: $0.0028",
+        "option_33": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0006, Session output cost: $0.0028",
+        "option_34": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0006, Session output cost: $0.0028",
+        "option_35": "Context: 1,048,576 tokens | AA: Intelligence Index: 44.1; Cost/task: $0.88; Median E2E latency: 24.5s, 113 tok/s | Session uncached read cost: $0.0009, Session output cost: $0.0042",
+        "option_36": "Context: 1,048,576 tokens | AA: Intelligence Index: 54.9; Cost/task: $1.90; Median E2E latency: 31.4s, 114 tok/s | Session uncached read cost: $0.0009, Session output cost: $0.0042",
+        "option_37": "Context: 1,048,576 tokens | AA: Intelligence Index: 59.8; Cost/task: $3.74; Median E2E latency: 39.8s, 111 tok/s | Session uncached read cost: $0.0009, Session output cost: $0.0042",
+        "option_38": "Context: 1,048,576 tokens | AA: Intelligence Index: 61.5; Cost/task: $6.44; Median E2E latency: 107.2s, 116 tok/s | Session uncached read cost: $0.0009, Session output cost: $0.0042"
+      },
+      "attempts": [
+        {
+          "orderIndex": 0,
+          "results": {
+            "numbersOnly": {
+              "alias": "option_02",
+              "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+              "rank": null,
+              "probabilities": [0.14985529650590598, 0.4814729642526835, 0.12252722839107046, 0.02441825425025552, 0.0021268203318030687, 0.0026587448029031166, 0.005279161185703332, 0.006256470058623215, 0.003076452878479168, 0.0024638182938106087, 0.0013901787951046687, 0.0008615910527218463, 0.00455646056544037, 0.0018400172513859392, 0.0013437406356932022, 0.00057546868718158, 0.0005997176059417536, 0.001005430489338918, 0.003786144807261921, 0.001802323880250079, 0.0013541079599545126, 0.0009943510710563378, 0.000729007925211514, 0.0008867301405716655, 0.014884119696658593, 0.016586922966261113, 0.01346568697246384, 0.006884240835046274, 0.009656957293074565, 0.0030315498691246717, 0.000969008532263691, 0.0007687898184677907, 0.0006667962876566018, 0.0009361271960849556, 0.05166345509058427, 0.04937119778711833, 0.008026057674420859, 0.0012286081624222345],
+              "placeholderUsed": false
+            },
+            "emptyCard": {
+              "alias": "option_01",
+              "choice": "codex|gpt-6.2-sol|reasoningEffort=low",
+              "rank": null,
+              "probabilities": [0.08697773371025329, 0.028352055879268395, 0.056988729371424775, 0.05799320132308753, 0.05634388966355862, 0.015612841794769924, 0.011421428084619614, 0.016046716910568786, 0.032297153078106274, 0.04902191238704331, 0.03275066395676216, 0.007196572288750846, 0.010415030054169825, 0.009069071692960895, 0.03850705220457614, 0.019608465198797297, 0.009408513596422962, 0.01343627009162371, 0.02295270716285026, 0.03335763598311995, 0.026458582047967368, 0.013812866329677816, 0.006729783276682029, 0.02229872592326627, 0.024360635517775044, 0.02037402757158732, 0.03486705653715721, 0.020298574491980657, 0.021756526439987524, 0.025965082471482173, 0.029183250259613425, 0.016484959755731634, 0.020424706133102336, 0.018491864977569, 0.025667548748847982, 0.022066425510316255, 0.02042426787115706, 0.02257747170336436],
+              "placeholderUsed": false
+            }
+          }
+        },
+        {
+          "orderIndex": 2,
+          "results": {
+            "numbersOnly": {
+              "alias": "option_02",
+              "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+              "rank": null,
+              "probabilities": [0.22872009623435388, 0.39095918605120916, 0.054038333726694594, 0.0060591324979503754, 0.006528251875924377, 0.0013998355555411236, 0.02803165711692683, 0.013197527804195528, 0.0035622180367472717, 0.0015255379556643168, 0.0007921968220767646, 0.0009972087203450693, 0.032565952610658144, 0.0039587504748810716, 0.0023225112134678374, 0.0008647546867879357, 0.00031006427997539994, 0.0004075714183458759, 0.0025279464709399807, 0.001515425383874651, 0.0006479685005880622, 0.0005646175954665367, 0.00048381105513901445, 0.0003528087786688418, 0.0331445681920804, 0.03312063292765264, 0.01981650313185234, 0.013234122312881444, 0.02058269791510367, 0.001432418206613322, 0.0006851153442025149, 0.0006622632311246993, 0.0006089150286815912, 0.000638474710856384, 0.07625722798489197, 0.012673094462435324, 0.0036231645551333073, 0.0011874371300676823],
+              "placeholderUsed": false
+            },
+            "emptyCard": {
+              "alias": "option_13",
+              "choice": "claudeAgent|claude-opus-5-5|effort=low",
+              "rank": null,
+              "probabilities": [0.0429019092559448, 0.028434949603724443, 0.022143946693171865, 0.02019574896434855, 0.028298442500709467, 0.020380805538582958, 0.016130041567740006, 0.018501333613701616, 0.025670431960241342, 0.028843249014795267, 0.025795319758748336, 0.027184347374256717, 0.05763857324230586, 0.04273579171624784, 0.043073498913301624, 0.04239749743384516, 0.03557921289403779, 0.01452631631903416, 0.029597729384625657, 0.02917504893698911, 0.023420799295154844, 0.030896665905902617, 0.024765336444162192, 0.021406251054257905, 0.024553027826467715, 0.017848778443603934, 0.02196122004830674, 0.016019099485217146, 0.02667860853096735, 0.028317731638958676, 0.022089613200426062, 0.02139880102495571, 0.02409072761149824, 0.0167695584862747, 0.021964770318077784, 0.017021761865228358, 0.010856455224905267, 0.030736598909282146],
+              "placeholderUsed": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "inputDigest": "b550c728bd5d985b29df59d338878207b549f0f3d92b9e182eb7dcc227a71757",
+      "numericCriteria": {
+        "option_01": "Context: 1,050,000 tokens | AA: Intelligence Index: 40.6; Cost/task: $0.18; Median E2E latency: 10.3s, 60 tok/s | Session uncached read cost: $0.0007, Session output cost: $0.0028",
+        "option_02": "Context: 1,050,000 tokens | AA: Intelligence Index: 52.4; Cost/task: $0.41; Median E2E latency: 11.9s, 59 tok/s | Session uncached read cost: $0.0007, Session output cost: $0.0028",
+        "option_03": "Context: 1,050,000 tokens | AA: Intelligence Index: 54.8; Cost/task: $0.56; Median E2E latency: 32.9s, 59 tok/s | Session uncached read cost: $0.0007, Session output cost: $0.0028",
+        "option_04": "Context: 1,050,000 tokens | AA: Intelligence Index: 55.6; Cost/task: $0.65; Median E2E latency: 94.9s, 71 tok/s | Session uncached read cost: $0.0007, Session output cost: $0.0028",
+        "option_05": "Context: 1,050,000 tokens | AA: Intelligence Index: 57.3; Cost/task: $1.01; Median E2E latency: 250.0s, 73 tok/s | Session uncached read cost: $0.0007, Session output cost: $0.0028",
+        "option_06": "Context: 1,050,000 tokens | AA: Intelligence Index: 57.3; Cost/task: $1.01; Median E2E latency: 250.0s, 73 tok/s | Session uncached read cost: $0.0007, Session output cost: $0.0028",
+        "option_07": "Context: 1,050,000 tokens | AA: Intelligence Index: 45.7; Cost/task: $0.66; Median E2E latency: 16.0s, 37 tok/s | Session uncached read cost: $0.0028, Session output cost: $0.0111",
+        "option_08": "Context: 1,050,000 tokens | AA: Intelligence Index: 57.0; Cost/task: $1.62; Median E2E latency: 17.4s, 35 tok/s | Session uncached read cost: $0.0028, Session output cost: $0.0111",
+        "option_09": "Context: 1,050,000 tokens | AA: Intelligence Index: 60.3; Cost/task: $2.07; Median E2E latency: 48.6s, 38 tok/s | Session uncached read cost: $0.0028, Session output cost: $0.0111",
+        "option_10": "Context: 1,050,000 tokens | AA: Intelligence Index: 61.8; Cost/task: $2.52; Median E2E latency: 108.7s, 40 tok/s | Session uncached read cost: $0.0028, Session output cost: $0.0111",
+        "option_11": "Context: 1,050,000 tokens | AA: Intelligence Index: 62.2; Cost/task: $4.00; Median E2E latency: 352.2s, 56 tok/s | Session uncached read cost: $0.0028, Session output cost: $0.0111",
+        "option_12": "Context: 1,050,000 tokens | AA: Intelligence Index: 62.2; Cost/task: $4.00; Median E2E latency: 352.2s, 56 tok/s | Session uncached read cost: $0.0028, Session output cost: $0.0111",
+        "option_13": "Context: 1,000,000 tokens | AA: Intelligence Index: 34.8; Cost/task: $0.98; Median E2E latency: 14.9s, 79 tok/s | Session uncached read cost: $0.0014, Session output cost: $0.0055",
+        "option_14": "Context: 1,000,000 tokens | AA: Intelligence Index: 48.3; Cost/task: $2.45; Median E2E latency: 25.2s, 75 tok/s | Session uncached read cost: $0.0014, Session output cost: $0.0055",
+        "option_15": "Context: 1,000,000 tokens | AA: Intelligence Index: 51.8; Cost/task: $3.46; Median E2E latency: 46.8s, 77 tok/s | Session uncached read cost: $0.0014, Session output cost: $0.0055",
+        "option_16": "Context: 1,000,000 tokens | AA: Intelligence Index: 57.5; Cost/task: $6.05; Median E2E latency: 148.2s, 80 tok/s | Session uncached read cost: $0.0014, Session output cost: $0.0055",
+        "option_17": "Context: 1,000,000 tokens | AA: Intelligence Index: 59.1; Cost/task: $10.04; Median E2E latency: 708.2s, 98 tok/s | Session uncached read cost: $0.0014, Session output cost: $0.0055",
+        "option_18": "Context: 1,000,000 tokens | AA: Intelligence Index: 59.1; Cost/task: $10.04; Median E2E latency: 708.2s, 98 tok/s | Session uncached read cost: $0.0014, Session output cost: $0.0055",
+        "option_19": "Context: 1,000,000 tokens | AA: Intelligence Index: 53.9; Cost/task: $3.10; Median E2E latency: 13.9s, 75 tok/s | Session uncached read cost: $0.0028, Session output cost: $0.0111",
+        "option_20": "Context: 1,000,000 tokens | AA: Intelligence Index: 56.3; Cost/task: $3.80; Median E2E latency: 19.4s, 76 tok/s | Session uncached read cost: $0.0028, Session output cost: $0.0111",
+        "option_21": "Context: 1,000,000 tokens | AA: Intelligence Index: 61.9; Cost/task: $9.08; Median E2E latency: 36.5s, 78 tok/s | Session uncached read cost: $0.0028, Session output cost: $0.0111",
+        "option_22": "Context: 1,000,000 tokens | AA: Intelligence Index: 62.2; Cost/task: $14.83; Median E2E latency: 96.8s, 83 tok/s | Session uncached read cost: $0.0028, Session output cost: $0.0111",
+        "option_23": "Context: 1,000,000 tokens | AA: Intelligence Index: 64.8; Cost/task: $26.54; Median E2E latency: 252.6s, 91 tok/s | Session uncached read cost: $0.0028, Session output cost: $0.0111",
+        "option_24": "Context: 1,000,000 tokens | AA: Intelligence Index: 64.8; Cost/task: $26.54; Median E2E latency: 252.6s, 91 tok/s | Session uncached read cost: $0.0028, Session output cost: $0.0111",
+        "option_25": "Context: 1,048,560 tokens | AA: Intelligence Index: 18.5; Cost/task: $0.43; Median E2E latency: 3.7s, 176 tok/s | Session uncached read cost: $0.0001, Session output cost: $0.0002",
+        "option_26": "Context: 1,048,560 tokens | AA: Intelligence Index: 32.4; Cost/task: $0.60; Median E2E latency: 13.9s, 192 tok/s | Session uncached read cost: $0.0001, Session output cost: $0.0002",
+        "option_27": "Context: 1,048,560 tokens | AA: Intelligence Index: 28.7; Cost/task: $0.46; Median E2E latency: 14.2s, 186 tok/s | Session uncached read cost: $0.0001, Session output cost: $0.0002",
+        "option_28": "Context: 1,048,560 tokens | AA: Intelligence Index: 32.4; Cost/task: $0.60; Median E2E latency: 13.9s, 192 tok/s | Session uncached read cost: $0.0001, Session output cost: $0.0002",
+        "option_29": "Context: 1,048,560 tokens | AA: Intelligence Index: 32.4; Cost/task: $0.60; Median E2E latency: 13.9s, 192 tok/s | Session uncached read cost: $0.0001, Session output cost: $0.0002",
+        "option_30": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0007, Session output cost: $0.0028",
+        "option_31": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0007, Session output cost: $0.0028",
+        "option_32": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0007, Session output cost: $0.0028",
+        "option_33": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0007, Session output cost: $0.0028",
+        "option_34": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0007, Session output cost: $0.0028",
+        "option_35": "Context: 1,048,576 tokens | AA: Intelligence Index: 44.1; Cost/task: $0.88; Median E2E latency: 24.5s, 113 tok/s | Session uncached read cost: $0.0010, Session output cost: $0.0042",
+        "option_36": "Context: 1,048,576 tokens | AA: Intelligence Index: 54.9; Cost/task: $1.90; Median E2E latency: 31.4s, 114 tok/s | Session uncached read cost: $0.0010, Session output cost: $0.0042",
+        "option_37": "Context: 1,048,576 tokens | AA: Intelligence Index: 59.8; Cost/task: $3.74; Median E2E latency: 39.8s, 111 tok/s | Session uncached read cost: $0.0010, Session output cost: $0.0042",
+        "option_38": "Context: 1,048,576 tokens | AA: Intelligence Index: 61.5; Cost/task: $6.44; Median E2E latency: 107.2s, 116 tok/s | Session uncached read cost: $0.0010, Session output cost: $0.0042"
+      },
+      "attempts": [
+        {
+          "orderIndex": 0,
+          "results": {
+            "numbersOnly": {
+              "alias": "option_02",
+              "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+              "rank": null,
+              "probabilities": [0.0261086566903738, 0.34028994790664846, 0.22623405876979027, 0.04180495532672139, 0.006227794318251497, 0.00879364385098496, 0.007219281549795075, 0.0350494406546464, 0.025490853317205072, 0.005036795609178702, 0.003354403767678522, 0.0015764202684696695, 0.004590270492923174, 0.00399116659724747, 0.003080861150049396, 0.0010409599438928239, 0.000879620175480296, 0.0013258575929889459, 0.0068945754228136365, 0.007240873662523405, 0.0028771416681801967, 0.001829460094423146, 0.0012297234591249209, 0.0011461474125092097, 0.0016801483535373296, 0.002552281582734453, 0.0022093170087377576, 0.002663282120575684, 0.003325723207705907, 0.003303003300157052, 0.0008994378300712791, 0.0013634943573274231, 0.000843813059150725, 0.0013957601408383488, 0.040612082476554, 0.116184529952427, 0.05274662021212509, 0.006907596696157542],
+              "placeholderUsed": false
+            },
+            "emptyCard": {
+              "alias": "option_01",
+              "choice": "codex|gpt-6.2-sol|reasoningEffort=low",
+              "rank": null,
+              "probabilities": [0.07106972396521155, 0.020906140412502414, 0.054564109708141816, 0.04185548816183922, 0.051466046477819404, 0.021516817096369125, 0.015339849827858205, 0.020735318525616046, 0.02798962421307188, 0.04718632284265816, 0.031357730845470624, 0.019430298570201142, 0.02796650429491953, 0.012169518080171724, 0.03586871596118239, 0.019305621599604528, 0.01700025980129143, 0.012624812452929601, 0.028503112571235355, 0.034484180378881096, 0.024464713347348514, 0.025547771187094247, 0.009659611539442368, 0.024366789777138916, 0.02683631102544668, 0.022334680545135304, 0.029196163219301657, 0.021210216481959004, 0.02154224617526384, 0.022863154784287586, 0.025498772992459364, 0.01826428144895464, 0.0205837481320482, 0.017623935773061535, 0.020276341548585847, 0.019611782308200026, 0.018406327520024315, 0.020372956407272644],
+              "placeholderUsed": false
+            }
+          }
+        },
+        {
+          "orderIndex": 2,
+          "results": {
+            "numbersOnly": {
+              "alias": "option_02",
+              "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+              "rank": null,
+              "probabilities": [0.0651008094105646, 0.2635367448807185, 0.10528333224221656, 0.014369319946369669, 0.023230562410167334, 0.004222526085184603, 0.0398549459908334, 0.08643208626995251, 0.04209131842871026, 0.010785714323060405, 0.0026640206631221783, 0.0022029762172378967, 0.02479625046586167, 0.029340764258449056, 0.010255773857923776, 0.002546315991272456, 0.0008985545333092217, 0.0011179450263810052, 0.01349512279363095, 0.008832012622239739, 0.002211558348982581, 0.0018332067375551788, 0.0011235103043980353, 0.0008965113716953352, 0.004504704206186289, 0.007238148154845931, 0.004061987591706262, 0.004322817060056799, 0.004248215090423558, 0.003625134652327931, 0.0011298637616316183, 0.0010775992893365671, 0.0010063285418833174, 0.0014601527271465914, 0.059955419154204305, 0.09188564479417372, 0.051690667838567766, 0.006671433957672489],
+              "placeholderUsed": false
+            },
+            "emptyCard": {
+              "alias": "option_13",
+              "choice": "claudeAgent|claude-opus-5-5|effort=low",
+              "rank": null,
+              "probabilities": [0.05120622878176763, 0.0252749102784397, 0.023823113719244622, 0.020981031106971772, 0.027523434273894507, 0.02491053026470859, 0.015542838120722798, 0.020246527098892554, 0.024888078586681073, 0.029634888272166513, 0.02510063909887741, 0.030365968332016564, 0.058968705428358435, 0.029314012849431404, 0.0391011761506046, 0.03562564798956238, 0.03742132066387085, 0.023429626371677108, 0.0278733258059565, 0.030015199530853808, 0.024383713671948002, 0.03289181152572087, 0.024513046068341905, 0.022213918345369916, 0.0270605174753395, 0.019945773505045943, 0.02291499870612351, 0.015200724790773687, 0.02091921428816489, 0.02379852121186046, 0.023532680508602136, 0.022735404329029048, 0.021918381941550963, 0.023551169177150406, 0.018216800937390417, 0.018715576930045445, 0.011042264421171675, 0.02519827944167235],
+              "placeholderUsed": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "inputDigest": "cd721eabaa3f81ea3e7b5a7b0c8095d8e55ba104cf74d03789b35b33296f5462",
+      "numericCriteria": {
+        "option_01": "Context: 1,050,000 tokens | AA: Intelligence Index: 40.6; Cost/task: $0.18; Median E2E latency: 10.3s, 60 tok/s | Session uncached read cost: $0.0006, Session output cost: $0.0019",
+        "option_02": "Context: 1,050,000 tokens | AA: Intelligence Index: 52.4; Cost/task: $0.41; Median E2E latency: 11.9s, 59 tok/s | Session uncached read cost: $0.0006, Session output cost: $0.0019",
+        "option_03": "Context: 1,050,000 tokens | AA: Intelligence Index: 54.8; Cost/task: $0.56; Median E2E latency: 32.9s, 59 tok/s | Session uncached read cost: $0.0006, Session output cost: $0.0019",
+        "option_04": "Context: 1,050,000 tokens | AA: Intelligence Index: 55.6; Cost/task: $0.65; Median E2E latency: 94.9s, 71 tok/s | Session uncached read cost: $0.0006, Session output cost: $0.0019",
+        "option_05": "Context: 1,050,000 tokens | AA: Intelligence Index: 57.3; Cost/task: $1.01; Median E2E latency: 250.0s, 73 tok/s | Session uncached read cost: $0.0006, Session output cost: $0.0019",
+        "option_06": "Context: 1,050,000 tokens | AA: Intelligence Index: 57.3; Cost/task: $1.01; Median E2E latency: 250.0s, 73 tok/s | Session uncached read cost: $0.0006, Session output cost: $0.0019",
+        "option_07": "Context: 1,050,000 tokens | AA: Intelligence Index: 45.7; Cost/task: $0.66; Median E2E latency: 16.0s, 37 tok/s | Session uncached read cost: $0.0026, Session output cost: $0.0076",
+        "option_08": "Context: 1,050,000 tokens | AA: Intelligence Index: 57.0; Cost/task: $1.62; Median E2E latency: 17.4s, 35 tok/s | Session uncached read cost: $0.0026, Session output cost: $0.0076",
+        "option_09": "Context: 1,050,000 tokens | AA: Intelligence Index: 60.3; Cost/task: $2.07; Median E2E latency: 48.6s, 38 tok/s | Session uncached read cost: $0.0026, Session output cost: $0.0076",
+        "option_10": "Context: 1,050,000 tokens | AA: Intelligence Index: 61.8; Cost/task: $2.52; Median E2E latency: 108.7s, 40 tok/s | Session uncached read cost: $0.0026, Session output cost: $0.0076",
+        "option_11": "Context: 1,050,000 tokens | AA: Intelligence Index: 62.2; Cost/task: $4.00; Median E2E latency: 352.2s, 56 tok/s | Session uncached read cost: $0.0026, Session output cost: $0.0076",
+        "option_12": "Context: 1,050,000 tokens | AA: Intelligence Index: 62.2; Cost/task: $4.00; Median E2E latency: 352.2s, 56 tok/s | Session uncached read cost: $0.0026, Session output cost: $0.0076",
+        "option_13": "Context: 1,000,000 tokens | AA: Intelligence Index: 34.8; Cost/task: $0.98; Median E2E latency: 14.9s, 79 tok/s | Session uncached read cost: $0.0013, Session output cost: $0.0038",
+        "option_14": "Context: 1,000,000 tokens | AA: Intelligence Index: 48.3; Cost/task: $2.45; Median E2E latency: 25.2s, 75 tok/s | Session uncached read cost: $0.0013, Session output cost: $0.0038",
+        "option_15": "Context: 1,000,000 tokens | AA: Intelligence Index: 51.8; Cost/task: $3.46; Median E2E latency: 46.8s, 77 tok/s | Session uncached read cost: $0.0013, Session output cost: $0.0038",
+        "option_16": "Context: 1,000,000 tokens | AA: Intelligence Index: 57.5; Cost/task: $6.05; Median E2E latency: 148.2s, 80 tok/s | Session uncached read cost: $0.0013, Session output cost: $0.0038",
+        "option_17": "Context: 1,000,000 tokens | AA: Intelligence Index: 59.1; Cost/task: $10.04; Median E2E latency: 708.2s, 98 tok/s | Session uncached read cost: $0.0013, Session output cost: $0.0038",
+        "option_18": "Context: 1,000,000 tokens | AA: Intelligence Index: 59.1; Cost/task: $10.04; Median E2E latency: 708.2s, 98 tok/s | Session uncached read cost: $0.0013, Session output cost: $0.0038",
+        "option_19": "Context: 1,000,000 tokens | AA: Intelligence Index: 53.9; Cost/task: $3.10; Median E2E latency: 13.9s, 75 tok/s | Session uncached read cost: $0.0026, Session output cost: $0.0076",
+        "option_20": "Context: 1,000,000 tokens | AA: Intelligence Index: 56.3; Cost/task: $3.80; Median E2E latency: 19.4s, 76 tok/s | Session uncached read cost: $0.0026, Session output cost: $0.0076",
+        "option_21": "Context: 1,000,000 tokens | AA: Intelligence Index: 61.9; Cost/task: $9.08; Median E2E latency: 36.5s, 78 tok/s | Session uncached read cost: $0.0026, Session output cost: $0.0076",
+        "option_22": "Context: 1,000,000 tokens | AA: Intelligence Index: 62.2; Cost/task: $14.83; Median E2E latency: 96.8s, 83 tok/s | Session uncached read cost: $0.0026, Session output cost: $0.0076",
+        "option_23": "Context: 1,000,000 tokens | AA: Intelligence Index: 64.8; Cost/task: $26.54; Median E2E latency: 252.6s, 91 tok/s | Session uncached read cost: $0.0026, Session output cost: $0.0076",
+        "option_24": "Context: 1,000,000 tokens | AA: Intelligence Index: 64.8; Cost/task: $26.54; Median E2E latency: 252.6s, 91 tok/s | Session uncached read cost: $0.0026, Session output cost: $0.0076",
+        "option_25": "Context: 1,048,560 tokens | AA: Intelligence Index: 18.5; Cost/task: $0.43; Median E2E latency: 3.7s, 176 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0001",
+        "option_26": "Context: 1,048,560 tokens | AA: Intelligence Index: 32.4; Cost/task: $0.60; Median E2E latency: 13.9s, 192 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0001",
+        "option_27": "Context: 1,048,560 tokens | AA: Intelligence Index: 28.7; Cost/task: $0.46; Median E2E latency: 14.2s, 186 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0001",
+        "option_28": "Context: 1,048,560 tokens | AA: Intelligence Index: 32.4; Cost/task: $0.60; Median E2E latency: 13.9s, 192 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0001",
+        "option_29": "Context: 1,048,560 tokens | AA: Intelligence Index: 32.4; Cost/task: $0.60; Median E2E latency: 13.9s, 192 tok/s | Session uncached read cost: $0.0000, Session output cost: $0.0001",
+        "option_30": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0006, Session output cost: $0.0019",
+        "option_31": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0006, Session output cost: $0.0019",
+        "option_32": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0006, Session output cost: $0.0019",
+        "option_33": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0006, Session output cost: $0.0019",
+        "option_34": "Context: 1,048,560 tokens | AA: Intelligence Index: 46.6; Cost/task: $3.68; Median E2E latency: 84.2s, 31 tok/s | Session uncached read cost: $0.0006, Session output cost: $0.0019",
+        "option_35": "Context: 1,048,576 tokens | AA: Intelligence Index: 44.1; Cost/task: $0.88; Median E2E latency: 24.5s, 113 tok/s | Session uncached read cost: $0.0010, Session output cost: $0.0029",
+        "option_36": "Context: 1,048,576 tokens | AA: Intelligence Index: 54.9; Cost/task: $1.90; Median E2E latency: 31.4s, 114 tok/s | Session uncached read cost: $0.0010, Session output cost: $0.0029",
+        "option_37": "Context: 1,048,576 tokens | AA: Intelligence Index: 59.8; Cost/task: $3.74; Median E2E latency: 39.8s, 111 tok/s | Session uncached read cost: $0.0010, Session output cost: $0.0029",
+        "option_38": "Context: 1,048,576 tokens | AA: Intelligence Index: 61.5; Cost/task: $6.44; Median E2E latency: 107.2s, 116 tok/s | Session uncached read cost: $0.0010, Session output cost: $0.0029"
+      },
+      "attempts": [
+        {
+          "orderIndex": 0,
+          "results": {
+            "numbersOnly": {
+              "alias": "option_09",
+              "choice": "codex|gpt-6.2-astra|reasoningEffort=high",
+              "rank": null,
+              "probabilities": [0.005794982138683019, 0.03522665071016497, 0.04302411473001707, 0.01995347850436951, 0.00988557589748346, 0.01704361130294201, 0.0032283229521627163, 0.0593251669342185, 0.2060770698399226, 0.06793354814128963, 0.021298074992413367, 0.01280892691030749, 0.003287384097261688, 0.00386694477106033, 0.004776665419798752, 0.005260408874861621, 0.0015566490326636827, 0.00222648403795883, 0.006738150428672285, 0.01709536134820878, 0.021234068500022695, 0.008700111613146095, 0.00665187299980307, 0.002496870538981694, 0.0006826851940909698, 0.0019996787503769723, 0.0014574245802098146, 0.0016913516608849995, 0.0020186305490934274, 0.005735804374920385, 0.0014517315443714509, 0.0022273484053397657, 0.0015443406722066354, 0.0023127386070677745, 0.01821861621578383, 0.10059594350627139, 0.1802264579937135, 0.09434675322925513],
+              "placeholderUsed": false
+            },
+            "emptyCard": {
+              "alias": "option_01",
+              "choice": "codex|gpt-6.2-sol|reasoningEffort=low",
+              "rank": null,
+              "probabilities": [0.04170025683329875, 0.026956556738456122, 0.03157346813389354, 0.02986084783048122, 0.0349745667719522, 0.019282747547856142, 0.016567912644192554, 0.02650897559477261, 0.025175084313745953, 0.033262596782076284, 0.027503501552826236, 0.023629558051537877, 0.01556271837308012, 0.012869510449510202, 0.033556840362585515, 0.01892611306176991, 0.01776023729986939, 0.017948163583669383, 0.02346803038133141, 0.038708590934452315, 0.031767402794489016, 0.02407163080707454, 0.01823111029539105, 0.031707836661666614, 0.023900287895831658, 0.019335763554143258, 0.03670777678047986, 0.027939855923882307, 0.02439665422403818, 0.030285332481194298, 0.03482608909547733, 0.01967838276706927, 0.02559278403284606, 0.022575280746313278, 0.029994921089958115, 0.02656045957494245, 0.02656068754617395, 0.03007146648767107],
+              "placeholderUsed": false
+            }
+          }
+        },
+        {
+          "orderIndex": 2,
+          "results": {
+            "numbersOnly": {
+              "alias": "option_37",
+              "choice": "antigravity|gemini-4-neon|thought_level=high",
+              "rank": null,
+              "probabilities": [0.008361705025168056, 0.03300007762539413, 0.024552827154276227, 0.011854280626709277, 0.022534121023695602, 0.006532442209073765, 0.005284853371631151, 0.06922781971675399, 0.10903182205900322, 0.06600896793621307, 0.024025886893565364, 0.009848611810921762, 0.005777411390048849, 0.03430894123409015, 0.029055166030324205, 0.042833980866288875, 0.0021265556643262906, 0.002668588350040606, 0.011783710148013445, 0.028863609499218016, 0.029015887152885587, 0.014140458802491896, 0.015385844731994872, 0.0046299515567684675, 0.001748122118256946, 0.002155708026303828, 0.001527953257120682, 0.0017285535575134016, 0.0021964810042707054, 0.003672004663331451, 0.0017486139934983038, 0.0018186116265525127, 0.0022344370012125294, 0.0021252044041457085, 0.004253308061330587, 0.05498777882993174, 0.21509633671494577, 0.09385336586268897],
+              "placeholderUsed": false
+            },
+            "emptyCard": {
+              "alias": "option_14",
+              "choice": "claudeAgent|claude-opus-5-5|effort=medium",
+              "rank": null,
+              "probabilities": [0.02313975555640418, 0.018148283248328942, 0.017127952537229846, 0.013728325404367057, 0.020237996861888864, 0.016336259113197048, 0.015921362454944816, 0.015786655534946587, 0.01846828454965033, 0.01893536174517796, 0.01803319106566813, 0.02734419591590784, 0.04440619632402717, 0.04468361978381619, 0.0361761331751211, 0.03528943264471423, 0.036855270352859903, 0.02921686270204137, 0.03285511951356612, 0.031060654286998984, 0.028825780340900425, 0.03214302514982676, 0.031310894324039204, 0.02979945044086706, 0.030036392809851133, 0.02584695202245088, 0.028339243147497004, 0.019309104508377577, 0.028428611451333883, 0.029422532248600457, 0.02984506935217761, 0.028806255022964786, 0.030825287517254815, 0.022144258108939555, 0.02438285613108329, 0.025786274480651853, 0.015414216564263365, 0.025582883608063735],
+              "placeholderUsed": false
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
