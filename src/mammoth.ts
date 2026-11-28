@@ -35,6 +35,13 @@ export interface RoutingDecision {
 
 const DEFAULT_MAX_STATE_CHARS = 24_000;
 
+const EFFORT_ORDER = ["low", "medium", "high", "xhigh", "max", "none"];
+
+function effortPosition(candidate: RoutingCandidate): number {
+  const position = EFFORT_ORDER.indexOf(candidate.effortValue ?? "");
+  return position < 0 ? EFFORT_ORDER.length : position;
+}
+
 const INTRO = "The options presented represent (provider, model, effort)-tuple candidates for use for this AI turn, anonymized for more objective decision making.";
 
 const PROFILE_INSTRUCTIONS: Readonly<Record<RoutingProfile, string>> = {
@@ -180,7 +187,11 @@ export async function chooseCandidateWithMammoth(
   const criteria: Record<string, string> = {};
   const byKey = new Map<string, RoutingCandidate>();
   let currentOption = input.currentSelection ? "unavailable" : "none";
-  for (const [index, candidate] of input.candidates.entries()) {
+  // Keep IDs tied to the original candidates. Only their presentation order changes.
+  const interleaved = Array.from(input.candidates.entries()).sort(
+    ([, left], [, right]) => effortPosition(left) - effortPosition(right),
+  );
+  for (const [index, candidate] of interleaved) {
     const option = `option-${index + 1}`;
     const selection = { providerInstanceId: candidate.providerInstanceId, modelId: candidate.modelId, options: candidate.modelOptions };
     if (workerSelectionsEqual(input.currentSelection ?? null, selection)) currentOption = option;

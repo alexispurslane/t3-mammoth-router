@@ -112,7 +112,11 @@ describe("chooseCandidateWithMammoth", () => {
       profile: "auto",
       state: "User wants a complex refactor across 12 modules.",
       currentSelection: {providerInstanceId: "claudeAgent", modelId: "claude-opus-5-5", options: {effort: "high"}},
-      candidates: CANDIDATES,
+      candidates: [
+        ...CANDIDATES,
+        { ...CANDIDATES[1]!, effortValue: "low", modelOptions: { effort: "low" }, key: "opus-low" },
+        { ...CANDIDATES[1]!, effortValue: null, modelOptions: {}, key: "opus-default" },
+      ],
       fetchFn: fakeFetch,
     });
 
@@ -124,9 +128,8 @@ describe("chooseCandidateWithMammoth", () => {
     expect(questions.route?.instructions).toContain("world model");
     expect(questions.route?.instructions).toContain("web research");
     expect(questions.route?.type).toBe("choice");
-    expect(Object.keys(questions.route?.criteria ?? {})).toHaveLength(2);
 
-    expect(Object.keys(questions.route!.criteria)).toEqual(["option-1", "option-2"]);
+    expect(Object.keys(questions.route!.criteria)).toEqual(["option-3", "option-1", "option-2", "option-4"]);
     const criteria = JSON.stringify(questions.route!.criteria);
     expect(criteria).not.toMatch(/claude|neuralwatt|deepseek/i);
     expect(questions.route!.criteria["option-2"]).toContain("Switching cost: $0.0000");
