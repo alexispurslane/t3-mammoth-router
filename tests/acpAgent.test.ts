@@ -399,4 +399,70 @@ describe("createRouterAgentApp", () => {
       await rm(stateDir, { recursive: true, force: true });
     }
   });
+
+  test("forwards image and pdf attachments, skips redundant configure when selection stays identical, and persists modalities", async () => {
+    const stateDir = await mkdtemp(join(tmpdir(), "tmr-acp-att-"));
+    try {
+      const store = new SessionStore(stateDir);
+      await store.load();
+      const mcp = new FakeT3McpBridge();
+      const seenCandidateModelsPerTurn: string[][] = [];
+
+      const agentApp = createRouterAgentApp({
+        sessionStore: store,
+        t3Mcp: mcp,
+        loadCatalogs: async () => TEST_CATALOGS,
+        pollIntervalMs: 5,
+        decideCandidate: async ({ candidates }) => {
+          seenCandidateModelsPerTurn.push([...new Set(candidates.map((c) => c.modelId))]);
+          const claude = candidates.find((c) => c.modelId === "claude-opus-5-5")!;
+          return { candidate: claude, source: "mammoth", confidence: 0.9 };
+        },
+      });
+
+      const testClient = client();
+      await testClient.connectWith(agentApp, async (cx) => {
+        await cx.request("initialize", { protocolVersion: PROTOCOL_VERSION, clientCapabilities: {} });
+        const s = await cx.request("session/new", { cwd: "/tmp/repo", mcpServers: [] });
+
+        await cx.request("session/prompt", {
+          sessionId: s.sessionId,
+          prompt: [
+            { type: "text", text: "Summarize this PDF" },
+            {
+              type: "resource",
+              resource: {
+                uri: "file:///tmp/spec.pdf",
+                mimeType: "application/pdf",
+                blob: Buffer.from("pdf-bytes").toString("base64"),
+              },
+            },
+          ],
+        });
+
+        await cx.request("session/prompt", {
+          sessionId: s.sessionId,
+          prompt: [
+            { type: "text", text: "Now inspect this screenshot" },
+            {
+              type: "image",
+              mimeType: "image/png",
+              data: Buffer.from("png-bytes").toString("base64"),
+            },
+          ],
+        });
+      });
+
+      // PDF on turn 1 excluded DeepSeek; turn 2 kept PDF modality requirement and skipped redundant configure
+      expect(seenCandidateModelsPerTurn[0]).toEqual(["claude-opus-5-5"]);
+      expect(seenCandidateModelsPerTurn[1]).toEqual(["claude-opus-5-5"]);
+      expect(mcp.configuredSelections).toHaveLength(0);
+      expect(mcp.sentMessages).toHaveLength(2);
+      expect(mcp.sentMessages[0]?.attachments[0]?.mimeType).toBe("application/pdf");
+      expect(mcp.sentMessages[1]?.attachments[0]?.mimeType).toBe("image/png");
+      store.checkInvariants();
+    } finally {
+      await rm(stateDir, { recursive: true, force: true });
+    }
+  });
 });
