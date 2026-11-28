@@ -1,4 +1,5 @@
-import { formatCandidateCriterion, type InputModality, type RoutingCandidate } from "./candidates.ts";
+import { workerSelectionsEqual, type WorkerModelSelection } from "./sessionStore.ts";
+import { formatCandidateCriterion, type RoutingCandidate } from "./candidates.ts";
 
 export type RoutingProfile = "auto" | "fast" | "deep";
 
@@ -9,9 +10,6 @@ export interface HistoryTurnSummary {
 
 export interface DecisionStateInput {
   readonly turnCount: number;
-  readonly estimatedInputTokens: number;
-  readonly estimatedOutputTokens: number;
-  readonly modalities: ReadonlyArray<InputModality>;
   readonly history: ReadonlyArray<HistoryTurnSummary>;
   readonly currentPrompt: string;
   readonly maxChars?: number;
@@ -22,6 +20,7 @@ export interface MammothRoutingInput {
   readonly endpoint: string;
   readonly model: string;
   readonly profile: RoutingProfile;
+  readonly currentSelection?: WorkerModelSelection | null;
   readonly state: string;
   readonly candidates: ReadonlyArray<RoutingCandidate>;
   readonly fetchFn?: typeof fetch;
@@ -36,21 +35,24 @@ export interface RoutingDecision {
 
 const DEFAULT_MAX_STATE_CHARS = 24_000;
 
+const INTRO = "The options presented represent (provider, model, effort)-tuple candidates for use for this AI turn, anonymized for more objective decision making.";
+
 const PROFILE_INSTRUCTIONS: Readonly<Record<RoutingProfile, string>> = {
-  auto:
-    "Select the best (provider, model, effort) candidate for this coding assistant turn. " +
-    "Balance task difficulty, benchmark scores, latency, cost per task, " +
-    "and session uncached read/output costs. Use cheaper, faster options for simple or routine requests " +
-    "and stronger higher-effort options for hard debugging, architecture, or complex reasoning.",
-  fast:
-    "Select the fastest and most cost-effective (provider, model, effort) candidate that is still " +
-    "capable enough to handle this turn accurately. Strongly prefer low median latency, low cost per task, " +
-    "and low session read/output costs unless the prompt clearly requires frontier reasoning.",
-  deep:
-    "Select the highest-capability (provider, model, effort) candidate suited for this turn. " +
-    "Prioritize high Intelligence Index and Coding Agent scores (when present) and deeper thinking effort " +
-    "whenever the task involves non-trivial engineering, analysis, or multi-step reasoning.",
+  auto: `Evaluate the difficulty of the task presented in the current session state, and then choose an option that best balances enough intelligence to reliably complete the task well with cost and latency.
+Consider both weekly allowances and their reset times by conserving low balances for turns where they provide the biggest advantage. Unknown means no weekly reading is available.`,
+  fast: "Evaluate the difficulty of the task presented in the current session state, and then choose the option with the least latency and/or lowest cost that is likely to be able to complete the task well enough. Pay extra attention to which models have a lot of usage left on their weekly quotas.",
+  deep: "Evaluate the difficulty of the task presented, and then choose the model best suited to perform the task with the highest quality and reliability, that is still suited to the difficulty of the task (so don't go overboard). For instance, for regular feature work, choose an above average model, instead of a medium one, and for a task that seems even slightly hard or nuanced, go for the big guns. Do not consider price, but do consider intelligently conserving the quota of larger models until they're truly needed.",
 };
+
+const GENERAL_RULES = `General model-selection rules:
+
+- For simple or routine requests, favor fast options and apply the selected mode’s price guidance. Examples include basic agentic web research, collecting data and writing basic scripts to parse and analyze it, or finding one particular thing in the codebase.
+- Use medium options for everyday feature work where the risk of getting it wrong is not high, the deliverables are clear, and the task doesn't touch on deciding software design and architecture, just local changes.
+- Use higher-capability options for hard debugging, code review, project architecture, complex reasoning, implementing a complex feature, or where code quality matters (usually bigger features, with more open ended architectural specifications).
+
+The same pool ID on different options means they draw from the same weekly allowance. Unknown means no weekly reading is available. Switching cost estimates the price of loading this session on the candidate model.
+
+Published API prices correlate with, but do not perfectly track, the actual price on subscriptions.`;
 
 function clipMiddle(text: string, maxChars: number): string {
   if (text.length <= maxChars) return text;
@@ -66,12 +68,7 @@ function clipMiddle(text: string, maxChars: number): string {
  */
 export function buildDecisionState(input: DecisionStateInput): string {
   const maxChars = input.maxChars ?? DEFAULT_MAX_STATE_CHARS;
-  const headerLines = [
-    `Turn: ${input.turnCount + 1}`,
-    `Estimated session tokens: ${input.estimatedInputTokens} input, ${input.estimatedOutputTokens} output`,
-    `Active modalities: ${input.modalities.join(", ")}`,
-  ];
-  const header = headerLines.join("\n");
+  const header = `Turn: ${input.turnCount + 1}`;
 
   const promptBudget = Math.max(512, Math.floor(maxChars * 0.55));
   const boundedPrompt = clipMiddle(input.currentPrompt, promptBudget);
@@ -176,9 +173,14 @@ export async function chooseCandidateWithMammoth(
 
   const criteria: Record<string, string> = {};
   const byKey = new Map<string, RoutingCandidate>();
+  let currentOption = input.currentSelection ? "unavailable" : "none";
   for (const [index, candidate] of input.candidates.entries()) {
     const option = `option-${index + 1}`;
-    criteria[option] = formatCandidateCriterion(candidate);
+    const selection = { providerInstanceId: candidate.providerInstanceId, modelId: candidate.modelId, options: candidate.modelOptions };
+    if (workerSelectionsEqual(input.currentSelection ?? null, selection)) currentOption = option;
+    const sameModel = selection.providerInstanceId === input.currentSelection?.providerInstanceId &&
+      selection.modelId === input.currentSelection.modelId;
+    criteria[option] = formatCandidateCriterion(candidate, { sameModel });
     byKey.set(option, candidate);
   }
 
@@ -190,9 +192,6 @@ export async function chooseCandidateWithMammoth(
   const maxStateChars = Math.max(1_500, 46_000 - criteriaChars);
   const boundedState = clipMiddle(input.state, maxStateChars);
 
-  const quotaInstruction = " Consider both weekly allowances and their reset times. " +
-    "Conserve low balances for turns where they provide a meaningful advantage. " +
-    "Unknown means no weekly reading is available. Published API prices do not indicate subscription balance.";
   const fetchFn = input.fetchFn ?? fetch;
   try {
     const response = await fetchFn(input.endpoint, {
@@ -203,11 +202,11 @@ export async function chooseCandidateWithMammoth(
       },
       body: JSON.stringify({
         model: input.model,
-        state: boundedState,
+        state: `Current option: ${currentOption}\n${boundedState}`,
         questions: {
           route: {
             type: "choice",
-            instructions: PROFILE_INSTRUCTIONS[input.profile] + quotaInstruction,
+            instructions: [INTRO, PROFILE_INSTRUCTIONS[input.profile], GENERAL_RULES].join("\n\n"),
             criteria,
           },
         },

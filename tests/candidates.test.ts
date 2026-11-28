@@ -151,14 +151,14 @@ const CAPABILITIES: OrchestratorCapabilities = {
           id: "gpt-6.2-astra",
           favorite: true,
           options: [
-            { id: "reasoningEffort", values: ["low", "high"], default: "low" },
+            { id: "reasoningEffort", values: ["low", "high", "ultra", "ultrathink"], default: "low" },
             { id: "cyberAccessProgram", values: ["standard"], default: "standard" },
           ],
         },
         {
           id: "gpt-6.1-sol",
           favorite: false,
-          options: [{ id: "reasoningEffort", values: ["low", "high"], default: "low" }],
+          options: [{ id: "reasoningEffort", values: ["low", "high", "ultra", "ultrathink"], default: "low" }],
         },
       ],
     },
@@ -248,6 +248,7 @@ describe("buildRoutingCandidates", () => {
     });
 
     const keys = result.candidates.map((c) => c.key);
+    expect(keys.join(" ")).not.toContain("ultra");
     expect(keys).toContain("codex|gpt-6.2-astra|reasoningEffort=low");
     expect(keys).toContain("codex|gpt-6.2-astra|reasoningEffort=high");
     expect(keys).toContain("claudeAgent|claude-opus-5-5|effort=medium");
@@ -299,7 +300,7 @@ describe("buildRoutingCandidates", () => {
     )!;
     const text = formatCandidateCriterion(astraHigh);
     expect(text).not.toContain("GPT-6.2 Astra");
-    expect(text).toContain("Effort: high");
+    expect(text).not.toContain("Effort:");
     expect(text).not.toContain("Frontier reasoning model for coding and computer use.");
     expect(text).toContain("1,050,000");
     expect(text).toContain("Intelligence Index: 60.3");
@@ -307,7 +308,7 @@ describe("buildRoutingCandidates", () => {
     expect(text).not.toContain("Coding Agent Index");
     expect(text).toContain("Cost/task: $2.07");
     expect(text).toContain("Median E2E latency: 48.6s");
-    expect(text).toContain("Session uncached read cost: $0.4000");
+    expect(text).toContain("Switching cost: $0.4000");
     expect(text).toContain("Session output cost: $0.4000");
   });
 

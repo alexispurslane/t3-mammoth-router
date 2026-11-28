@@ -7,6 +7,7 @@ export interface ProviderUsageWindow {
 }
 
 export type ProviderUsageSnapshots = ReadonlyMap<string, {
+  readonly credentialFingerprint?: string;
   /** Unix time in milliseconds when T3 read the quota. */
   readonly checkedAt: number;
   readonly windows: ReadonlyArray<ProviderUsageWindow>;
@@ -28,7 +29,7 @@ function record(value: unknown): Record<string, unknown> | undefined {
 
 function decodeUsage(value: unknown): ProviderUsageSnapshots {
   const providers = record(value)?.providers;
-  const snapshots = new Map<string, { checkedAt: number; windows: ProviderUsageWindow[] }>();
+  const snapshots = new Map<string, { checkedAt: number; credentialFingerprint?: string; windows: ProviderUsageWindow[] }>();
   if (!Array.isArray(providers)) return snapshots;
 
   for (const entry of providers) {
@@ -52,7 +53,14 @@ function decodeUsage(value: unknown): ProviderUsageSnapshots {
         resetsAt: Number.isFinite(reset) ? reset : null,
       });
     }
-    if (windows.length) snapshots.set(provider.instanceId, { checkedAt, windows });
+    if (windows.length) {
+      const fingerprint = usage.credentialFingerprint;
+      snapshots.set(provider.instanceId, {
+        checkedAt,
+        windows,
+        ...(typeof fingerprint === "string" && fingerprint ? { credentialFingerprint: fingerprint } : {}),
+      });
+    }
   }
   return snapshots;
 }

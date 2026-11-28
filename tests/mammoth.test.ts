@@ -69,14 +69,12 @@ describe("buildDecisionState", () => {
 
     const state = buildDecisionState({
       turnCount: 10,
-      estimatedInputTokens: 45_000,
-      estimatedOutputTokens: 12_000,
-      modalities: ["text", "image"],
       history: hugeHistory,
       currentPrompt: "Fix the race condition in lock.ts",
       maxChars: 8_000,
     });
 
+    expect(state).not.toMatch(/Estimated session tokens|Active modalities/);
     expect(state.length).toBeLessThanOrEqual(8_000);
     expect(state).toContain("Fix the race condition in lock.ts");
     expect(state).toContain("Turn: 11");
@@ -113,11 +111,13 @@ describe("chooseCandidateWithMammoth", () => {
       model: "mammoth-1",
       profile: "auto",
       state: "User wants a complex refactor across 12 modules.",
+      currentSelection: {providerInstanceId: "claudeAgent", modelId: "claude-opus-5-5", options: {effort: "high"}},
       candidates: CANDIDATES,
       fetchFn: fakeFetch,
     });
 
     expect(capturedAuth).toBe("Bearer nw-secret");
+    expect(capturedBody?.state).toContain("Current option: option-2");
     expect(capturedBody?.model).toBe("mammoth-1");
     const questions = capturedBody?.questions as Record<string, { type: string; criteria: Record<string, string> }>;
     expect(questions.route?.type).toBe("choice");
@@ -126,6 +126,8 @@ describe("chooseCandidateWithMammoth", () => {
     expect(Object.keys(questions.route!.criteria)).toEqual(["option-1", "option-2"]);
     const criteria = JSON.stringify(questions.route!.criteria);
     expect(criteria).not.toMatch(/claude|neuralwatt|deepseek/i);
+    expect(questions.route!.criteria["option-2"]).toContain("Switching cost: $0.0000");
+    expect(questions.route!.criteria["option-1"]).toContain("Switching cost: $0.0010");
     expect(criteria).toContain("Weekly provider quota: unknown");
     expect(criteria).toContain("Weekly model quota: unknown");
 
@@ -172,8 +174,12 @@ test("Fable efforts receive both weekly allowances and Opus receives only its sh
     ] }]]),
     profile: "deep", now,
   });
-  const rows = candidates.map(formatCandidateCriterion);
+  const rows = candidates.map(candidate => formatCandidateCriterion(candidate));
   for (const row of rows) expect(row).toContain("Weekly provider quota: 94% remaining");
+  for (const row of rows) expect(row).toContain("(pool-1)");
+  expect(rows[0]).not.toContain("(pool-2)");
+  expect(rows[1]).toContain("(pool-2)");
+  expect(rows[2]).toContain("(pool-2)");
   expect(rows[0]).toContain("Weekly model quota: unknown");
   for (const row of rows.slice(1)) expect(row).toContain("Weekly model quota: 92% remaining");
 });

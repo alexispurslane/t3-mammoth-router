@@ -44,7 +44,7 @@ async function main(): Promise<void> {
     t3Mcp,
     loadCatalogs: () => catalogStore.load(),
     pollIntervalMs: config.pollIntervalMs,
-    decideCandidate: ({ profile, state, candidates }) =>
+    decideCandidate: ({ profile, state, candidates, currentSelection }) =>
       chooseCandidateWithMammoth({
         apiKey: config.neuralwattApiKey,
         endpoint: config.neuralwattEndpoint,
@@ -52,6 +52,7 @@ async function main(): Promise<void> {
         profile,
         state,
         candidates,
+        currentSelection,
       }),
   });
 

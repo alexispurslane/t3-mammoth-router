@@ -66,6 +66,7 @@ export interface RoutingCandidate {
   readonly ratingsEffortMatch: "exact" | "fallback" | "none";
   readonly sessionCosts: SessionCostEstimate;
   readonly weeklyQuota?: Partial<Record<"provider" | "model", {
+    readonly pool: string;
     readonly remainingPercent: number;
     readonly resetsInMinutes: number | null;
   }>>;
@@ -136,7 +137,7 @@ function expandEffortValues(option: CapabilityModelOption | undefined): Readonly
   const strings = option.values.filter((v): v is string => typeof v === "string");
   if (strings.length === 0) return [null];
   const concrete = strings.filter((v) => v !== "t3:default");
-  return concrete.length > 0 ? concrete : strings;
+  return (concrete.length > 0 ? concrete : strings).filter(value => !/^ultra/i.test(value));
 }
 
 function requiredModalitiesForTurn(session: SessionRoutingInput): ReadonlySet<InputModality> {
@@ -259,9 +260,8 @@ function fmtUsd(value: number, decimals: number): string {
  * Mammoth-1: effort, weekly allowances, context length, Artificial Analysis metrics,
  * and estimated session uncached read and output costs.
  */
-export function formatCandidateCriterion(candidate: RoutingCandidate): string {
+export function formatCandidateCriterion(candidate: RoutingCandidate, { sameModel = false }: { sameModel?: boolean } = {}): string {
   const parts: string[] = [];
-  if (candidate.effortValue) parts.push(`Effort: ${candidate.effortValue}`);
 
   if (candidate.contextLengthTokens !== null) {
     parts.push(`Context: ${candidate.contextLengthTokens.toLocaleString("en-US")} tokens`);
@@ -302,14 +302,15 @@ export function formatCandidateCriterion(candidate: RoutingCandidate): string {
   for (const scope of ["provider", "model"] as const) {
     const quota = candidate.weeklyQuota?.[scope];
     const reset = quota?.resetsInMinutes == null ? "" : `, resets in ${quota.resetsInMinutes} min`;
-    const balance = quota ? `${Math.round(quota.remainingPercent * 10) / 10}% remaining${reset}` : "unknown";
+    const balance = quota ? `${Math.round(quota.remainingPercent * 10) / 10}% remaining${reset} (${quota.pool})` : "unknown";
     parts.push(`Weekly ${scope} quota: ${balance}`);
   }
 
   const costParts: string[] = [];
-  if (candidate.sessionCosts.uncachedInputCostUsd !== null) {
+  const switchingCost = sameModel ? 0 : candidate.sessionCosts.uncachedInputCostUsd;
+  if (switchingCost !== null) {
     costParts.push(
-      `Session uncached read cost: ${fmtUsd(candidate.sessionCosts.uncachedInputCostUsd, 4)}`,
+      `Switching cost: ${fmtUsd(switchingCost, 4)}`,
     );
   }
   if (candidate.sessionCosts.sessionOutputCostUsd !== null) {

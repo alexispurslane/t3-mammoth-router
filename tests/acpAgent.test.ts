@@ -305,7 +305,7 @@ describe("createRouterAgentApp", () => {
         pollIntervalMs: 1,
         decideCandidate: async ({ candidates }) => {
           seenModels.push(...candidates.map(c => c.modelId));
-          criteria.push(...candidates.map(formatCandidateCriterion));
+          criteria.push(...candidates.map(candidate => formatCandidateCriterion(candidate)));
           return { candidate: candidates[0]!, source: "mammoth", confidence: 0.8 };
         },
       });

@@ -53,6 +53,7 @@ export function applyRoutingPolicy(input: {
   readonly profile: RoutingProfile;
   readonly now: number;
 }): ReadonlyArray<RoutingCandidate> {
+  const poolAliases = new Map<string, string>();
   const available = input.candidates.flatMap(candidate => {
     const snapshot = input.snapshots.get(candidate.providerInstanceId);
     if (!snapshot || input.now - snapshot.checkedAt > MAX_SNAPSHOT_AGE_MS) return [candidate];
@@ -64,7 +65,11 @@ export function applyRoutingPolicy(input: {
       if (window.usedPercent === 100) return [];
       const remainingPercent = 100 - window.usedPercent;
       if (window.weekly && remainingPercent < (weeklyQuota[scope]?.remainingPercent ?? Infinity)) {
+        const poolKey = JSON.stringify([candidate.driverKind, snapshot.credentialFingerprint ?? candidate.providerInstanceId, window.id]);
+        const pool = poolAliases.get(poolKey) ?? `pool-${poolAliases.size + 1}`;
+        poolAliases.set(poolKey, pool);
         weeklyQuota[scope] = {
+          pool,
           remainingPercent,
           resetsInMinutes: window.resetsAt === null ? null : Math.ceil((window.resetsAt - input.now) / MINUTE_MS),
         };

@@ -41,6 +41,7 @@ export interface RouterAgentDeps {
   readonly routingPreferences?: RoutingPreferences;
   readonly decideCandidate: (input: {
     readonly profile: RoutingProfile;
+    readonly currentSelection: WorkerModelSelection | null;
     readonly state: string;
     readonly candidates: ReadonlyArray<RoutingCandidate>;
   }) => Promise<RoutingDecision>;
@@ -381,9 +382,6 @@ export function createRouterAgentApp(deps: RouterAgentDeps): AgentApp {
 
         const state = buildDecisionState({
           turnCount: session.turnCount,
-          estimatedInputTokens: estimatedInputAfterPrompt,
-          estimatedOutputTokens: session.estimatedOutputTokens,
-          modalities: [...requiredModalities],
           history: session.history,
           currentPrompt: promptText,
         });
@@ -391,6 +389,7 @@ export function createRouterAgentApp(deps: RouterAgentDeps): AgentApp {
         const decision = await deps.decideCandidate({
           profile: session.routingProfile,
           state,
+          currentSelection: session.lastWorkerSelection,
           candidates,
         });
 
