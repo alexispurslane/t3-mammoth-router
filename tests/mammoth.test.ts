@@ -174,7 +174,7 @@ describe("chooseCandidateWithMammoth", () => {
         }) as typeof fetch,
       });
 
-      expect(state.startsWith("Routing default for implementation requests: Deliver the working feature end to end unless the user asked for a narrower deliverable.\nCurrent option:")).toBe(profile === "auto");
+      expect(state.startsWith("Routing default for implementation requests: Deliver the working feature end to end unless the user asked for a narrower deliverable.\nCurrent option:")).toBe(profile !== "fast");
       expect(instructions).toContain("a turn draws from both");
       expect(instructions).toContain("Choose a reserve option only when the best ordinary option presents a substantial risk");
       expect(Object.keys(criteria).sort()).toEqual(["option-1", "option-2"]);

@@ -226,7 +226,7 @@ export async function chooseCandidateWithMammoth(
     (sum, [k, v]) => sum + k.length + v.length + 8,
     0,
   );
-  const deliveryDefault = input.profile === "auto"
+  const deliveryDefault = input.profile !== "fast"
     ? "Routing default for implementation requests: Deliver the working feature end to end unless the user asked for a narrower deliverable.\n"
     : "";
   const maxStateChars = Math.max(1_500, 46_000 - criteriaChars - deliveryDefault.length);
