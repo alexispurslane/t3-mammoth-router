@@ -40,7 +40,7 @@ const DEFAULT_MAX_STATE_CHARS = 24_000;
 const PROFILE_INSTRUCTIONS: Readonly<Record<RoutingProfile, string>> = {
   auto:
     "Select the best (provider, model, effort) candidate for this coding assistant turn. " +
-    "Balance task difficulty, benchmark intelligence/engineering scores, latency, cost per task, " +
+    "Balance task difficulty, benchmark scores, latency, cost per task, " +
     "and session uncached read/output costs. Use cheaper, faster options for simple or routine requests " +
     "and stronger higher-effort options for hard debugging, architecture, or complex reasoning.",
   fast:
@@ -49,7 +49,7 @@ const PROFILE_INSTRUCTIONS: Readonly<Record<RoutingProfile, string>> = {
     "and low session read/output costs unless the prompt clearly requires frontier reasoning.",
   deep:
     "Select the highest-capability (provider, model, effort) candidate suited for this turn. " +
-    "Prioritize high Intelligence Index and Engineering/Coding scores and deeper thinking effort " +
+    "Prioritize high Intelligence Index and Coding Agent scores (when present) and deeper thinking effort " +
     "whenever the task involves non-trivial engineering, analysis, or multi-step reasoning.",
 };
 
@@ -104,8 +104,8 @@ export function buildDecisionState(input: DecisionStateInput): string {
 
 function scoreFallbackCandidate(candidate: RoutingCandidate, profile: RoutingProfile): number {
   const ii = candidate.ratings?.intelligenceIndex ?? 30;
-  const eng = candidate.ratings?.codingIndex ?? candidate.ratings?.engineeringIndex ?? ii;
-  const quality = ii * 0.5 + eng * 0.5;
+  const coding = candidate.ratings?.codingIndex ?? ii;
+  const quality = ii * 0.5 + coding * 0.5;
   const cost = candidate.ratings?.costPerTaskUsd ?? 3;
   const latency = candidate.ratings?.timePerTaskSeconds ?? candidate.ratings?.medianEndToEndSeconds ?? 30;
 

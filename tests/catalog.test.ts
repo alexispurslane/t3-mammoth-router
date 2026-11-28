@@ -267,11 +267,10 @@ describe("findArtificialAnalysisEntry", () => {
 });
 
 describe("extractBenchmarkRatings", () => {
-  test("extracts Free-tier metrics and substitutes engineering index when coding index is null", () => {
+  test("extracts Free-tier metrics and keeps codingIndex null when absent", () => {
     const ratings = extractBenchmarkRatings(SAMPLE_AA_ENTRIES[1]!);
     expect(ratings.intelligenceIndex).toBe(51.8);
     expect(ratings.codingIndex).toBeNull();
-    expect(ratings.engineeringIndex).toBe(57.8);
     expect(ratings.costPerTaskUsd).toBe(3.4647);
     expect(ratings.timePerTaskSeconds).toBeNull();
     expect(ratings.medianEndToEndSeconds).toBe(46.76);

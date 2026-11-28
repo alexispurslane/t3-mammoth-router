@@ -23,5 +23,5 @@ The router stays selected on the user's **Main thread** and never spawns downstr
 | Cost per task | `artificial_analysis_intelligence_index_cost.cost_per_task.total_cost` | Same |
 | Time per task | `performance.median_end_to_end_response_time_seconds` + `median_output_tokens_per_second` | `performance_v3.time_per_task_seconds` when present |
 | Intelligence Index | `evaluations.artificial_analysis_intelligence_index` | Same |
-| Coding Agent Index | `evaluations.artificial_analysis_engineering_index` (when `coding_index` is null) | `artificial_analysis_coding_index` when present |
+| Coding Agent Index | `null` when absent (not substituted with Engineering Index) | `evaluations.artificial_analysis_coding_index` when non-null |
 | AA-Omniscience v1.1 Accuracy | Omitted when absent on Free tier | Included automatically if present |

@@ -303,10 +303,50 @@ describe("buildRoutingCandidates", () => {
     expect(text).toContain("Frontier reasoning model for coding and computer use.");
     expect(text).toContain("1,050,000");
     expect(text).toContain("Intelligence Index: 60.3");
-    expect(text).toContain("Engineering Index: 63.7");
+    expect(text).not.toContain("Engineering Index");
+    expect(text).not.toContain("Coding Agent Index");
     expect(text).toContain("Cost/task: $2.07");
     expect(text).toContain("Median E2E latency: 48.6s");
     expect(text).toContain("Session uncached read cost: $0.4000");
     expect(text).toContain("Session output cost: $0.4000");
+  });
+
+  test("includes Coding Agent Index only when artificial_analysis_coding_index is non-null", () => {
+    const withCoding: LoadedCatalogs = {
+      modelsDev: CATALOGS.modelsDev,
+      artificialAnalysis: [
+        {
+          id: "1",
+          name: "GPT-6.2 Astra (High)",
+          slug: "gpt-6-2-astra-high",
+          evaluations: {
+            artificial_analysis_intelligence_index: 60.3,
+            artificial_analysis_coding_index: 64.2,
+            artificial_analysis_engineering_index: 63.7,
+          },
+          artificial_analysis_intelligence_index_cost: { cost_per_task: { total_cost: 2.0739 } },
+          performance: {
+            median_end_to_end_response_time_seconds: 48.64,
+            median_output_tokens_per_second: 37.7,
+          },
+        },
+      ],
+    };
+    const result = buildRoutingCandidates({
+      capabilities: CAPABILITIES,
+      catalogs: withCoding,
+      session: {
+        turnCount: 0,
+        requiredModalities: new Set(["text"]),
+        estimatedSessionInputTokens: 2_000,
+        estimatedSessionOutputTokens: 0,
+      },
+    });
+    const astraHigh = result.candidates.find(
+      (c) => c.key === "codex|gpt-6.2-astra|reasoningEffort=high",
+    )!;
+    const text = formatCandidateCriterion(astraHigh);
+    expect(text).toContain("Coding Agent Index: 64.2");
+    expect(text).not.toContain("Engineering Index");
   });
 });

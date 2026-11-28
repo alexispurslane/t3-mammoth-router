@@ -279,8 +279,6 @@ export function formatCandidateCriterion(candidate: RoutingCandidate): string {
     }
     if (r.codingIndex !== null) {
       metrics.push(`Coding Agent Index: ${r.codingIndex.toFixed(1)}`);
-    } else if (r.engineeringIndex !== null) {
-      metrics.push(`Engineering Index: ${r.engineeringIndex.toFixed(1)}`);
     }
     if (r.omniscienceAccuracy !== null) {
       metrics.push(`AA-Omniscience v1.1 Accuracy: ${r.omniscienceAccuracy.toFixed(1)}`);
