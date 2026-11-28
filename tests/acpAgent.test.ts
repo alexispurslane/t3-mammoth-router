@@ -1,0 +1,402 @@
+import { describe, expect, test } from "bun:test";
+import { mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import {
+  client,
+  PROTOCOL_VERSION,
+  type SessionNotification,
+} from "@agentclientprotocol/sdk";
+import { createRouterAgentApp } from "../src/acpAgent.ts";
+import type { LoadedCatalogs } from "../src/catalog.ts";
+import type { OrchestratorCapabilities } from "../src/candidates.ts";
+import type { RoutingDecision } from "../src/mammoth.ts";
+import { SessionStore, type WorkerModelSelection } from "../src/sessionStore.ts";
+import type {
+  T3McpBridge,
+  WorkerActivityPage,
+  WorkerAttachmentUpload,
+} from "../src/t3McpClient.ts";
+
+const TEST_CAPABILITIES: OrchestratorCapabilities = {
+  providers: [
+    {
+      providerInstanceId: "opencode_neuralwatt",
+      driverKind: "opencode",
+      displayName: "NeuralWatt",
+      canRunCrossProviderChildTask: true,
+      models: [
+        {
+          id: "neuralwatt/deepseek-v4.1-flash",
+          label: "DeepSeek V4.1 Flash",
+          favorite: true,
+          options: [{ id: "variant", values: ["low", "high"], default: "high" }],
+        },
+      ],
+    },
+    {
+      providerInstanceId: "claudeAgent",
+      driverKind: "claudeAgent",
+      displayName: "Claude",
+      canRunCrossProviderChildTask: true,
+      models: [
+        {
+          id: "claude-opus-5-5",
+          label: "Claude Opus 5.5",
+          favorite: true,
+          options: [{ id: "effort", values: ["medium", "high"], default: "medium" }],
+        },
+      ],
+    },
+  ],
+};
+
+const TEST_CATALOGS: LoadedCatalogs = {
+  modelsDev: {
+    neuralwatt: {
+      models: {
+        "deepseek-v4.1-flash": {
+          id: "deepseek-v4.1-flash",
+          name: "DeepSeek V4.1 Flash",
+          description: "Fast coding model.",
+          tool_call: true,
+          modalities: { input: ["text", "image"], output: ["text"] },
+          limit: { context: 1_000_000, output: 128_000 },
+          cost: { input: 0.15, output: 0.6 },
+        },
+      },
+    },
+    anthropic: {
+      models: {
+        "claude-opus-5-5": {
+          id: "claude-opus-5-5",
+          name: "Claude Opus 5.5",
+          description: "Deep agentic coding model.",
+          tool_call: true,
+          modalities: { input: ["text", "image", "pdf"], output: ["text"] },
+          limit: { context: 1_000_000, output: 128_000 },
+          cost: { input: 4, output: 20 },
+        },
+      },
+    },
+  },
+  artificialAnalysis: [],
+};
+
+class FakeT3McpBridge implements T3McpBridge {
+  public startedTasks: Array<{ prompt: string; selection: WorkerModelSelection }> = [];
+  public configuredSelections: Array<{ threadId: string; selection: WorkerModelSelection }> = [];
+  public sentMessages: Array<{
+    threadId: string;
+    message: string;
+    attachments: ReadonlyArray<WorkerAttachmentUpload>;
+  }> = [];
+  public cancelledTasks: string[] = [];
+  private turnIndex = 0;
+
+  async getCapabilities(): Promise<OrchestratorCapabilities> {
+    return TEST_CAPABILITIES;
+  }
+
+  async startBackingWorker(input: {
+    readonly prompt: string;
+    readonly selection: WorkerModelSelection;
+    readonly title?: string;
+  }): Promise<{ readonly taskId: string; readonly childThreadId: string }> {
+    this.startedTasks.push({ prompt: input.prompt, selection: input.selection });
+    this.turnIndex = 1;
+    return { taskId: "task-1", childThreadId: "worker-thread-1" };
+  }
+
+  async configureWorker(threadId: string, selection: WorkerModelSelection): Promise<void> {
+    this.configuredSelections.push({ threadId, selection });
+  }
+
+  async sendToWorker(input: {
+    readonly threadId: string;
+    readonly message: string;
+    readonly attachments?: ReadonlyArray<WorkerAttachmentUpload>;
+  }): Promise<{ readonly runId: string; readonly taskId?: string }> {
+    this.sentMessages.push({
+      threadId: input.threadId,
+      message: input.message,
+      attachments: input.attachments ?? [],
+    });
+    this.turnIndex += 1;
+    return { runId: `run-${this.turnIndex}`, taskId: `task-${this.turnIndex}` };
+  }
+
+  async readWorkerActivity(
+    _threadId: string,
+    afterPosition: number,
+  ): Promise<WorkerActivityPage> {
+    const items =
+      this.turnIndex === 1
+        ? [
+            {
+              position: 0,
+              itemId: "item-1",
+              type: "assistant_message",
+              status: "completed",
+              title: null,
+              text: "Turn 1 handled by DeepSeek.",
+            },
+          ]
+        : [
+            {
+              position: 1,
+              itemId: "item-2",
+              type: "tool_call",
+              status: "completed",
+              title: "Read src/index.ts",
+              text: "ok",
+            },
+            {
+              position: 2,
+              itemId: "item-3",
+              type: "assistant_message",
+              status: "completed",
+              title: null,
+              text: "Turn 2 handled by Claude Opus.",
+            },
+          ];
+
+    return {
+      threadStatus: "idle",
+      latestRunStatus: "completed",
+      items: items.filter((item) => item.position > afterPosition),
+    };
+  }
+
+  async cancelWorkerTask(taskId: string): Promise<void> {
+    this.cancelledTasks.push(taskId);
+  }
+}
+
+describe("createRouterAgentApp", () => {
+  test("routes turn 1 via delegate_task and reroutes turn 2 on the same backing worker via t3_thread_configure + t3_thread_send", async () => {
+    const stateDir = await mkdtemp(join(tmpdir(), "tmr-acp-"));
+    try {
+      const store = new SessionStore(stateDir);
+      await store.load();
+      const mcp = new FakeT3McpBridge();
+      let routeCall = 0;
+
+      const agentApp = createRouterAgentApp({
+        sessionStore: store,
+        t3Mcp: mcp,
+        loadCatalogs: async () => TEST_CATALOGS,
+        pollIntervalMs: 5,
+        decideCandidate: async ({ candidates }): Promise<RoutingDecision> => {
+          routeCall += 1;
+          const targetModel = routeCall === 1 ? "neuralwatt/deepseek-v4.1-flash" : "claude-opus-5-5";
+          const chosen = candidates.find((c) => c.modelId === targetModel)!;
+          return { candidate: chosen, source: "mammoth", confidence: 0.91 };
+        },
+      });
+
+      const notifications: SessionNotification[] = [];
+      const testClient = client().onNotification("session/update", ({ params }) => {
+        notifications.push(params);
+      });
+
+      await testClient.connectWith(agentApp, async (cx) => {
+        const init = await cx.request("initialize", {
+          protocolVersion: PROTOCOL_VERSION,
+          clientCapabilities: {},
+        });
+        expect(init.agentCapabilities?.loadSession).toBe(true);
+        expect(init.agentCapabilities?.promptCapabilities?.image).toBe(true);
+
+        const created = await cx.request("session/new", {
+          cwd: "/tmp/repo",
+          mcpServers: [],
+        });
+        expect(created.sessionId.length).toBeGreaterThan(0);
+        expect(created.configOptions?.[0]?.category).toBe("model");
+
+        const turn1 = await cx.request("session/prompt", {
+          sessionId: created.sessionId,
+          prompt: [{ type: "text", text: "What does package.json contain?" }],
+        });
+        expect(turn1.stopReason).toBe("end_turn");
+        expect(mcp.startedTasks).toHaveLength(1);
+        expect(mcp.startedTasks[0]?.selection.modelId).toBe("neuralwatt/deepseek-v4.1-flash");
+
+        const turn2 = await cx.request("session/prompt", {
+          sessionId: created.sessionId,
+          prompt: [{ type: "text", text: "Refactor the entire concurrency scheduler." }],
+        });
+        expect(turn2.stopReason).toBe("end_turn");
+        expect(mcp.configuredSelections).toHaveLength(1);
+        expect(mcp.configuredSelections[0]?.threadId).toBe("worker-thread-1");
+        expect(mcp.configuredSelections[0]?.selection.modelId).toBe("claude-opus-5-5");
+        expect(mcp.sentMessages).toHaveLength(1);
+        expect(mcp.sentMessages[0]?.threadId).toBe("worker-thread-1");
+      });
+
+      const relayedMessages = notifications
+        .filter((n) => n.update.sessionUpdate === "agent_message_chunk")
+        .map((n) => (n.update.sessionUpdate === "agent_message_chunk" && n.update.content.type === "text" ? n.update.content.text : ""));
+      expect(relayedMessages.join("")).toContain("Turn 1 handled by DeepSeek.");
+      expect(relayedMessages.join("")).toContain("Turn 2 handled by Claude Opus.");
+
+      const relayedTools = notifications.filter((n) => n.update.sessionUpdate === "tool_call");
+      expect(relayedTools).toHaveLength(1);
+      store.checkInvariants();
+    } finally {
+      await rm(stateDir, { recursive: true, force: true });
+    }
+  });
+
+  test("relays incremental deltas for in-progress items without losing trailing chunks", async () => {
+    const stateDir = await mkdtemp(join(tmpdir(), "tmr-acp-stream-"));
+    try {
+      const store = new SessionStore(stateDir);
+      await store.load();
+      let poll = 0;
+
+      const streamingMcp: T3McpBridge = {
+        getCapabilities: async () => TEST_CAPABILITIES,
+        startBackingWorker: async () => ({ taskId: "t-stream", childThreadId: "w-stream" }),
+        configureWorker: async () => {},
+        sendToWorker: async () => ({ runId: "r-1", taskId: "t-stream" }),
+        cancelWorkerTask: async () => {},
+        readWorkerActivity: async (_threadId, afterPosition) => {
+          poll += 1;
+          const item =
+            poll === 1
+              ? {
+                  position: 0,
+                  itemId: "msg-1",
+                  type: "assistant_message",
+                  status: "in_progress",
+                  title: null,
+                  text: "Hello ",
+                }
+              : {
+                  position: 0,
+                  itemId: "msg-1",
+                  type: "assistant_message",
+                  status: "completed",
+                  title: null,
+                  text: "Hello world!",
+                };
+          return {
+            threadStatus: poll === 1 ? "running" : "idle",
+            latestRunStatus: poll === 1 ? "running" : "completed",
+            items: item.position > afterPosition ? [item] : [],
+          };
+        },
+      };
+
+      const agentApp = createRouterAgentApp({
+        sessionStore: store,
+        t3Mcp: streamingMcp,
+        loadCatalogs: async () => TEST_CATALOGS,
+        pollIntervalMs: 5,
+        decideCandidate: async ({ candidates }) => ({
+          candidate: candidates[0]!,
+          source: "mammoth",
+          confidence: 0.8,
+        }),
+      });
+
+      const chunks: string[] = [];
+      const testClient = client().onNotification("session/update", ({ params }) => {
+        if (
+          params.update.sessionUpdate === "agent_message_chunk" &&
+          params.update.content.type === "text"
+        ) {
+          chunks.push(params.update.content.text);
+        }
+      });
+
+      await testClient.connectWith(agentApp, async (cx) => {
+        await cx.request("initialize", { protocolVersion: PROTOCOL_VERSION, clientCapabilities: {} });
+        const s = await cx.request("session/new", { cwd: "/tmp/repo", mcpServers: [] });
+        const res = await cx.request("session/prompt", {
+          sessionId: s.sessionId,
+          prompt: [{ type: "text", text: "Say hi" }],
+        });
+        expect(res.stopReason).toBe("end_turn");
+      });
+
+      expect(chunks).toEqual(["Hello ", "world!"]);
+      store.checkInvariants();
+    } finally {
+      await rm(stateDir, { recursive: true, force: true });
+    }
+  });
+
+  test("handles session/set_config_option, session/load, and session/cancel cleanly", async () => {
+    const stateDir = await mkdtemp(join(tmpdir(), "tmr-acp-cancel-"));
+    try {
+      const store = new SessionStore(stateDir);
+      await store.load();
+      const cancelled: string[] = [];
+      let seenProfile: string | undefined;
+
+      const hangingMcp: T3McpBridge = {
+        getCapabilities: async () => TEST_CAPABILITIES,
+        startBackingWorker: async () => ({ taskId: "t-hang", childThreadId: "w-hang" }),
+        configureWorker: async () => {},
+        sendToWorker: async () => ({ runId: "r-1", taskId: "t-hang" }),
+        cancelWorkerTask: async (taskId) => {
+          cancelled.push(taskId);
+        },
+        readWorkerActivity: async () => ({
+          threadStatus: "running",
+          latestRunStatus: "running",
+          items: [],
+        }),
+      };
+
+      const agentApp = createRouterAgentApp({
+        sessionStore: store,
+        t3Mcp: hangingMcp,
+        loadCatalogs: async () => TEST_CATALOGS,
+        pollIntervalMs: 10,
+        decideCandidate: async ({ profile, candidates }) => {
+          seenProfile = profile;
+          return { candidate: candidates[0]!, source: "mammoth", confidence: 0.7 };
+        },
+      });
+
+      const testClient = client();
+      await testClient.connectWith(agentApp, async (cx) => {
+        await cx.request("initialize", { protocolVersion: PROTOCOL_VERSION, clientCapabilities: {} });
+        const s = await cx.request("session/new", { cwd: "/tmp/repo", mcpServers: [] });
+        const cfg = await cx.request("session/set_config_option", {
+          sessionId: s.sessionId,
+          configId: "model",
+          value: "deep",
+        });
+        expect(cfg.configOptions[0]?.type).toBe("select");
+
+        const loaded = await cx.request("session/load", {
+          sessionId: s.sessionId,
+          cwd: "/tmp/repo",
+          mcpServers: [],
+        });
+        expect(loaded?.configOptions?.[0]?.type).toBe("select");
+
+        const promptPromise = cx.request("session/prompt", {
+          sessionId: s.sessionId,
+          prompt: [{ type: "text", text: "Long task" }],
+        });
+        setTimeout(() => {
+          void cx.notify("session/cancel", { sessionId: s.sessionId });
+        }, 25);
+        const res = await promptPromise;
+        expect(res.stopReason).toBe("cancelled");
+      });
+
+      expect(seenProfile).toBe("deep");
+      expect(cancelled).toEqual(["t-hang"]);
+      store.checkInvariants();
+    } finally {
+      await rm(stateDir, { recursive: true, force: true });
+    }
+  });
+});
