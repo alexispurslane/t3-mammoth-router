@@ -68,6 +68,10 @@ const GENERAL_RULES = `General model-selection rules:
 
 When the session already specifies the protocol and its invariants, judge the difficulty of implementing and testing those decisions. When the worker must decide the protocol, ordering, invariants or recovery semantics, give extra weight to judgment and reliability: a modest capability gain can justify a higher price.
 
+Distinguish who owns the design decision on this turn from how long or technical the prompt looks:
+- Orchestration and synthesis turns: when a turn delivers child results, benchmark numbers, failure reports, or progress updates to an active thread, the worker is often acting as an orchestrator that must diagnose causes, spot flawed assumptions, decide whether to pivot, or design the next brief. Treat synthesis and decision turns as high-judgment work (weigh Omniscience and Intelligence strongly), rather than as routine status follow-ups. Use a cheaper option only when the turn is purely mechanical bookkeeping with no diagnosis or decision to make.
+- Prescriptive briefs vs. open briefs: a long, detailed prompt does not by itself justify a reserve option. When a brief already names the root cause, the design, the target files or steps, and the verification checks, treat it as bounded execution and prefer a strong ordinary option over a reserve option unless executing it reliably still exceeds what ordinary options can handle. Reserve options belong on open-ended investigations, unguided architecture or design work, hard root-cause diagnosis, and independent code reviews looking for unknown defects.
+
 Benchmark times are rounded to the nearest tenth of a minute.
 
 Interpret the benchmarks as the user's routing heuristics:
