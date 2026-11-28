@@ -168,6 +168,8 @@ describe("chooseCandidateWithMammoth", () => {
       });
 
       expect(state.startsWith("Routing default for implementation requests: Deliver the working feature end to end unless the user asked for a narrower deliverable.\nCurrent option:")).toBe(profile === "auto");
+      expect(instructions).toContain("a turn draws from both");
+      expect(instructions).toContain("Use options with a separate weekly model allowance sparingly");
       expect(instructions).toContain("54 to 56");
       expect(instructions).toContain("30 to 35");
       expect(instructions.includes("disproportionately large increase in benchmark cost per task")).toBe(profile === "auto");
