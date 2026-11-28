@@ -128,7 +128,9 @@ describe("chooseCandidateWithMammoth", () => {
     expect(questions.route?.instructions).toContain("accurately and autonomously");
     expect(questions.route?.instructions).toContain("decide what to do");
     expect(questions.route?.instructions).toContain("when Omniscience is low");
-    expect(questions.route?.instructions).toContain("reliable verification loop");
+    expect(questions.route?.instructions).toContain("machine-checkable condition");
+    expect(questions.route?.instructions).toContain("claims outside that check");
+    expect(questions.route?.instructions).toContain("Reading primary sources");
     expect(questions.route?.instructions).toContain("web research");
     expect(questions.route?.type).toBe("choice");
 
