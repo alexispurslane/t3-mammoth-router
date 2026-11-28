@@ -207,9 +207,26 @@ async function emitSessionText(
 
 function mapToolStatus(status: string): "pending" | "in_progress" | "completed" | "failed" {
   if (status === "completed") return "completed";
-  if (status === "failed" || status === "error") return "failed";
+  if (TERMINAL_RUN_STATUSES.has(status)) return "failed";
   if (status === "pending" || status === "queued") return "pending";
   return "in_progress";
+}
+
+interface RelayedToolCall {
+  readonly status: ReturnType<typeof mapToolStatus>;
+  readonly output: string;
+}
+
+/** T3 MCP renders command activity as "$ " plus the command, then the output on the next line. */
+function commandFromActivity(item: WorkerActivityItem): { command: string; output: string } {
+  const text = item.text ?? "";
+  if (!text.startsWith("$ ")) {
+    return { command: item.title ?? "Run command", output: text };
+  }
+  const newline = text.indexOf("\n");
+  return newline === -1
+    ? { command: text.slice(2), output: "" }
+    : { command: text.slice(2, newline), output: text.slice(newline + 1) };
 }
 
 /**
@@ -417,8 +434,7 @@ export function createRouterAgentApp(deps: RouterAgentDeps): AgentApp {
         // Poll backing worker activity incrementally and relay updates over ACP.
         let cursor = session.lastReadPosition;
         const emittedTextLengths = new Map<string, number>();
-        const startedToolCalls = new Set<string>();
-        const completedToolCalls = new Set<string>();
+        const relayedToolCalls = new Map<string, RelayedToolCall>();
         const assistantTexts: string[] = [];
         let addedOutputTokens = 0;
 
@@ -431,8 +447,7 @@ export function createRouterAgentApp(deps: RouterAgentDeps): AgentApp {
               params.sessionId,
               item,
               emittedTextLengths,
-              startedToolCalls,
-              completedToolCalls,
+              relayedToolCalls,
             );
             if (relayedDelta.assistantText.length > 0) {
               assistantTexts.push(relayedDelta.assistantText);
@@ -484,8 +499,7 @@ async function relayActivityItem(
   sessionId: string,
   item: WorkerActivityItem,
   emittedTextLengths: Map<string, number>,
-  startedToolCalls: Set<string>,
-  completedToolCalls: Set<string>,
+  relayedToolCalls: Map<string, RelayedToolCall>,
 ): Promise<{ readonly assistantText: string; readonly outputTokens: number }> {
   const fullText = item.text ?? "";
   const prevLen = emittedTextLengths.get(item.itemId) ?? 0;
@@ -516,35 +530,36 @@ async function relayActivityItem(
     item.type === "mcp_tool_call"
   ) {
     const status = mapToolStatus(item.status);
-    if (!startedToolCalls.has(item.itemId)) {
-      startedToolCalls.add(item.itemId);
-      await clientCtx.notify("session/update", {
-        sessionId,
-        update: {
-          sessionUpdate: "tool_call",
-          toolCallId: item.itemId,
-          title: item.title ?? item.type,
-          status,
-        },
-      });
+    const terminal = status === "completed" || status === "failed";
+    const command = item.type === "command_execution" ? commandFromActivity(item) : null;
+    const output = command ? command.output : terminal ? fullText : "";
+    const previous = relayedToolCalls.get(item.itemId);
+    if (previous?.status === status && previous.output === output) {
+      return { assistantText: "", outputTokens: 0 };
     }
-    if ((status === "completed" || status === "failed") && !completedToolCalls.has(item.itemId)) {
-      completedToolCalls.add(item.itemId);
-      await clientCtx.notify("session/update", {
-        sessionId,
-        update: {
-          sessionUpdate: "tool_call_update",
-          toolCallId: item.itemId,
-          status,
-          ...(fullText.length > 0
-            ? {
-                content: [{ type: "content", content: { type: "text", text: fullText } }],
-              }
-            : {}),
-        },
-      });
-      return { assistantText: "", outputTokens: estimateTextTokens(fullText) };
-    }
+    relayedToolCalls.set(item.itemId, { status, output });
+
+    const result = command
+      ? output.length > 0 || previous?.output
+        ? { rawOutput: output }
+        : {}
+      : output.length > 0
+        ? { content: [{ type: "content" as const, content: { type: "text" as const, text: output } }] }
+        : {};
+    await clientCtx.notify("session/update", {
+      sessionId,
+      update: !previous
+        ? {
+            sessionUpdate: "tool_call",
+            toolCallId: item.itemId,
+            title: command?.command ?? item.title ?? item.type,
+            ...(command ? { kind: "execute", rawInput: { command: command.command } } : {}),
+            status,
+            ...result,
+          }
+        : { sessionUpdate: "tool_call_update", toolCallId: item.itemId, status, ...result },
+    });
+    return { assistantText: "", outputTokens: terminal ? estimateTextTokens(output) : 0 };
   }
 
   return { assistantText: "", outputTokens: 0 };

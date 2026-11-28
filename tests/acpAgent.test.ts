@@ -329,6 +329,102 @@ describe("createRouterAgentApp", () => {
     }
   });
 
+  test("relays a worker command with its input, live output, and final status", async () => {
+    const stateDir = await mkdtemp(join(tmpdir(), "tmr-acp-command-"));
+    try {
+      const store = new SessionStore(stateDir);
+      await store.load();
+      const command = "printf 'one\\ntwo\\n'";
+      const stem = `$ ${command}`;
+      const snapshots = [
+        { status: "running", text: stem },
+        { status: "running", text: `${stem}\none\n` },
+        { status: "running", text: `${stem}\none\n` },
+        { status: "completed", text: `${stem}\none\ntwo\n` },
+      ];
+      let poll = 0;
+      class CommandWorker extends FakeT3McpBridge {
+        override async readWorkerActivity(): Promise<WorkerActivityPage> {
+          const snapshot = snapshots[poll++]!;
+          return {
+            threadStatus: snapshot.status,
+            latestRunStatus: snapshot.status,
+            items: [
+              { position: 0, itemId: "cmd-1", type: "command_execution", title: null, ...snapshot },
+              ...(snapshot.status === "completed"
+                ? [{
+                    position: 1,
+                    itemId: "cmd-2",
+                    type: "command_execution",
+                    title: null,
+                    status: "failed",
+                    text: "$ cat missing.txt\ncat: missing.txt: No such file or directory",
+                  }]
+                : []),
+            ],
+          };
+        }
+      }
+
+      const app = createRouterAgentApp({
+        sessionStore: store,
+        t3Mcp: new CommandWorker(),
+        loadCatalogs: async () => TEST_CATALOGS,
+        pollIntervalMs: 1,
+        decideCandidate: async ({ candidates }) => ({
+          candidate: candidates[0]!,
+          source: "mammoth",
+          confidence: 0.8,
+        }),
+      });
+      const toolUpdates: SessionNotification["update"][] = [];
+      const testClient = client().onNotification("session/update", ({ params: { update } }) => {
+        if (update.sessionUpdate === "tool_call" || update.sessionUpdate === "tool_call_update") {
+          toolUpdates.push(update);
+        }
+      });
+      await testClient.connectWith(app, async (cx) => {
+        await cx.request("initialize", { protocolVersion: PROTOCOL_VERSION, clientCapabilities: {} });
+        const { sessionId } = await cx.request("session/new", { cwd: "/tmp/repo", mcpServers: [] });
+        await cx.request("session/prompt", { sessionId, prompt: [{ type: "text", text: "Print two lines" }] });
+      });
+
+      expect(toolUpdates).toEqual([
+        {
+          sessionUpdate: "tool_call",
+          toolCallId: "cmd-1",
+          title: command,
+          kind: "execute",
+          status: "in_progress",
+          rawInput: { command },
+        },
+        {
+          sessionUpdate: "tool_call_update",
+          toolCallId: "cmd-1",
+          status: "in_progress",
+          rawOutput: "one\n",
+        },
+        {
+          sessionUpdate: "tool_call_update",
+          toolCallId: "cmd-1",
+          status: "completed",
+          rawOutput: "one\ntwo\n",
+        },
+        {
+          sessionUpdate: "tool_call",
+          toolCallId: "cmd-2",
+          title: "cat missing.txt",
+          kind: "execute",
+          status: "failed",
+          rawInput: { command: "cat missing.txt" },
+          rawOutput: "cat: missing.txt: No such file or directory",
+        },
+      ]);
+    } finally {
+      await rm(stateDir, { recursive: true, force: true });
+    }
+  });
+
   test("handles session/set_config_option, session/load, and session/cancel cleanly", async () => {
     const stateDir = await mkdtemp(join(tmpdir(), "tmr-acp-cancel-"));
     try {
