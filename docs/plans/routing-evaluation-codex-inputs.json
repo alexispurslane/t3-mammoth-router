@@ -1,0 +1,843 @@
+{
+  "controls": {
+    "baselineCommit": "88431a1",
+    "model": "mammoth-1",
+    "profile": "auto",
+    "orders": [
+      {
+        "providers": [
+          "codex",
+          "claudeAgent",
+          "opencode_neuralwatt",
+          "antigravity"
+        ],
+        "reverseWithinProvider": false
+      },
+      {
+        "providers": [
+          "claudeAgent",
+          "opencode_neuralwatt",
+          "antigravity",
+          "codex"
+        ],
+        "reverseWithinProvider": false
+      }
+    ],
+    "variants": [
+      "original",
+      "neutralTask",
+      "withoutDescriptions",
+      "opaqueKeys",
+      "anonymousIdentity",
+      "effortOnlyNoIdentity",
+      "effortOnlyRotatedIds",
+      "effortOnlyRotatedNames"
+    ],
+    "cases": [
+      {
+        "id": "A1",
+        "attempts": [
+          {
+            "orderIndex": 0,
+            "results": {
+              "original": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+                "rank": null,
+                "codexProbability": 0.8708456086493771
+              },
+              "neutralTask": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+                "rank": null,
+                "codexProbability": 0.8508929349152745
+              },
+              "withoutDescriptions": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=high",
+                "rank": null,
+                "codexProbability": 0.8608507100977244
+              },
+              "opaqueKeys": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+                "rank": null,
+                "codexProbability": 0.8583164543679065
+              },
+              "anonymousIdentity": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+                "rank": null,
+                "codexProbability": 0.8213121346579273
+              },
+              "effortOnlyNoIdentity": {
+                "choice": "claudeAgent|claude-fable-5-2|effort=medium",
+                "rank": null,
+                "codexProbability": 0.3043338179317455
+              },
+              "effortOnlyRotatedIds": {
+                "choice": "claudeAgent|claude-fable-5-2|effort=medium",
+                "rank": null,
+                "codexProbability": 0.3132948689869958
+              },
+              "effortOnlyRotatedNames": {
+                "choice": "antigravity|gemini-4-neon|thought_level=medium",
+                "rank": null,
+                "codexProbability": 0.3183730629672794
+              }
+            }
+          },
+          {
+            "orderIndex": 2,
+            "results": {
+              "original": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+                "rank": null,
+                "codexProbability": 0.7310863550729527
+              },
+              "neutralTask": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+                "rank": null,
+                "codexProbability": 0.691548771829956
+              },
+              "withoutDescriptions": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+                "rank": null,
+                "codexProbability": 0.724283445646169
+              },
+              "opaqueKeys": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+                "rank": null,
+                "codexProbability": 0.7652690237082707
+              },
+              "anonymousIdentity": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+                "rank": null,
+                "codexProbability": 0.7953349313103402
+              },
+              "effortOnlyNoIdentity": {
+                "choice": "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=medium",
+                "rank": null,
+                "codexProbability": 0.29143335420779
+              },
+              "effortOnlyRotatedIds": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+                "rank": null,
+                "codexProbability": 0.3313650818887119
+              },
+              "effortOnlyRotatedNames": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+                "rank": null,
+                "codexProbability": 0.396702653784911
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "A3",
+        "attempts": [
+          {
+            "orderIndex": 0,
+            "results": {
+              "original": {
+                "choice": "codex|gpt-6.2-astra|reasoningEffort=high",
+                "rank": null,
+                "codexProbability": 0.7204914080951077
+              },
+              "neutralTask": {
+                "choice": "codex|gpt-6.2-astra|reasoningEffort=high",
+                "rank": null,
+                "codexProbability": 0.6768887350433472
+              },
+              "withoutDescriptions": {
+                "choice": "codex|gpt-6.2-astra|reasoningEffort=high",
+                "rank": null,
+                "codexProbability": 0.7216288811394387
+              },
+              "opaqueKeys": {
+                "choice": "codex|gpt-6.2-astra|reasoningEffort=high",
+                "rank": null,
+                "codexProbability": 0.6865064870503665
+              },
+              "anonymousIdentity": {
+                "choice": "codex|gpt-6.2-astra|reasoningEffort=high",
+                "rank": null,
+                "codexProbability": 0.6421197782979975
+              },
+              "effortOnlyNoIdentity": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=high",
+                "rank": null,
+                "codexProbability": 0.3740502304341656
+              },
+              "effortOnlyRotatedIds": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=high",
+                "rank": null,
+                "codexProbability": 0.36633865500536505
+              },
+              "effortOnlyRotatedNames": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=high",
+                "rank": null,
+                "codexProbability": 0.32840496247270556
+              }
+            }
+          },
+          {
+            "orderIndex": 2,
+            "results": {
+              "original": {
+                "choice": "antigravity|gemini-4-neon|thought_level=high",
+                "rank": 1,
+                "codexProbability": 0.4776151581344431
+              },
+              "neutralTask": {
+                "choice": "antigravity|gemini-4-neon|thought_level=high",
+                "rank": 1,
+                "codexProbability": 0.4277658483797874
+              },
+              "withoutDescriptions": {
+                "choice": "antigravity|gemini-4-neon|thought_level=high",
+                "rank": 1,
+                "codexProbability": 0.5438406215970905
+              },
+              "opaqueKeys": {
+                "choice": "antigravity|gemini-4-neon|thought_level=high",
+                "rank": 1,
+                "codexProbability": 0.5404446851408241
+              },
+              "anonymousIdentity": {
+                "choice": "antigravity|gemini-4-neon|thought_level=high",
+                "rank": 1,
+                "codexProbability": 0.5745530244007544
+              },
+              "effortOnlyNoIdentity": {
+                "choice": "claudeAgent|claude-opus-5-5|effort=high",
+                "rank": 2,
+                "codexProbability": 0.2550337132528519
+              },
+              "effortOnlyRotatedIds": {
+                "choice": "claudeAgent|claude-opus-5-5|effort=high",
+                "rank": 2,
+                "codexProbability": 0.2768517533066395
+              },
+              "effortOnlyRotatedNames": {
+                "choice": "codex|gpt-6.2-astra|reasoningEffort=high",
+                "rank": null,
+                "codexProbability": 0.4263868849043776
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "C2",
+        "attempts": [
+          {
+            "orderIndex": 0,
+            "results": {
+              "original": {
+                "choice": "codex|gpt-6.2-astra|reasoningEffort=high",
+                "rank": null,
+                "codexProbability": 0.6382698322500328
+              },
+              "neutralTask": {
+                "choice": "codex|gpt-6.2-astra|reasoningEffort=high",
+                "rank": null,
+                "codexProbability": 0.6288240812249138
+              },
+              "withoutDescriptions": {
+                "choice": "codex|gpt-6.2-astra|reasoningEffort=high",
+                "rank": null,
+                "codexProbability": 0.594463260749527
+              },
+              "opaqueKeys": {
+                "choice": "codex|gpt-6.2-astra|reasoningEffort=high",
+                "rank": null,
+                "codexProbability": 0.5861829978019089
+              },
+              "anonymousIdentity": {
+                "choice": "codex|gpt-6.2-astra|reasoningEffort=high",
+                "rank": null,
+                "codexProbability": 0.5808585627042243
+              },
+              "effortOnlyNoIdentity": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=xhigh",
+                "rank": null,
+                "codexProbability": 0.39625178009952905
+              },
+              "effortOnlyRotatedIds": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=high",
+                "rank": 3,
+                "codexProbability": 0.4280915886296905
+              },
+              "effortOnlyRotatedNames": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=high",
+                "rank": 3,
+                "codexProbability": 0.41203388670906194
+              }
+            }
+          },
+          {
+            "orderIndex": 2,
+            "results": {
+              "original": {
+                "choice": "antigravity|gemini-4-neon|thought_level=high",
+                "rank": 1,
+                "codexProbability": 0.3934390854927234
+              },
+              "neutralTask": {
+                "choice": "antigravity|gemini-4-neon|thought_level=high",
+                "rank": 1,
+                "codexProbability": 0.3832279633574492
+              },
+              "withoutDescriptions": {
+                "choice": "antigravity|gemini-4-neon|thought_level=high",
+                "rank": 1,
+                "codexProbability": 0.43551946026236
+              },
+              "opaqueKeys": {
+                "choice": "codex|gpt-6.2-astra|reasoningEffort=high",
+                "rank": null,
+                "codexProbability": 0.41770335456920915
+              },
+              "anonymousIdentity": {
+                "choice": "antigravity|gemini-4-neon|thought_level=high",
+                "rank": 1,
+                "codexProbability": 0.4950224947441045
+              },
+              "effortOnlyNoIdentity": {
+                "choice": "claudeAgent|claude-opus-5-5|effort=high",
+                "rank": 2,
+                "codexProbability": 0.24470959913806317
+              },
+              "effortOnlyRotatedIds": {
+                "choice": "claudeAgent|claude-opus-5-5|effort=high",
+                "rank": 2,
+                "codexProbability": 0.2814784946279983
+              },
+              "effortOnlyRotatedNames": {
+                "choice": "codex|gpt-6.2-astra|reasoningEffort=high",
+                "rank": null,
+                "codexProbability": 0.4421666230695256
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "D1",
+        "attempts": [
+          {
+            "orderIndex": 0,
+            "results": {
+              "original": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=low",
+                "rank": null,
+                "codexProbability": 0.9155762465177624
+              },
+              "neutralTask": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=low",
+                "rank": null,
+                "codexProbability": 0.9137168253179819
+              },
+              "withoutDescriptions": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=low",
+                "rank": null,
+                "codexProbability": 0.8974424416099904
+              },
+              "opaqueKeys": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=low",
+                "rank": null,
+                "codexProbability": 0.914168846155606
+              },
+              "anonymousIdentity": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=low",
+                "rank": null,
+                "codexProbability": 0.8974100645107844
+              },
+              "effortOnlyNoIdentity": {
+                "choice": "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=low",
+                "rank": null,
+                "codexProbability": 0.20936905400709727
+              },
+              "effortOnlyRotatedIds": {
+                "choice": "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=low",
+                "rank": null,
+                "codexProbability": 0.22096836339857912
+              },
+              "effortOnlyRotatedNames": {
+                "choice": "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=low",
+                "rank": null,
+                "codexProbability": 0.24605488604999104
+              }
+            }
+          },
+          {
+            "orderIndex": 2,
+            "results": {
+              "original": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=low",
+                "rank": null,
+                "codexProbability": 0.8079735143477379
+              },
+              "neutralTask": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=low",
+                "rank": null,
+                "codexProbability": 0.8007523411785683
+              },
+              "withoutDescriptions": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=low",
+                "rank": null,
+                "codexProbability": 0.7389705813700882
+              },
+              "opaqueKeys": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=low",
+                "rank": null,
+                "codexProbability": 0.8373705363720989
+              },
+              "anonymousIdentity": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+                "rank": null,
+                "codexProbability": 0.8914916485884982
+              },
+              "effortOnlyNoIdentity": {
+                "choice": "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=low",
+                "rank": null,
+                "codexProbability": 0.27876986651397967
+              },
+              "effortOnlyRotatedIds": {
+                "choice": "claudeAgent|claude-opus-5-5|effort=low",
+                "rank": null,
+                "codexProbability": 0.3059627286488643
+              },
+              "effortOnlyRotatedNames": {
+                "choice": "codex|gpt-6.2-astra|reasoningEffort=low",
+                "rank": null,
+                "codexProbability": 0.2968605535593348
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "numbers": {
+    "baselineCommit": "88431a1",
+    "model": "mammoth-1",
+    "profile": "auto",
+    "orders": [
+      {
+        "providers": [
+          "codex",
+          "claudeAgent",
+          "opencode_neuralwatt",
+          "antigravity"
+        ],
+        "reverseWithinProvider": false
+      },
+      {
+        "providers": [
+          "claudeAgent",
+          "opencode_neuralwatt",
+          "antigravity",
+          "codex"
+        ],
+        "reverseWithinProvider": false
+      }
+    ],
+    "variants": [
+      "anonymousIdentity",
+      "anonWithoutSessionCosts",
+      "anonWithoutArtificialAnalysis",
+      "anonEffortOnly",
+      "identicalCards"
+    ],
+    "cases": [
+      {
+        "id": "A1",
+        "attempts": [
+          {
+            "orderIndex": 0,
+            "results": {
+              "anonymousIdentity": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+                "rank": null,
+                "codexProbability": 0.8213121346579273
+              },
+              "anonWithoutSessionCosts": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+                "rank": null,
+                "codexProbability": 0.7926902160333928
+              },
+              "anonWithoutArtificialAnalysis": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+                "rank": null,
+                "codexProbability": 0.4450752616443718
+              },
+              "anonEffortOnly": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+                "rank": null,
+                "codexProbability": 0.47071169933825324
+              },
+              "identicalCards": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=low",
+                "rank": null,
+                "codexProbability": 0.5077466057696953
+              }
+            }
+          },
+          {
+            "orderIndex": 2,
+            "results": {
+              "anonymousIdentity": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+                "rank": null,
+                "codexProbability": 0.7988748196388352
+              },
+              "anonWithoutSessionCosts": {
+                "choice": "codex|gpt-6.2-astra|reasoningEffort=medium",
+                "rank": null,
+                "codexProbability": 0.791867946964388
+              },
+              "anonWithoutArtificialAnalysis": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+                "rank": null,
+                "codexProbability": 0.4953843805271612
+              },
+              "anonEffortOnly": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+                "rank": null,
+                "codexProbability": 0.557979727439686
+              },
+              "identicalCards": {
+                "choice": "claudeAgent|claude-opus-5-5|effort=low",
+                "rank": 2,
+                "codexProbability": 0.22135448353514656
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "A3",
+        "attempts": [
+          {
+            "orderIndex": 0,
+            "results": {
+              "anonymousIdentity": {
+                "choice": "codex|gpt-6.2-astra|reasoningEffort=high",
+                "rank": null,
+                "codexProbability": 0.6418409453888022
+              },
+              "anonWithoutSessionCosts": {
+                "choice": "codex|gpt-6.2-astra|reasoningEffort=high",
+                "rank": null,
+                "codexProbability": 0.6389974695272791
+              },
+              "anonWithoutArtificialAnalysis": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=high",
+                "rank": null,
+                "codexProbability": 0.4309022066509929
+              },
+              "anonEffortOnly": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=high",
+                "rank": null,
+                "codexProbability": 0.4256363416083389
+              },
+              "identicalCards": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=low",
+                "rank": null,
+                "codexProbability": 0.41205841356630313
+              }
+            }
+          },
+          {
+            "orderIndex": 2,
+            "results": {
+              "anonymousIdentity": {
+                "choice": "antigravity|gemini-4-neon|thought_level=high",
+                "rank": 1,
+                "codexProbability": 0.5718179688041947
+              },
+              "anonWithoutSessionCosts": {
+                "choice": "codex|gpt-6.2-astra|reasoningEffort=high",
+                "rank": null,
+                "codexProbability": 0.6451556048914561
+              },
+              "anonWithoutArtificialAnalysis": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=high",
+                "rank": null,
+                "codexProbability": 0.4972924724585362
+              },
+              "anonEffortOnly": {
+                "choice": "codex|gpt-6.2-astra|reasoningEffort=medium",
+                "rank": 3,
+                "codexProbability": 0.5105156138850622
+              },
+              "identicalCards": {
+                "choice": "claudeAgent|claude-opus-5-5|effort=medium",
+                "rank": null,
+                "codexProbability": 0.22296020740012565
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "B1",
+        "attempts": [
+          {
+            "orderIndex": 0,
+            "results": {
+              "anonymousIdentity": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+                "rank": 3,
+                "codexProbability": 0.7553213421238297
+              },
+              "anonWithoutSessionCosts": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+                "rank": 3,
+                "codexProbability": 0.7332762143678838
+              },
+              "anonWithoutArtificialAnalysis": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+                "rank": 3,
+                "codexProbability": 0.471868778763329
+              },
+              "anonEffortOnly": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+                "rank": 3,
+                "codexProbability": 0.5147863523151669
+              },
+              "identicalCards": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=low",
+                "rank": null,
+                "codexProbability": 0.4773160638958759
+              }
+            }
+          },
+          {
+            "orderIndex": 2,
+            "results": {
+              "anonymousIdentity": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+                "rank": 3,
+                "codexProbability": 0.7715119001490625
+              },
+              "anonWithoutSessionCosts": {
+                "choice": "codex|gpt-6.2-astra|reasoningEffort=medium",
+                "rank": null,
+                "codexProbability": 0.7897083020975152
+              },
+              "anonWithoutArtificialAnalysis": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+                "rank": 3,
+                "codexProbability": 0.5752362754911735
+              },
+              "anonEffortOnly": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+                "rank": 3,
+                "codexProbability": 0.5882837232787971
+              },
+              "identicalCards": {
+                "choice": "claudeAgent|claude-opus-5-5|effort=low",
+                "rank": null,
+                "codexProbability": 0.24080427473816926
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "C2",
+        "attempts": [
+          {
+            "orderIndex": 0,
+            "results": {
+              "anonymousIdentity": {
+                "choice": "codex|gpt-6.2-astra|reasoningEffort=high",
+                "rank": null,
+                "codexProbability": 0.5808585627042243
+              },
+              "anonWithoutSessionCosts": {
+                "choice": "codex|gpt-6.2-astra|reasoningEffort=high",
+                "rank": null,
+                "codexProbability": 0.5883490486347742
+              },
+              "anonWithoutArtificialAnalysis": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=high",
+                "rank": 3,
+                "codexProbability": 0.572258401761814
+              },
+              "anonEffortOnly": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=high",
+                "rank": 3,
+                "codexProbability": 0.4750584882962687
+              },
+              "identicalCards": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+                "rank": null,
+                "codexProbability": 0.4082682603746089
+              }
+            }
+          },
+          {
+            "orderIndex": 2,
+            "results": {
+              "anonymousIdentity": {
+                "choice": "antigravity|gemini-4-neon|thought_level=high",
+                "rank": 1,
+                "codexProbability": 0.49478424056684717
+              },
+              "anonWithoutSessionCosts": {
+                "choice": "codex|gpt-6.2-astra|reasoningEffort=high",
+                "rank": null,
+                "codexProbability": 0.5552248981862178
+              },
+              "anonWithoutArtificialAnalysis": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=max",
+                "rank": null,
+                "codexProbability": 0.5362989388785065
+              },
+              "anonEffortOnly": {
+                "choice": "codex|gpt-6.2-astra|reasoningEffort=high",
+                "rank": null,
+                "codexProbability": 0.46296527657293485
+              },
+              "identicalCards": {
+                "choice": "claudeAgent|claude-opus-5-5|effort=medium",
+                "rank": null,
+                "codexProbability": 0.21538044292666172
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "C3",
+        "attempts": [
+          {
+            "orderIndex": 0,
+            "results": {
+              "anonymousIdentity": {
+                "choice": "codex|gpt-6.2-astra|reasoningEffort=high",
+                "rank": 3,
+                "codexProbability": 0.6145629133635981
+              },
+              "anonWithoutSessionCosts": {
+                "choice": "codex|gpt-6.2-astra|reasoningEffort=high",
+                "rank": 3,
+                "codexProbability": 0.6389227554470829
+              },
+              "anonWithoutArtificialAnalysis": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=high",
+                "rank": null,
+                "codexProbability": 0.6004567232819208
+              },
+              "anonEffortOnly": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=high",
+                "rank": null,
+                "codexProbability": 0.4621376302298151
+              },
+              "identicalCards": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=low",
+                "rank": null,
+                "codexProbability": 0.44012486730895967
+              }
+            }
+          },
+          {
+            "orderIndex": 2,
+            "results": {
+              "anonymousIdentity": {
+                "choice": "antigravity|gemini-4-neon|thought_level=high",
+                "rank": null,
+                "codexProbability": 0.5037219235122098
+              },
+              "anonWithoutSessionCosts": {
+                "choice": "codex|gpt-6.2-astra|reasoningEffort=high",
+                "rank": 3,
+                "codexProbability": 0.6589869804664215
+              },
+              "anonWithoutArtificialAnalysis": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=high",
+                "rank": null,
+                "codexProbability": 0.45966827619613293
+              },
+              "anonEffortOnly": {
+                "choice": "codex|gpt-6.2-astra|reasoningEffort=high",
+                "rank": 3,
+                "codexProbability": 0.5112046214221835
+              },
+              "identicalCards": {
+                "choice": "claudeAgent|claude-opus-5-5|effort=medium",
+                "rank": null,
+                "codexProbability": 0.18865014813922604
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "D1",
+        "attempts": [
+          {
+            "orderIndex": 0,
+            "results": {
+              "anonymousIdentity": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=low",
+                "rank": null,
+                "codexProbability": 0.8973251946705526
+              },
+              "anonWithoutSessionCosts": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+                "rank": null,
+                "codexProbability": 0.8538341006362969
+              },
+              "anonWithoutArtificialAnalysis": {
+                "choice": "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=low",
+                "rank": null,
+                "codexProbability": 0.2020747798867045
+              },
+              "anonEffortOnly": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=low",
+                "rank": null,
+                "codexProbability": 0.37259292234636393
+              },
+              "identicalCards": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=low",
+                "rank": null,
+                "codexProbability": 0.5158912463128449
+              }
+            }
+          },
+          {
+            "orderIndex": 2,
+            "results": {
+              "anonymousIdentity": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+                "rank": null,
+                "codexProbability": 0.8918108444432201
+              },
+              "anonWithoutSessionCosts": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+                "rank": null,
+                "codexProbability": 0.9047518691623395
+              },
+              "anonWithoutArtificialAnalysis": {
+                "choice": "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=low",
+                "rank": null,
+                "codexProbability": 0.31205304474683676
+              },
+              "anonEffortOnly": {
+                "choice": "codex|gpt-6.2-sol|reasoningEffort=low",
+                "rank": null,
+                "codexProbability": 0.46333849728378057
+              },
+              "identicalCards": {
+                "choice": "claudeAgent|claude-opus-5-5|effort=low",
+                "rank": null,
+                "codexProbability": 0.2764739842588547
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

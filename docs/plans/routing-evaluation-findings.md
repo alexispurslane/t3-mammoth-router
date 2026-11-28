@@ -34,3 +34,15 @@ Mammoth chose Codex in 86 of 96 calls. Rotating providers through the list chang
 Codex won at least six of the eight orders on every session. Averaging the probabilities and counting wins both left the first-choice agreement at zero. The best single order led with Claude, followed by NeuralWatt, Antigravity, and Codex. It is the best order on these cases because we picked it after seeing the results. Its performance on another set is unknown.
 
 The follow-up kept the benchmark inputs fixed. The results give no basis to attribute the remaining Codex preference to any one input field. [Per-order decisions and probabilities](routing-evaluation-order-results.json)
+
+## What drives Codex selections
+
+Two follow-up experiments kept the conversation, candidate set, and two candidate orders fixed. One order began with Codex and the other began with Claude. They measured the provider on the winning option and the sum of the probabilities that Mammoth assigned to the 12 Codex options.
+
+On four sessions in both orders, the original choice stayed the same in all eight decisions when the opening instruction referred to a user request instead of a coding assistant turn. Removing model descriptions, replacing the candidate IDs with numbered IDs, and masking the names of models and providers each reproduced seven of eight original choices. Masking names also removed descriptions, used numbered IDs, and standardized the effort option name.
+
+The numerical inputs still mattered with names masked. On six sessions in both orders, Codex received 69.5% of the total probability on average with the full set of numbers. Removing Artificial Analysis scores, costs, and times lowered that average to 46.7%. Codex still won ten of those twelve decisions because its alternatives split the remaining probability. Removing only the session cost estimates did not reduce Codex's share. Those estimates use models.dev API prices, so they are a different input from the price a user pays for a subscription turn.
+
+The candidate layout mattered even with no numbers. On the same six sessions, Codex won all twelve decisions when cards contained only anonymous model and provider labels plus effort. With identical cards, the winning candidate came from the first provider in all twelve decisions. On the four-session control set, cards that showed only the effort and used the same generic name on every card selected Codex twice in eight calls. Changing the numbered IDs put Codex at three of eight. Adding anonymous model and provider labels with their letters rotated put Codex at six of eight.
+
+The results support two factors. Benchmark data increases the probability that Mammoth gives Codex in these inputs. Candidate grouping and order can also favor Codex when Mammoth sees only effort. The tests do not identify Mammoth's internal rule or establish which candidates can perform these tasks best. The first exploratory run hit a rate limit on its last case. The completed control and numerical runs contain 124 decisions. [Decisions and probability totals](routing-evaluation-codex-inputs.json)
