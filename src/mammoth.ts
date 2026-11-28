@@ -191,6 +191,11 @@ export async function chooseCandidateWithMammoth(
   const maxStateChars = Math.max(1_500, 46_000 - criteriaChars);
   const boundedState = clipMiddle(input.state, maxStateChars);
 
+  const quotaInstruction = input.candidates.some(candidate => candidate.subscriptionQuota)
+    ? " When subscription quota is reported, consider the percentage remaining and time to reset. " +
+      "Conserve low balances for turns where they provide a meaningful advantage. " +
+      "Published API costs do not measure remaining subscription allowance."
+    : "";
   const fetchFn = input.fetchFn ?? fetch;
   try {
     const response = await fetchFn(input.endpoint, {
@@ -205,7 +210,7 @@ export async function chooseCandidateWithMammoth(
         questions: {
           route: {
             type: "choice",
-            instructions: PROFILE_INSTRUCTIONS[input.profile],
+            instructions: PROFILE_INSTRUCTIONS[input.profile] + quotaInstruction,
             criteria,
           },
         },

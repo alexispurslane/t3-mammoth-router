@@ -65,6 +65,10 @@ export interface RoutingCandidate {
   readonly ratings: BenchmarkRatings | null;
   readonly ratingsEffortMatch: "exact" | "fallback" | "none";
   readonly sessionCosts: SessionCostEstimate;
+  readonly subscriptionQuota?: {
+    readonly remainingPercent: number;
+    readonly resetsInMinutes: number | null;
+  };
 }
 
 export interface CandidateBuildResult {
@@ -301,6 +305,12 @@ export function formatCandidateCriterion(candidate: RoutingCandidate): string {
       const approxTag = candidate.ratingsEffortMatch === "fallback" ? " (approx variant)" : "";
       parts.push(`AA${approxTag}: ${metrics.join("; ")}`);
     }
+  }
+
+  if (candidate.subscriptionQuota) {
+    const { remainingPercent, resetsInMinutes } = candidate.subscriptionQuota;
+    const reset = resetsInMinutes === null ? "" : `, resets in ${resetsInMinutes} min`;
+    parts.push(`Subscription quota: ${Math.round(remainingPercent * 10) / 10}% remaining${reset}`);
   }
 
   const costParts: string[] = [];

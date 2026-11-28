@@ -13,6 +13,8 @@ import {
   type RoutingCandidate,
 } from "./candidates.ts";
 import type { LoadedCatalogs } from "./catalog.ts";
+import { applyRoutingPolicy, type RoutingPreferences } from "./routingPolicy.ts";
+import type { ProviderUsageSnapshots } from "./t3UsageClient.ts";
 import {
   buildDecisionState,
   type RoutingDecision,
@@ -35,6 +37,8 @@ export interface RouterAgentDeps {
   readonly sessionStore: SessionStore;
   readonly t3Mcp: T3McpBridge;
   readonly loadCatalogs: () => Promise<LoadedCatalogs>;
+  readonly loadProviderUsage?: () => Promise<ProviderUsageSnapshots>;
+  readonly routingPreferences?: RoutingPreferences;
   readonly decideCandidate: (input: {
     readonly profile: RoutingProfile;
     readonly state: string;
@@ -333,9 +337,10 @@ export function createRouterAgentApp(deps: RouterAgentDeps): AgentApp {
         const prompt = extractPromptContent(params.prompt);
         const promptText = prompt.text.length > 0 ? prompt.text : "(Attachment-only prompt)";
 
-        const [capabilities, catalogs] = await Promise.all([
+        const [capabilities, catalogs, usage] = await Promise.all([
           deps.t3Mcp.getCapabilities(),
           deps.loadCatalogs(),
+          deps.loadProviderUsage?.(),
         ]);
 
         const requiredModalities = new Set<InputModality>([
@@ -344,7 +349,7 @@ export function createRouterAgentApp(deps: RouterAgentDeps): AgentApp {
         ]);
         const estimatedInputAfterPrompt = session.estimatedInputTokens + prompt.estimatedTokens;
 
-        const { candidates, relaxedFilter } = buildRoutingCandidates({
+        const { candidates: eligibleCandidates, relaxedFilter } = buildRoutingCandidates({
           capabilities,
           catalogs,
           session: {
@@ -355,12 +360,21 @@ export function createRouterAgentApp(deps: RouterAgentDeps): AgentApp {
           },
         });
 
+        const candidates = applyRoutingPolicy({
+          candidates: eligibleCandidates,
+          snapshots: usage ?? new Map(),
+          ...(deps.routingPreferences ? { preferences: deps.routingPreferences } : {}),
+          profile: session.routingProfile,
+          now: Date.now(),
+        });
         if (candidates.length === 0) {
           await emitSessionText(
             clientCtx,
             params.sessionId,
             "agent_message_chunk",
-            "No favorited cross-provider models are available in T3 Code. Star at least one enabled model in T3 Code settings.",
+            eligibleCandidates.length > 0
+              ? "All eligible routing models have exhausted their reported subscription quotas."
+              : "No favorited cross-provider models are available in T3 Code. Star at least one enabled model in T3 Code settings.",
           );
           return { stopReason: "end_turn" };
         }

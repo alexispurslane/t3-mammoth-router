@@ -6,6 +6,7 @@ import { loadConfig } from "./config.ts";
 import { chooseCandidateWithMammoth } from "./mammoth.ts";
 import { SessionStore } from "./sessionStore.ts";
 import { T3McpClient } from "./t3McpClient.ts";
+import { createProviderUsageReader } from "./t3UsageClient.ts";
 
 async function main(): Promise<void> {
   const config = await loadConfig();
@@ -33,7 +34,12 @@ async function main(): Promise<void> {
     authorization: config.t3McpAuthorization,
   });
 
+  const loadProviderUsage = config.t3UsageServerOrigin && config.t3UsageToken
+    ? createProviderUsageReader({ origin: config.t3UsageServerOrigin, token: config.t3UsageToken })
+    : undefined;
   const app = createRouterAgentApp({
+    ...(loadProviderUsage ? { loadProviderUsage } : {}),
+    routingPreferences: config.routingPreferences,
     sessionStore,
     t3Mcp,
     loadCatalogs: () => catalogStore.load(),

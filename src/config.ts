@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
+import type { ModelReference, RoutingPreferences } from "./routingPolicy.ts";
 
 export type ArtificialAnalysisTier = "free" | "pro";
 
@@ -19,6 +20,9 @@ export interface RouterConfig {
   readonly pollIntervalMs: number;
   readonly t3McpEndpoint: string | undefined;
   readonly t3McpAuthorization: string | undefined;
+  readonly t3UsageServerOrigin: string | undefined;
+  readonly t3UsageToken: string | undefined;
+  readonly routingPreferences: RoutingPreferences;
 }
 
 export interface LoadConfigOptions {
@@ -41,6 +45,9 @@ interface RawConfigFile {
   stateDir?: string;
   catalogTtlMs?: number;
   pollIntervalMs?: number;
+  t3UsageServerOrigin?: string;
+  t3UsageTokenFile?: string;
+  routingPreferences?: unknown;
 }
 
 const DEFAULT_NEURALWATT_ENDPOINT = "https://api.neuralwatt.com/v1/systemone";
@@ -85,6 +92,41 @@ function parseTier(raw: string | undefined): ArtificialAnalysisTier {
   return raw?.trim().toLowerCase() === "pro" ? "pro" : "free";
 }
 
+function readModelReference(value: unknown): ModelReference | undefined {
+  if (typeof value !== "object" || value === null) return undefined;
+  const ref = value as Partial<Record<keyof ModelReference, unknown>>;
+  if (typeof ref.providerInstanceId !== "string" || typeof ref.modelId !== "string") return undefined;
+  const providerInstanceId = nonEmpty(ref.providerInstanceId);
+  const modelId = nonEmpty(ref.modelId);
+  return providerInstanceId && modelId ? { providerInstanceId, modelId } : undefined;
+}
+
+function readRoutingPreferences(value: unknown): RoutingPreferences {
+  if (typeof value !== "object" || value === null) return { conserveQuotaFor: [] };
+  const raw = value as { preferModel?: { preferred?: unknown; over?: unknown }; conserveQuotaFor?: unknown };
+  const preferred = readModelReference(raw.preferModel?.preferred);
+  const over = readModelReference(raw.preferModel?.over);
+  const conserveQuotaFor = Array.isArray(raw.conserveQuotaFor)
+    ? raw.conserveQuotaFor.map(readModelReference).filter(model => model !== undefined)
+    : [];
+  return {
+    conserveQuotaFor,
+    ...(preferred && over && (preferred.providerInstanceId !== over.providerInstanceId || preferred.modelId !== over.modelId)
+      ? { preferModel: { preferred, over } }
+      : {}),
+  };
+}
+
+function localMcpOrigin(endpoint: string | undefined): string | undefined {
+  if (!endpoint) return undefined;
+  try {
+    const url = new URL(endpoint);
+    return ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname) ? url.origin : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 /**
  * Load router configuration from environment variables, optional secret files,
  * and an optional JSON config file. Direct env vars win over key files, which
@@ -111,6 +153,7 @@ export async function loadConfig(options: LoadConfigOptions = {}): Promise<Route
     nonEmpty(fileCfg.artificialAnalysisApiKey) ??
     (await readSecretFile(fileCfg.artificialAnalysisApiKeyFile));
 
+  const t3McpEndpoint = nonEmpty(env.T3_ACP_MCP_ENDPOINT);
   return {
     neuralwattApiKey,
     neuralwattEndpoint:
@@ -151,7 +194,12 @@ export async function loadConfig(options: LoadConfigOptions = {}): Promise<Route
         ? fileCfg.pollIntervalMs
         : DEFAULT_POLL_INTERVAL_MS,
     ),
-    t3McpEndpoint: nonEmpty(env.T3_ACP_MCP_ENDPOINT),
+    t3McpEndpoint,
     t3McpAuthorization: nonEmpty(env.T3_ACP_MCP_AUTHORIZATION),
+    t3UsageServerOrigin: nonEmpty(env.T3_USAGE_SERVER_ORIGIN) ??
+      nonEmpty(fileCfg.t3UsageServerOrigin) ?? localMcpOrigin(t3McpEndpoint),
+    t3UsageToken: nonEmpty(env.T3_USAGE_TOKEN) ??
+      await readSecretFile(env.T3_USAGE_TOKEN_FILE ?? fileCfg.t3UsageTokenFile),
+    routingPreferences: readRoutingPreferences(fileCfg.routingPreferences),
   };
 }

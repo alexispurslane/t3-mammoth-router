@@ -9,7 +9,7 @@ import {
 } from "@agentclientprotocol/sdk";
 import { createRouterAgentApp } from "../src/acpAgent.ts";
 import type { LoadedCatalogs } from "../src/catalog.ts";
-import type { OrchestratorCapabilities } from "../src/candidates.ts";
+import { formatCandidateCriterion, type OrchestratorCapabilities } from "../src/candidates.ts";
 import type { RoutingDecision } from "../src/mammoth.ts";
 import { SessionStore, type WorkerModelSelection } from "../src/sessionStore.ts";
 import type {
@@ -244,6 +244,91 @@ describe("createRouterAgentApp", () => {
       const relayedTools = notifications.filter((n) => n.update.sessionUpdate === "tool_call");
       expect(relayedTools).toHaveLength(1);
       store.checkInvariants();
+    } finally {
+      await rm(stateDir, { recursive: true, force: true });
+    }
+  });
+
+  test.each([
+    { name: "prefers Opus while leaving other eligible models selectable", profile: "auto", opusUsed: 15, geminiUsed: 40, expected: ["claude-opus-5-5", "gemini-4-neon"] },
+    { name: "allows Sol when Opus is exhausted", profile: "auto", opusUsed: 100, geminiUsed: 40, expected: ["gpt-6.2-sol", "gemini-4-neon"] },
+    { name: "reserves Gemini in Auto when its remaining quota is low", profile: "auto", opusUsed: 15, geminiUsed: 96, expected: ["claude-opus-5-5"] },
+    { name: "reserves Gemini in Fast when usage is unknown", profile: "fast", opusUsed: 15, geminiUsed: undefined, expected: ["claude-opus-5-5"] },
+    { name: "reserves Gemini in Auto when usage is unknown", profile: "auto", opusUsed: 15, geminiUsed: undefined, expected: ["claude-opus-5-5"] },
+    { name: "offers Gemini in Deep when its quota is low", profile: "deep", opusUsed: 15, geminiUsed: 96, expected: ["claude-opus-5-5", "gemini-4-neon"] },
+    { name: "excludes Gemini in Deep when its quota is exhausted", profile: "deep", opusUsed: 15, geminiUsed: 100, expected: ["claude-opus-5-5"] },
+    { name: "keeps Gemini when it is the only available model", profile: "auto", opusUsed: 100, solUsed: 100, geminiUsed: undefined, expected: ["gemini-4-neon"] },
+    { name: "does not treat an expired quota window as exhausted", profile: "deep", opusUsed: 15, geminiUsed: 100, geminiReset: "past", expected: ["claude-opus-5-5", "gemini-4-neon"] },
+    { name: "treats stale exhaustion as unknown", profile: "deep", opusUsed: 100, geminiUsed: 100, stale: true, expected: ["claude-opus-5-5", "gemini-4-neon"] },
+    { name: "stops before dispatch when every eligible model is exhausted", profile: "deep", opusUsed: 100, solUsed: 100, geminiUsed: 100, expected: [] },
+  ])("$name", async ({ profile, opusUsed, solUsed, geminiUsed, geminiReset, stale, expected }) => {
+    const stateDir = await mkdtemp(join(tmpdir(), "tmr-quota-"));
+    try {
+      const store = new SessionStore(stateDir);
+      await store.load();
+      const opus = { providerInstanceId: "claudeAgent", modelId: "claude-opus-5-5" };
+      const sol = { providerInstanceId: "codex", modelId: "gpt-6.2-sol" };
+      const gemini = { providerInstanceId: "antigravity", modelId: "gemini-4-neon" };
+      class QuotaWorker extends FakeT3McpBridge {
+        override async getCapabilities(): Promise<OrchestratorCapabilities> {
+          return {
+            providers: [
+              { providerInstanceId: opus.providerInstanceId, driverKind: "claudeAgent", displayName: "Claude", canRunCrossProviderChildTask: true, models: [{ id: opus.modelId, favorite: true }] },
+              { providerInstanceId: sol.providerInstanceId, driverKind: "codex", displayName: "Codex", canRunCrossProviderChildTask: true, models: [{ id: sol.modelId, favorite: true }] },
+              { providerInstanceId: gemini.providerInstanceId, driverKind: "antigravity", displayName: "Antigravity", canRunCrossProviderChildTask: true, models: [{ id: gemini.modelId, favorite: true }] },
+            ],
+          };
+        }
+      }
+      const checkedAt = Date.now() - (stale ? 30 * 60_000 : 0);
+      const resetsAt = checkedAt + 60 * 60_000;
+      const quotas = new Map([
+        [opus.providerInstanceId, { checkedAt, windows: [
+          { id: "seven_day", usedPercent: opusUsed, resetsAt },
+          { id: "seven_day_fable", usedPercent: 100, resetsAt },
+        ] }],
+        [sol.providerInstanceId, { checkedAt, windows: [{ id: "primary", usedPercent: solUsed ?? 18, resetsAt }] }],
+        [gemini.providerInstanceId, { checkedAt, windows: [
+          { id: "3p-weekly", usedPercent: 100, resetsAt },
+          ...(geminiUsed === undefined ? [] : [{ id: "gemini-weekly", usedPercent: geminiUsed, resetsAt: geminiReset === "past" ? checkedAt - 1 : resetsAt }]),
+        ] }],
+      ]);
+      const worker = new QuotaWorker();
+      const seenModels: string[] = [];
+      const criteria: string[] = [];
+      const app = createRouterAgentApp({
+        sessionStore: store,
+        t3Mcp: worker,
+        loadCatalogs: async () => TEST_CATALOGS,
+        loadProviderUsage: async () => quotas,
+        routingPreferences: { preferModel: { preferred: opus, over: sol }, conserveQuotaFor: [gemini] },
+        pollIntervalMs: 1,
+        decideCandidate: async ({ candidates }) => {
+          seenModels.push(...candidates.map(c => c.modelId));
+          criteria.push(...candidates.map(formatCandidateCriterion));
+          return { candidate: candidates[0]!, source: "mammoth", confidence: 0.8 };
+        },
+      });
+      const messages: string[] = [];
+      const testClient = client().onNotification("session/update", ({ params: { update } }) => {
+        if (update.sessionUpdate === "agent_message_chunk" && update.content.type === "text") {
+          messages.push(update.content.text);
+        }
+      });
+      await testClient.connectWith(app, async cx => {
+        await cx.request("initialize", { protocolVersion: PROTOCOL_VERSION, clientCapabilities: {} });
+        const { sessionId } = await cx.request("session/new", { cwd: "/tmp/repo", mcpServers: [] });
+        await cx.request("session/set_config_option", { sessionId, configId: "model", value: profile });
+        await cx.request("session/prompt", { sessionId, prompt: [{ type: "text", text: "Review the export." }] });
+      });
+
+      expect(seenModels).toEqual([...expected]);
+      expect(worker.startedTasks[0]?.selection.modelId).toBe(expected[0]);
+      if (opusUsed === 15) expect(criteria[0]).toContain("85% remaining");
+      if (expected.length === 0) {
+        expect(worker.startedTasks).toEqual([]);
+        expect(messages.join("")).toContain("exhausted their reported subscription quotas");
+      }
     } finally {
       await rm(stateDir, { recursive: true, force: true });
     }
