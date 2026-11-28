@@ -47,6 +47,7 @@ async function main(): Promise<void> {
     decideCandidate: ({ profile, state, candidates, currentSelection }) =>
       chooseCandidateWithMammoth({
         apiKey: config.neuralwattApiKey,
+        modelDirections: config.modelDirections,
         endpoint: config.neuralwattEndpoint,
         model: config.neuralwattModel,
         profile,

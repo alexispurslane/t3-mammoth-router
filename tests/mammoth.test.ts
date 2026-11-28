@@ -150,6 +150,7 @@ describe("chooseCandidateWithMammoth", () => {
 
   for (const profile of ["auto", "fast", "deep"] as const) {
     test(`${profile} uses the shared Intelligence scale and its own cost guidance`, async () => {
+      let criteria: Record<string, string> = {};
       let instructions = "";
       let state = "";
       await chooseCandidateWithMammoth({
@@ -157,10 +158,16 @@ describe("chooseCandidateWithMammoth", () => {
         endpoint: "https://example.test",
         model: "mammoth-1",
         profile,
+        modelDirections: [
+          { whenAvailable: ["claudeAgent|claude-opus-5-5"], applyTo: ["opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|high,xhigh"], text: "Save this option for later." },
+          { whenAvailable: ["codex|missing"], applyTo: ["claudeAgent|claude-opus-5-5"], text: "Inactive direction." },
+          { whenAvailable: [], applyTo: ["claudeAgent|claude-opus-5-5|medium"], text: "Different effort." },
+        ],
         state: "Implement a specified protocol.",
         candidates: CANDIDATES,
         fetchFn: (async (_, init) => {
           const body = JSON.parse(String(init?.body));
+          criteria = body.questions.route.criteria;
           instructions = body.questions.route.instructions;
           state = body.state;
           return Response.json({ answers: { route: { choice: "option-1" } } });
@@ -170,6 +177,11 @@ describe("chooseCandidateWithMammoth", () => {
       expect(state.startsWith("Routing default for implementation requests: Deliver the working feature end to end unless the user asked for a narrower deliverable.\nCurrent option:")).toBe(profile === "auto");
       expect(instructions).toContain("a turn draws from both");
       expect(instructions).toContain("Choose a reserve option only when the best ordinary option presents a substantial risk");
+      expect(Object.keys(criteria).sort()).toEqual(["option-1", "option-2"]);
+      expect(criteria["option-1"]).toContain("User direction: Save this option for later.");
+      expect(criteria["option-2"]).not.toContain("User direction:");
+      expect(JSON.stringify(criteria)).not.toContain("claude-opus");
+      expect(instructions).not.toContain("claude-opus");
       expect(instructions).toContain("54 to 56");
       expect(instructions).toContain("30 to 35");
       expect(instructions.includes("disproportionately large increase in benchmark cost per task")).toBe(profile === "auto");

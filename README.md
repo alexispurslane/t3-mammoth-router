@@ -84,6 +84,24 @@ The router loads the credential when it starts. Renew it and restart the router 
 
 For multiple preferences, use `routingPreferences.modelRules`, an array of rules with the same `preferred` and `over` model references. Each rule can also specify an `exception` with a `whenUnavailable` model reference and an `allowEfforts` list. When that model is absent, those efforts of the otherwise hidden model remain eligible. Rules evaluate availability after capability and exhausted-quota filtering. All active rules must allow the candidate.
 
+### Custom model directions
+
+The server accepts a top-level `modelDirections` array. In this example Mammoth sees the sentence on each Sol option whenever at least one Opus effort is eligible:
+
+```json
+{
+  "modelDirections": [
+    {
+      "whenAvailable": ["claudeAgent|claude-opus-5-5"],
+      "applyTo": ["codex|gpt-6.2-sol"],
+      "text": "The user prefers to save this option for a different turn. Choose another eligible option."
+    }
+  ]
+}
+```
+
+Use `providerInstanceId|modelId` for all efforts, or append a comma-separated effort list, e.g. `codex|gpt-6.2-astra|low,medium`. All selectors in `whenAvailable` must match an eligible option. Omit that field for unconditional directions. Each option matching any selector in `applyTo` receives the text once. Matching directions appear in configuration order. Only the text reaches Mammoth, so use “this option” in place of model names to preserve anonymity. All three profiles include the directions. They express preferences and leave the options selectable. The deterministic fallback does not interpret prose. Restart the router process after changing its configuration.
+
 ## Register in T3 Code
 
 1. Open **Settings → Providers → Add provider → Show more → Local ACP command**.

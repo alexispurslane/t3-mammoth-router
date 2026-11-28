@@ -1,3 +1,4 @@
+import type { ModelDirection } from "./config.ts";
 import { workerSelectionsEqual, type WorkerModelSelection } from "./sessionStore.ts";
 import { formatCandidateCriterion, type RoutingCandidate } from "./candidates.ts";
 
@@ -23,6 +24,7 @@ export interface MammothRoutingInput {
   readonly currentSelection?: WorkerModelSelection | null;
   readonly state: string;
   readonly candidates: ReadonlyArray<RoutingCandidate>;
+  readonly modelDirections?: readonly ModelDirection[];
   readonly fetchFn?: typeof fetch;
 }
 
@@ -36,6 +38,12 @@ export interface RoutingDecision {
 const DEFAULT_MAX_STATE_CHARS = 24_000;
 
 const EFFORT_ORDER = ["low", "medium", "high", "xhigh", "max", "none"];
+
+function matchesDirectionSelector(candidate: RoutingCandidate, selector: string): boolean {
+  const [provider, model, efforts] = selector.split("|");
+  return candidate.providerInstanceId === provider && candidate.modelId === model &&
+    (efforts === undefined || efforts.split(",").includes(candidate.effortValue ?? "default"));
+}
 
 function effortPosition(candidate: RoutingCandidate): number {
   const position = EFFORT_ORDER.indexOf(candidate.effortValue ?? "");
@@ -195,6 +203,9 @@ export async function chooseCandidateWithMammoth(
   const interleaved = Array.from(input.candidates.entries()).sort(
     ([, left], [, right]) => effortPosition(left) - effortPosition(right),
   );
+  const directions = input.modelDirections?.filter(direction => direction.whenAvailable.every(selector =>
+    input.candidates.some(candidate => matchesDirectionSelector(candidate, selector))
+  )) ?? [];
   for (const [index, candidate] of interleaved) {
     const option = `option-${index + 1}`;
     const selection = { providerInstanceId: candidate.providerInstanceId, modelId: candidate.modelId, options: candidate.modelOptions };
@@ -202,6 +213,11 @@ export async function chooseCandidateWithMammoth(
     const sameModel = selection.providerInstanceId === input.currentSelection?.providerInstanceId &&
       selection.modelId === input.currentSelection.modelId;
     criteria[option] = formatCandidateCriterion(candidate, { sameModel });
+    for (const direction of directions) {
+      if (direction.applyTo.some(selector => matchesDirectionSelector(candidate, selector))) {
+        criteria[option] += ` | User direction: ${direction.text}`;
+      }
+    }
     byKey.set(option, candidate);
   }
 

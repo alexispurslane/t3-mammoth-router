@@ -41,6 +41,7 @@ describe("loadConfig", () => {
           artificialAnalysisApiKey: "aa_from_json",
           artificialAnalysisTier: "pro",
           t3UsageTokenFile: t3TokenFile,
+          modelDirections: [{ applyTo: ["codex|example"], text: "Save this option." }],
           routingPreferences: {
             preferModel: {
               preferred: { providerInstanceId: "claudeAgent", modelId: "claude-opus-5-5" },
@@ -72,6 +73,7 @@ describe("loadConfig", () => {
       expect(cfg.t3McpAuthorization).toBe("Bearer tok123");
       expect(cfg.t3UsageServerOrigin).toBe("http://127.0.0.1:3773");
       expect(cfg.t3UsageToken).toBe("t3_from_file");
+      expect(cfg.modelDirections).toEqual([{ whenAvailable: [], applyTo: ["codex|example"], text: "Save this option." }]);
       expect(cfg.routingPreferences.preferModel?.preferred.modelId).toBe("claude-opus-5-5");
       expect(cfg.routingPreferences.conserveQuotaFor).toEqual([{ providerInstanceId: "antigravity", modelId: "gemini-4-neon" }]);
     } finally {

@@ -3,6 +3,12 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 import type { ModelRule, ModelReference, RoutingPreferences } from "./routingPolicy.ts";
 
+export interface ModelDirection {
+  readonly whenAvailable: readonly string[];
+  readonly applyTo: readonly string[];
+  readonly text: string;
+}
+
 export type ArtificialAnalysisTier = "free" | "pro";
 
 /** Resolved runtime configuration for t3-mammoth-router. */
@@ -22,6 +28,7 @@ export interface RouterConfig {
   readonly t3McpAuthorization: string | undefined;
   readonly t3UsageServerOrigin: string | undefined;
   readonly t3UsageToken: string | undefined;
+  readonly modelDirections: readonly ModelDirection[];
   readonly routingPreferences: RoutingPreferences;
 }
 
@@ -47,6 +54,7 @@ interface RawConfigFile {
   pollIntervalMs?: number;
   t3UsageServerOrigin?: string;
   t3UsageTokenFile?: string;
+  modelDirections?: unknown;
   routingPreferences?: unknown;
 }
 
@@ -112,6 +120,19 @@ function readModelRule(value: unknown): ModelRule | undefined {
   const allowEfforts = rule.exception?.allowEfforts;
   if (!whenUnavailable || !Array.isArray(allowEfforts) || !allowEfforts.every(e => typeof e === "string")) return undefined;
   return { preferred, over, exception: { whenUnavailable, allowEfforts } };
+}
+
+function readModelDirections(value: unknown): ModelDirection[] {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap(entry => {
+    if (!entry || typeof entry !== "object" || typeof entry.text !== "string" || !entry.text.trim()) return [];
+    const required = entry.whenAvailable === undefined ? [] : entry.whenAvailable;
+    const validSelectors = (list: unknown): list is string[] =>
+      Array.isArray(list) && list.every(selector => typeof selector === "string" &&
+        /^[^|,\s]+\|[^|,\s]+(?:\|[^|,\s]+(?:,[^|,\s]+)*)?$/.test(selector));
+    if (!validSelectors(required) || !validSelectors(entry.applyTo) || !entry.applyTo.length) return [];
+    return [{ whenAvailable: required, applyTo: entry.applyTo, text: entry.text.trim() }];
+  });
 }
 
 function readRoutingPreferences(value: unknown): RoutingPreferences {
@@ -212,6 +233,7 @@ export async function loadConfig(options: LoadConfigOptions = {}): Promise<Route
       nonEmpty(fileCfg.t3UsageServerOrigin) ?? localMcpOrigin(t3McpEndpoint),
     t3UsageToken: nonEmpty(env.T3_USAGE_TOKEN) ??
       await readSecretFile(env.T3_USAGE_TOKEN_FILE ?? fileCfg.t3UsageTokenFile),
+    modelDirections: readModelDirections(fileCfg.modelDirections),
     routingPreferences: readRoutingPreferences(fileCfg.routingPreferences),
   };
 }
