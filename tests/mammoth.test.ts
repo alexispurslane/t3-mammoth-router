@@ -119,7 +119,8 @@ describe("chooseCandidateWithMammoth", () => {
     expect(capturedAuth).toBe("Bearer nw-secret");
     expect(capturedBody?.state).toContain("Current option: option-2");
     expect(capturedBody?.model).toBe("mammoth-1");
-    const questions = capturedBody?.questions as Record<string, { type: string; criteria: Record<string, string> }>;
+    const questions = capturedBody?.questions as Record<string, { type: string; instructions: string; criteria: Record<string, string> }>;
+    expect(questions.route?.instructions).toContain("recovery semantics");
     expect(questions.route?.type).toBe("choice");
     expect(Object.keys(questions.route?.criteria ?? {})).toHaveLength(2);
 

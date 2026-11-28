@@ -2,6 +2,7 @@ import {
   extractBenchmarkRatings,
   findArtificialAnalysisEntry,
   findModelsDevModel,
+  findOmniscience,
   type BenchmarkRatings,
   type LoadedCatalogs,
   type ModelsDevCost,
@@ -65,6 +66,7 @@ export interface RoutingCandidate {
   readonly ratings: BenchmarkRatings | null;
   readonly ratingsEffortMatch: "exact" | "fallback" | "none";
   readonly sessionCosts: SessionCostEstimate;
+  readonly omniscience?: ReturnType<typeof findOmniscience>;
   readonly weeklyQuota?: Partial<Record<"provider" | "model", {
     readonly pool: string;
     readonly remainingPercent: number;
@@ -226,6 +228,7 @@ export function buildRoutingCandidates(input: {
           effortOptionId,
           effortValue,
           modelOptions,
+          omniscience: findOmniscience(md?.canonical_model_id ?? model.id, effortValue) ?? findOmniscience(model.id, effortValue),
           ratings: aaMatch ? extractBenchmarkRatings(aaMatch.entry) : null,
           ratingsEffortMatch: aaMatch ? aaMatch.matchedEffort : "none",
           sessionCosts,
@@ -276,27 +279,29 @@ export function formatCandidateCriterion(candidate: RoutingCandidate, { sameMode
     if (r.codingIndex !== null) {
       metrics.push(`Coding Agent Index: ${r.codingIndex.toFixed(1)}`);
     }
-    if (r.omniscienceAccuracy !== null) {
+    if (!candidate.omniscience && candidate.ratingsEffortMatch === "exact" && r.omniscienceAccuracy !== null) {
       metrics.push(`AA-Omniscience v1.1 Accuracy: ${r.omniscienceAccuracy.toFixed(1)}`);
     }
     if (r.costPerTaskUsd !== null) {
       metrics.push(`Cost/task: ${fmtUsd(r.costPerTaskUsd, 2)}`);
     }
-    if (r.timePerTaskSeconds !== null) {
-      metrics.push(`Time/task: ${r.timePerTaskSeconds.toFixed(1)}s`);
-    } else if (r.medianEndToEndSeconds !== null) {
-      const tps =
-        r.medianOutputTokensPerSecond !== null
-          ? `, ${r.medianOutputTokensPerSecond.toFixed(0)} tok/s`
-          : "";
-      metrics.push(`Median E2E latency: ${r.medianEndToEndSeconds.toFixed(1)}s${tps}`);
-    } else if (r.medianOutputTokensPerSecond !== null) {
-      metrics.push(`Median speed: ${r.medianOutputTokensPerSecond.toFixed(0)} tok/s`);
+    const seconds = r.timePerTaskSeconds ?? r.medianEndToEndSeconds;
+    if (seconds !== null && Number.isFinite(seconds) && seconds >= 0) {
+      const duration = seconds < 60 ? "under one minute" : `${Math.round(seconds / 60)} min`;
+      metrics.push(`Benchmark time: ${duration}`);
     }
     if (metrics.length > 0) {
       const approxTag = candidate.ratingsEffortMatch === "fallback" ? " (approx variant)" : "";
       parts.push(`AA${approxTag}: ${metrics.join("; ")}`);
     }
+  }
+
+  if (candidate.omniscience) {
+    const { accuracy, netScore, hallucinationRate } = candidate.omniscience;
+    parts.push(
+      `AA-Omniscience v1.1: ${(100 * accuracy).toFixed(1)}% correct; net score ${netScore.toFixed(1)}; ` +
+      `hallucination rate among non-correct responses ${(100 * hallucinationRate).toFixed(1)}%`,
+    );
   }
 
   for (const scope of ["provider", "model"] as const) {

@@ -1,0 +1,876 @@
+{
+  "source": "https://artificialanalysis.ai/evaluations/omniscience",
+  "retrieved": "2026-11-28",
+  "scores": {
+    "a-x-k2|default": {
+      "netScore": -8.03333333333333,
+      "accuracy": 0.17466666666666666,
+      "hallucinationRate": 0.3089660743134087
+    },
+    "agnes-2-5-pro-theta|default": {
+      "netScore": -11.2333333333333,
+      "accuracy": 0.21333333333333335,
+      "hallucinationRate": 0.4139830508474576
+    },
+    "apodex-1-1|default": {
+      "netScore": -27.8666666666667,
+      "accuracy": 0.2816666666666667,
+      "hallucinationRate": 0.7800464037122969
+    },
+    "claude-4-5-haiku|default": {
+      "netScore": -1.8,
+      "accuracy": 0.17533333333333334,
+      "hallucinationRate": 0.23443815683104285
+    },
+    "claude-fable-5-1|high": {
+      "netScore": 39.9333333333333,
+      "accuracy": 0.647,
+      "hallucinationRate": 0.7016052880075543
+    },
+    "claude-fable-5-1|low": {
+      "netScore": 33.9333333333333,
+      "accuracy": 0.5866666666666667,
+      "hallucinationRate": 0.5983870967741935
+    },
+    "claude-fable-5-1|max": {
+      "netScore": 46.2666666666667,
+      "accuracy": 0.684,
+      "hallucinationRate": 0.70042194092827
+    },
+    "claude-fable-5-1|medium": {
+      "netScore": 36.4333333333333,
+      "accuracy": 0.6256666666666667,
+      "hallucinationRate": 0.6981300089047195
+    },
+    "claude-fable-5-1|xhigh": {
+      "netScore": 44.3333333333333,
+      "accuracy": 0.6716666666666666,
+      "hallucinationRate": 0.6954314720812182
+    },
+    "claude-fable-5-2|high": {
+      "netScore": 64.0333333333333,
+      "accuracy": 0.7723333333333333,
+      "hallucinationRate": 0.5797950219619327
+    },
+    "claude-fable-5-2|low": {
+      "netScore": 62.9333333333333,
+      "accuracy": 0.763,
+      "hallucinationRate": 0.5639943741209564
+    },
+    "claude-fable-5-2|max": {
+      "netScore": 66.7666666666667,
+      "accuracy": 0.7913333333333333,
+      "hallucinationRate": 0.5926517571884984
+    },
+    "claude-fable-5-2|medium": {
+      "netScore": 63.5,
+      "accuracy": 0.7696666666666667,
+      "hallucinationRate": 0.5846599131693199
+    },
+    "claude-fable-5-2|xhigh": {
+      "netScore": 64.7666666666667,
+      "accuracy": 0.7803333333333333,
+      "hallucinationRate": 0.6039453717754173
+    },
+    "claude-haiku-5-5|high": {
+      "netScore": 5.3,
+      "accuracy": 0.31833333333333336,
+      "hallucinationRate": 0.38924205378973104
+    },
+    "claude-haiku-5-5|low": {
+      "netScore": 2.16666666666667,
+      "accuracy": 0.30366666666666664,
+      "hallucinationRate": 0.40497845859262804
+    },
+    "claude-haiku-5-5|max": {
+      "netScore": 12.3,
+      "accuracy": 0.3466666666666667,
+      "hallucinationRate": 0.3423469387755102
+    },
+    "claude-haiku-5-5|medium": {
+      "netScore": 4.16666666666667,
+      "accuracy": 0.31733333333333336,
+      "hallucinationRate": 0.40380859375
+    },
+    "claude-haiku-5-5|xhigh": {
+      "netScore": 7.83333333333333,
+      "accuracy": 0.33766666666666667,
+      "hallucinationRate": 0.39154504277805735
+    },
+    "claude-opus-5-5|high": {
+      "netScore": 42.3666666666667,
+      "accuracy": 0.6483333333333333,
+      "hallucinationRate": 0.6388625592417062
+    },
+    "claude-opus-5-5|low": {
+      "netScore": 39.0333333333333,
+      "accuracy": 0.6333333333333333,
+      "hallucinationRate": 0.6627272727272727
+    },
+    "claude-opus-5-5|max": {
+      "netScore": 48.1333333333333,
+      "accuracy": 0.655,
+      "hallucinationRate": 0.5033816425120773
+    },
+    "claude-opus-5-5|medium": {
+      "netScore": 39.7666666666667,
+      "accuracy": 0.639,
+      "hallucinationRate": 0.6685133887349953
+    },
+    "claude-opus-5-5|xhigh": {
+      "netScore": 43.1333333333333,
+      "accuracy": 0.6553333333333333,
+      "hallucinationRate": 0.6499032882011605
+    },
+    "claude-opus-5|max": {
+      "netScore": 37.6333333333333,
+      "accuracy": 0.6086666666666667,
+      "hallucinationRate": 0.5936967632027257
+    },
+    "claude-sonnet-5-5|high": {
+      "netScore": 18.7333333333333,
+      "accuracy": 0.5033333333333333,
+      "hallucinationRate": 0.636241610738255
+    },
+    "claude-sonnet-5-5|low": {
+      "netScore": 20.2666666666667,
+      "accuracy": 0.46,
+      "hallucinationRate": 0.4765432098765432
+    },
+    "claude-sonnet-5-5|max": {
+      "netScore": 30.4666666666667,
+      "accuracy": 0.5146666666666667,
+      "hallucinationRate": 0.4326923076923077
+    },
+    "claude-sonnet-5-5|medium": {
+      "netScore": 18.6333333333333,
+      "accuracy": 0.45766666666666667,
+      "hallucinationRate": 0.5003073140749846
+    },
+    "claude-sonnet-5-5|xhigh": {
+      "netScore": 20.6,
+      "accuracy": 0.509,
+      "hallucinationRate": 0.6171079429735234
+    },
+    "command-a-plus|default": {
+      "netScore": -2.66666666666667,
+      "accuracy": 0.09833333333333333,
+      "hallucinationRate": 0.13863216266173753
+    },
+    "deepseek-v4-1-flash-1017|high": {
+      "netScore": 1.53333333333333,
+      "accuracy": 0.3893333333333333,
+      "hallucinationRate": 0.6124454148471615
+    },
+    "deepseek-v4-1-flash-1017|max": {
+      "netScore": 0.9,
+      "accuracy": 0.396,
+      "hallucinationRate": 0.640728476821192
+    },
+    "deepseek-v4-1-flash-1017|none": {
+      "netScore": 2.1,
+      "accuracy": 0.21866666666666668,
+      "hallucinationRate": 0.2529863481228669
+    },
+    "deepseek-v4-pro|high": {
+      "netScore": -6.5,
+      "accuracy": 0.4513333333333333,
+      "hallucinationRate": 0.9410692588092345
+    },
+    "deepseek-v4-pro|max": {
+      "netScore": -6.36666666666667,
+      "accuracy": 0.452,
+      "hallucinationRate": 0.9409975669099757
+    },
+    "deepseek-v4-pro|none": {
+      "netScore": -19.0666666666667,
+      "accuracy": 0.386,
+      "hallucinationRate": 0.9391965255157437
+    },
+    "ernie-5-5-flash|high": {
+      "netScore": 5.8,
+      "accuracy": 0.3403333333333333,
+      "hallucinationRate": 0.42799393633148053
+    },
+    "gemini-3-1-flash-lite|high": {
+      "netScore": -24.1333333333333,
+      "accuracy": 0.317,
+      "hallucinationRate": 0.8174719375305027
+    },
+    "gemini-3-5-flash-lite|high": {
+      "netScore": 6.86666666666667,
+      "accuracy": 0.265,
+      "hallucinationRate": 0.2671201814058957
+    },
+    "gemini-3-8-flash|high": {
+      "netScore": 23.2666666666667,
+      "accuracy": 0.5053333333333333,
+      "hallucinationRate": 0.5512129380053908
+    },
+    "gemini-3-8-flash|low": {
+      "netScore": 13.0333333333333,
+      "accuracy": 0.4826666666666667,
+      "hallucinationRate": 0.6810567010309279
+    },
+    "gemini-3-8-flash|medium": {
+      "netScore": 23.7,
+      "accuracy": 0.49633333333333335,
+      "hallucinationRate": 0.514890800794176
+    },
+    "gemini-4-argon|high": {
+      "netScore": 46.1,
+      "accuracy": 0.483,
+      "hallucinationRate": 0.0425531914893617
+    },
+    "gemini-4-argon|medium": {
+      "netScore": 41.1,
+      "accuracy": 0.48966666666666664,
+      "hallucinationRate": 0.1541476159372959
+    },
+    "gemini-4-carbon|high": {
+      "netScore": 53.5,
+      "accuracy": 0.5826666666666667,
+      "hallucinationRate": 0.11421725239616613
+    },
+    "gemini-4-carbon|low": {
+      "netScore": 39.2,
+      "accuracy": 0.49233333333333335,
+      "hallucinationRate": 0.19763624425476034
+    },
+    "gemini-4-carbon|medium": {
+      "netScore": 46.7666666666667,
+      "accuracy": 0.48933333333333334,
+      "hallucinationRate": 0.04242819843342036
+    },
+    "gemini-4-hydrogen|high": {
+      "netScore": 43.6666666666667,
+      "accuracy": 0.4816666666666667,
+      "hallucinationRate": 0.08681672025723473
+    },
+    "gemini-4-hydrogen|low": {
+      "netScore": 36.1,
+      "accuracy": 0.4623333333333333,
+      "hallucinationRate": 0.1884686918784873
+    },
+    "gemini-4-hydrogen|medium": {
+      "netScore": 41.9,
+      "accuracy": 0.48333333333333334,
+      "hallucinationRate": 0.12451612903225806
+    },
+    "gemini-4-hydrogen|xhigh": {
+      "netScore": 46.2666666666667,
+      "accuracy": 0.5046666666666667,
+      "hallucinationRate": 0.0847913862718708
+    },
+    "gemini-4-neon|high": {
+      "netScore": 53.7666666666667,
+      "accuracy": 0.594,
+      "hallucinationRate": 0.138752052545156
+    },
+    "gemini-4-neon|low": {
+      "netScore": 48.5,
+      "accuracy": 0.5663333333333334,
+      "hallucinationRate": 0.18754803996925443
+    },
+    "gemini-4-neon|medium": {
+      "netScore": 51.1,
+      "accuracy": 0.5793333333333334,
+      "hallucinationRate": 0.1624405705229794
+    },
+    "gemini-4-neon|xhigh": {
+      "netScore": 54.7666666666667,
+      "accuracy": 0.6046666666666667,
+      "hallucinationRate": 0.14418212478920742
+    },
+    "gemma-4-12b|default": {
+      "netScore": -52.2666666666667,
+      "accuracy": 0.15666666666666668,
+      "hallucinationRate": 0.8055335968379447
+    },
+    "gemma-4-26b-a4b|default": {
+      "netScore": -52.0333333333333,
+      "accuracy": 0.184,
+      "hallucinationRate": 0.8631535947712419
+    },
+    "gemma-4-31b|default": {
+      "netScore": -48.5333333333333,
+      "accuracy": 0.19933333333333333,
+      "hallucinationRate": 0.855120732722731
+    },
+    "gemma-4-e4b|default": {
+      "netScore": -20.6666666666667,
+      "accuracy": 0.09666666666666666,
+      "hallucinationRate": 0.33579335793357934
+    },
+    "glm-5-2|max": {
+      "netScore": 0.633333333333333,
+      "accuracy": 0.21066666666666667,
+      "hallucinationRate": 0.25886824324324326
+    },
+    "glm-5-3-flash|max": {
+      "netScore": 0.666666666666667,
+      "accuracy": 0.282,
+      "hallucinationRate": 0.38347260909935005
+    },
+    "glm-5-3|low": {
+      "netScore": -11.1666666666667,
+      "accuracy": 0.319,
+      "hallucinationRate": 0.6324033284385707
+    },
+    "glm-5-3|max": {
+      "netScore": 6.03333333333333,
+      "accuracy": 0.3233333333333333,
+      "hallucinationRate": 0.38866995073891625
+    },
+    "gpt-5-6-luna|max": {
+      "netScore": -17.0666666666667,
+      "accuracy": 0.3913333333333333,
+      "hallucinationRate": 0.9233296823658269
+    },
+    "gpt-5-6-terra|high": {
+      "netScore": -12.3,
+      "accuracy": 0.412,
+      "hallucinationRate": 0.9098639455782312
+    },
+    "gpt-5-6-terra|low": {
+      "netScore": -15.1666666666667,
+      "accuracy": 0.398,
+      "hallucinationRate": 0.9130675526024363
+    },
+    "gpt-5-6-terra|max": {
+      "netScore": -9.26666666666667,
+      "accuracy": 0.423,
+      "hallucinationRate": 0.8937030618139804
+    },
+    "gpt-5-6-terra|medium": {
+      "netScore": -13.8,
+      "accuracy": 0.405,
+      "hallucinationRate": 0.9126050420168067
+    },
+    "gpt-5-6-terra|none": {
+      "netScore": -31.8,
+      "accuracy": 0.3263333333333333,
+      "hallucinationRate": 0.9564571994062345
+    },
+    "gpt-5-6-terra|xhigh": {
+      "netScore": -11.5333333333333,
+      "accuracy": 0.41333333333333333,
+      "hallucinationRate": 0.9011363636363636
+    },
+    "gpt-6-1-sol|high": {
+      "netScore": 41,
+      "accuracy": 0.604,
+      "hallucinationRate": 0.4898989898989899
+    },
+    "gpt-6-1-sol|low": {
+      "netScore": 38,
+      "accuracy": 0.5863333333333334,
+      "hallucinationRate": 0.49879129734085415
+    },
+    "gpt-6-1-sol|max": {
+      "netScore": 42.0333333333333,
+      "accuracy": 0.6183333333333333,
+      "hallucinationRate": 0.5187772925764192
+    },
+    "gpt-6-1-sol|medium": {
+      "netScore": 40.1666666666667,
+      "accuracy": 0.596,
+      "hallucinationRate": 0.48102310231023104
+    },
+    "gpt-6-1-sol|xhigh": {
+      "netScore": 42.3666666666667,
+      "accuracy": 0.6106666666666667,
+      "hallucinationRate": 0.4803082191780822
+    },
+    "gpt-6-1-terra|high": {
+      "netScore": 27.7666666666667,
+      "accuracy": 0.4726666666666667,
+      "hallucinationRate": 0.3697850821744627
+    },
+    "gpt-6-1-terra|low": {
+      "netScore": 22.9333333333333,
+      "accuracy": 0.45566666666666666,
+      "hallucinationRate": 0.41579914268218005
+    },
+    "gpt-6-1-terra|max": {
+      "netScore": 29.5666666666667,
+      "accuracy": 0.47633333333333333,
+      "hallucinationRate": 0.3450031826861871
+    },
+    "gpt-6-1-terra|medium": {
+      "netScore": 26.6,
+      "accuracy": 0.47433333333333333,
+      "hallucinationRate": 0.39632213062777427
+    },
+    "gpt-6-1-terra|none": {
+      "netScore": -4.96666666666667,
+      "accuracy": 0.4073333333333333,
+      "hallucinationRate": 0.7710911136107986
+    },
+    "gpt-6-1-terra|xhigh": {
+      "netScore": 28.9333333333333,
+      "accuracy": 0.48033333333333333,
+      "hallucinationRate": 0.36754329698524696
+    },
+    "gpt-6-2-astra|high": {
+      "netScore": 46.7666666666667,
+      "accuracy": 0.6633333333333333,
+      "hallucinationRate": 0.5811881188118811
+    },
+    "gpt-6-2-astra|low": {
+      "netScore": 38.6666666666667,
+      "accuracy": 0.6063333333333333,
+      "hallucinationRate": 0.5580016934801016
+    },
+    "gpt-6-2-astra|max": {
+      "netScore": 50,
+      "accuracy": 0.6856666666666666,
+      "hallucinationRate": 0.5906680805938495
+    },
+    "gpt-6-2-astra|medium": {
+      "netScore": 44.7666666666667,
+      "accuracy": 0.6416666666666667,
+      "hallucinationRate": 0.5413953488372093
+    },
+    "gpt-6-2-astra|xhigh": {
+      "netScore": 48.2666666666667,
+      "accuracy": 0.672,
+      "hallucinationRate": 0.5772357723577236
+    },
+    "gpt-6-2-sol|high": {
+      "netScore": 38.3,
+      "accuracy": 0.6143333333333333,
+      "hallucinationRate": 0.5998271391529818
+    },
+    "gpt-6-2-sol|low": {
+      "netScore": 24.7666666666667,
+      "accuracy": 0.5463333333333333,
+      "hallucinationRate": 0.6583394562821455
+    },
+    "gpt-6-2-sol|max": {
+      "netScore": 40.3666666666667,
+      "accuracy": 0.6163333333333333,
+      "hallucinationRate": 0.5543006081668115
+    },
+    "gpt-6-2-sol|medium": {
+      "netScore": 34.2,
+      "accuracy": 0.5916666666666667,
+      "hallucinationRate": 0.6114285714285714
+    },
+    "gpt-6-2-sol|xhigh": {
+      "netScore": 38.6,
+      "accuracy": 0.607,
+      "hallucinationRate": 0.5623409669211196
+    },
+    "gpt-6-astra|high": {
+      "netScore": 44.5666666666667,
+      "accuracy": 0.611,
+      "hallucinationRate": 0.4250214224507284
+    },
+    "gpt-6-astra|low": {
+      "netScore": 40.3,
+      "accuracy": 0.586,
+      "hallucinationRate": 0.4420289855072464
+    },
+    "gpt-6-astra|max": {
+      "netScore": 42.4333333333333,
+      "accuracy": 0.6156666666666667,
+      "hallucinationRate": 0.4978317432784042
+    },
+    "gpt-6-astra|medium": {
+      "netScore": 41.4,
+      "accuracy": 0.5963333333333334,
+      "hallucinationRate": 0.4516928158546656
+    },
+    "gpt-6-astra|xhigh": {
+      "netScore": 43.6666666666667,
+      "accuracy": 0.6103333333333333,
+      "hallucinationRate": 0.44568006843455943
+    },
+    "gpt-6-luna|high": {
+      "netScore": -12.8,
+      "accuracy": 0.39,
+      "hallucinationRate": 0.8491803278688524
+    },
+    "gpt-6-luna|low": {
+      "netScore": -18.1,
+      "accuracy": 0.361,
+      "hallucinationRate": 0.8482003129890454
+    },
+    "gpt-6-luna|max": {
+      "netScore": -8.26666666666667,
+      "accuracy": 0.3963333333333333,
+      "hallucinationRate": 0.7934842628382109
+    },
+    "gpt-6-luna|medium": {
+      "netScore": -13.5666666666667,
+      "accuracy": 0.387,
+      "hallucinationRate": 0.8526373028820011
+    },
+    "gpt-6-luna|none": {
+      "netScore": -25.8,
+      "accuracy": 0.301,
+      "hallucinationRate": 0.7997138769670958
+    },
+    "gpt-6-luna|xhigh": {
+      "netScore": -12.9666666666667,
+      "accuracy": 0.386,
+      "hallucinationRate": 0.8398479913137894
+    },
+    "gpt-6-sol|max": {
+      "netScore": 21.4,
+      "accuracy": 0.5113333333333333,
+      "hallucinationRate": 0.6084583901773534
+    },
+    "gpt-oss-120b|high": {
+      "netScore": -46.4333333333333,
+      "accuracy": 0.21666666666666667,
+      "hallucinationRate": 0.8693617021276596
+    },
+    "granite-4-2-30b|default": {
+      "netScore": -12.4333333333333,
+      "accuracy": 0.11233333333333333,
+      "hallucinationRate": 0.26661659782200525
+    },
+    "granite-4-2-3b|default": {
+      "netScore": -18.3333333333333,
+      "accuracy": 0.092,
+      "hallucinationRate": 0.30323054331864907
+    },
+    "granite-4-2-8b|default": {
+      "netScore": -16.6666666666667,
+      "accuracy": 0.11766666666666667,
+      "hallucinationRate": 0.32225160559123533
+    },
+    "grok-4-6|xhigh": {
+      "netScore": 24.8666666666667,
+      "accuracy": 0.4623333333333333,
+      "hallucinationRate": 0.3973961562306262
+    },
+    "grok-4-7|high": {
+      "netScore": 30,
+      "accuracy": 0.4176666666666667,
+      "hallucinationRate": 0.20206067544361764
+    },
+    "grok-4-7|low": {
+      "netScore": 27.4,
+      "accuracy": 0.4573333333333333,
+      "hallucinationRate": 0.33783783783783783
+    },
+    "grok-4-7|xhigh": {
+      "netScore": 31.2333333333333,
+      "accuracy": 0.427,
+      "hallucinationRate": 0.20011634671320536
+    },
+    "inkling-2-mini|default": {
+      "netScore": -8.56666666666667,
+      "accuracy": 0.20533333333333334,
+      "hallucinationRate": 0.3661912751677852
+    },
+    "inkling-2-small|default": {
+      "netScore": 16.1,
+      "accuracy": 0.33766666666666667,
+      "hallucinationRate": 0.2667337695017615
+    },
+    "inkling-small|default": {
+      "netScore": -9.46666666666667,
+      "accuracy": 0.318,
+      "hallucinationRate": 0.6050830889540567
+    },
+    "inkling-small|high": {
+      "netScore": -13.4333333333333,
+      "accuracy": 0.30533333333333335,
+      "hallucinationRate": 0.6329174664107485
+    },
+    "inkling|high": {
+      "netScore": -5.2,
+      "accuracy": 0.38233333333333336,
+      "hallucinationRate": 0.7031840259039396
+    },
+    "inkling|xhigh": {
+      "netScore": -1.5,
+      "accuracy": 0.393,
+      "hallucinationRate": 0.6721581548599671
+    },
+    "joyai-vl|max": {
+      "netScore": -9.93333333333333,
+      "accuracy": 0.3353333333333333,
+      "hallucinationRate": 0.6539618856569709
+    },
+    "jt-4-1-flash-236b-a21b|default": {
+      "netScore": 1.96666666666667,
+      "accuracy": 0.379,
+      "hallucinationRate": 0.5786366076221149
+    },
+    "k-exaone-2-0|default": {
+      "netScore": -11.4666666666667,
+      "accuracy": 0.145,
+      "hallucinationRate": 0.3037037037037037
+    },
+    "k2-horizon-0-9b|default": {
+      "netScore": -60.5666666666667,
+      "accuracy": 0.071,
+      "hallucinationRate": 0.7283817725152494
+    },
+    "k2-horizon-3-7b|default": {
+      "netScore": -22.8333333333333,
+      "accuracy": 0.11933333333333333,
+      "hallucinationRate": 0.394776684330053
+    },
+    "k2-horizon-32b|default": {
+      "netScore": -11.5333333333333,
+      "accuracy": 0.16466666666666666,
+      "hallucinationRate": 0.33519553072625696
+    },
+    "k2-horizon-375b-a23b|high": {
+      "netScore": -5,
+      "accuracy": 0.18633333333333332,
+      "hallucinationRate": 0.2904547316673494
+    },
+    "k2-horizon-7b|default": {
+      "netScore": -18.4666666666667,
+      "accuracy": 0.12533333333333332,
+      "hallucinationRate": 0.3544207317073171
+    },
+    "k2-horizon-mova-36b-a4b|default": {
+      "netScore": -11.2,
+      "accuracy": 0.15366666666666667,
+      "hallucinationRate": 0.3139031114612052
+    },
+    "kimi-k3-1-pro|max": {
+      "netScore": 29.8666666666667,
+      "accuracy": 0.48933333333333334,
+      "hallucinationRate": 0.3733681462140992
+    },
+    "kimi-k3|low": {
+      "netScore": -1.7,
+      "accuracy": 0.424,
+      "hallucinationRate": 0.765625
+    },
+    "lfm3-1-7b|default": {
+      "netScore": -1.23333333333333,
+      "accuracy": 0.06633333333333333,
+      "hallucinationRate": 0.08425562299178865
+    },
+    "lfm3-vl-2b|default": {
+      "netScore": -75.9,
+      "accuracy": 0.08733333333333333,
+      "hallucinationRate": 0.9273192111029949
+    },
+    "ling-3-0-tiny|default": {
+      "netScore": -15.8666666666667,
+      "accuracy": 0.37933333333333336,
+      "hallucinationRate": 0.8668098818474759
+    },
+    "ling-3-1-flash|default": {
+      "netScore": -0.133333333333333,
+      "accuracy": 0.2653333333333333,
+      "hallucinationRate": 0.3629764065335753
+    },
+    "ling-3-2-air|default": {
+      "netScore": -13.4,
+      "accuracy": 0.24033333333333334,
+      "hallucinationRate": 0.4927599824484423
+    },
+    "mimo-v2-6-flash|default": {
+      "netScore": -10.8333333333333,
+      "accuracy": 0.272,
+      "hallucinationRate": 0.5224358974358975
+    },
+    "mimo-v2-6-pro|default": {
+      "netScore": -4.46666666666667,
+      "accuracy": 0.348,
+      "hallucinationRate": 0.6022494887525562
+    },
+    "minimax-m3-1-flash|max": {
+      "netScore": -6.4,
+      "accuracy": 0.45066666666666666,
+      "hallucinationRate": 0.9368932038834952
+    },
+    "minimax-m3|default": {
+      "netScore": -5.5,
+      "accuracy": 0.44866666666666666,
+      "hallucinationRate": 0.9135429262394196
+    },
+    "mistral-large-4-preview|default": {
+      "netScore": -7.5,
+      "accuracy": 0.23933333333333334,
+      "hallucinationRate": 0.41323400525854515
+    },
+    "mistral-large-4|high": {
+      "netScore": 5.13333333333333,
+      "accuracy": 0.26,
+      "hallucinationRate": 0.281981981981982
+    },
+    "mistral-large-4|medium": {
+      "netScore": 3.26666666666667,
+      "accuracy": 0.225,
+      "hallucinationRate": 0.24817204301075269
+    },
+    "mistral-medium-3-5|high": {
+      "netScore": -38.7,
+      "accuracy": 0.23033333333333333,
+      "hallucinationRate": 0.8020788220008662
+    },
+    "mistral-small-4|default": {
+      "netScore": -30.9666666666667,
+      "accuracy": 0.21366666666666667,
+      "hallucinationRate": 0.665536244171259
+    },
+    "muse-ember|max": {
+      "netScore": 7.36666666666667,
+      "accuracy": 0.21066666666666667,
+      "hallucinationRate": 0.1735641891891892
+    },
+    "muse-ember|xhigh": {
+      "netScore": 7.73333333333333,
+      "accuracy": 0.21366666666666667,
+      "hallucinationRate": 0.17337855023314963
+    },
+    "muse-glimmer|high": {
+      "netScore": -32.2333333333333,
+      "accuracy": 0.2796666666666667,
+      "hallucinationRate": 0.8357242017584452
+    },
+    "muse-spark-1-3|max": {
+      "netScore": 22.4,
+      "accuracy": 0.38,
+      "hallucinationRate": 0.25161290322580643
+    },
+    "muse-spark-1-3|xhigh": {
+      "netScore": 23.8333333333333,
+      "accuracy": 0.378,
+      "hallucinationRate": 0.2245444801714898
+    },
+    "muse-spark-open|xhigh": {
+      "netScore": 25.8,
+      "accuracy": 0.42033333333333334,
+      "hallucinationRate": 0.28004600345025876
+    },
+    "muse-wonder-full|max": {
+      "netScore": 30.6,
+      "accuracy": 0.4096666666666667,
+      "hallucinationRate": 0.1756070016939582
+    },
+    "muse-wonder|high": {
+      "netScore": 24.5,
+      "accuracy": 0.382,
+      "hallucinationRate": 0.22168284789644013
+    },
+    "muse-wonder|max": {
+      "netScore": 25.1,
+      "accuracy": 0.38033333333333336,
+      "hallucinationRate": 0.2087143625605164
+    },
+    "nanbeige4-3-33b|default": {
+      "netScore": -4.4,
+      "accuracy": 0.11666666666666667,
+      "hallucinationRate": 0.18188679245283018
+    },
+    "nemotron-3-5-lightning|default": {
+      "netScore": -15.7,
+      "accuracy": 0.14733333333333334,
+      "hallucinationRate": 0.35691946833463645
+    },
+    "nemotron-3-5-super-vl|high": {
+      "netScore": -2.86666666666667,
+      "accuracy": 0.21166666666666667,
+      "hallucinationRate": 0.30486257928118393
+    },
+    "nemotron-3-ultra-550b-a55b|default": {
+      "netScore": 3.43333333333333,
+      "accuracy": 0.21233333333333335,
+      "hallucinationRate": 0.22598391874735504
+    },
+    "north-mini-code|default": {
+      "netScore": -49.8,
+      "accuracy": 0.18366666666666667,
+      "hallucinationRate": 0.8350347080440996
+    },
+    "nvidia-nemotron-3-nano-4b|default": {
+      "netScore": -71.1666666666667,
+      "accuracy": 0.09466666666666666,
+      "hallucinationRate": 0.8906480117820325
+    },
+    "quasar-1-2-358b|max": {
+      "netScore": -28.9666666666667,
+      "accuracy": 0.237,
+      "hallucinationRate": 0.6902577544779379
+    },
+    "qwen3-8-2-4t-a95b|default": {
+      "netScore": 7.76666666666667,
+      "accuracy": 0.314,
+      "hallucinationRate": 0.34450923226433433
+    },
+    "qwen3-8-27b|low": {
+      "netScore": -21.4666666666667,
+      "accuracy": 0.183,
+      "hallucinationRate": 0.48674010607915136
+    },
+    "qwen3-8-27b|medium": {
+      "netScore": -35.8666666666667,
+      "accuracy": 0.17866666666666667,
+      "hallucinationRate": 0.6542207792207793
+    },
+    "qwen3-8-27b|none": {
+      "netScore": -7.26666666666667,
+      "accuracy": 0.091,
+      "hallucinationRate": 0.18005133846718005
+    },
+    "qwen3-8-27b|xhigh": {
+      "netScore": -6.36666666666667,
+      "accuracy": 0.173,
+      "hallucinationRate": 0.2861749294639258
+    },
+    "qwen3-8-flash-next|default": {
+      "netScore": -12.2333333333333,
+      "accuracy": 0.23533333333333334,
+      "hallucinationRate": 0.46774193548387094
+    },
+    "qwen3-8-max|xhigh": {
+      "netScore": 10.4666666666667,
+      "accuracy": 0.29533333333333334,
+      "hallucinationRate": 0.27057710501419113
+    },
+    "qwen4-max|xhigh": {
+      "netScore": 27.7,
+      "accuracy": 0.437,
+      "hallucinationRate": 0.2841918294849023
+    },
+    "reflection-beam|default": {
+      "netScore": 2.33333333333333,
+      "accuracy": 0.30733333333333335,
+      "hallucinationRate": 0.41000962463907603
+    },
+    "ring-2-6-1t|xhigh": {
+      "netScore": -36.0333333333333,
+      "accuracy": 0.263,
+      "hallucinationRate": 0.845771144278607
+    },
+    "solar-mini4|default": {
+      "netScore": -11.6333333333333,
+      "accuracy": 0.18233333333333332,
+      "hallucinationRate": 0.3652670199755402
+    },
+    "solar-pro-3|high": {
+      "netScore": -53.7,
+      "accuracy": 0.17533333333333334,
+      "hallucinationRate": 0.8637833468067906
+    },
+    "solar-pro-4|default": {
+      "netScore": 1.36666666666667,
+      "accuracy": 0.18433333333333332,
+      "hallucinationRate": 0.20923579893747446
+    },
+    "step-5-preview|default": {
+      "netScore": 16.4333333333333,
+      "accuracy": 0.3636666666666667,
+      "hallucinationRate": 0.3132530120481928
+    },
+    "tencent-hy4|default": {
+      "netScore": 5.4,
+      "accuracy": 0.49966666666666665,
+      "hallucinationRate": 0.8907395069953364
+    }
+  }
+}

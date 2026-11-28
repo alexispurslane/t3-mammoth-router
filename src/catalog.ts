@@ -1,3 +1,4 @@
+import omniscience from "./data/aa-omniscience-v1.1.json";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { ArtificialAnalysisTier } from "./config.ts";
@@ -168,6 +169,13 @@ export function findModelsDevModel(
 function normalizeAaSlug(raw: string): string {
   const withoutPrefix = raw.includes("/") ? raw.slice(raw.lastIndexOf("/") + 1) : raw;
   return withoutPrefix.toLowerCase().replaceAll(".", "-").replaceAll("_", "-");
+}
+
+const factualScores = new Map(Object.entries(omniscience.scores));
+
+/** Only use an observation for the same release and effort. Scores are fractions except net score. */
+export function findOmniscience(modelId: string, effort: string | null) {
+  return factualScores.get(`${normalizeAaSlug(modelId)}|${effort ?? "default"}`);
 }
 
 function effortNameHintMatches(entryName: string, effortValue: string): boolean {

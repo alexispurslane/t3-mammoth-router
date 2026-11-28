@@ -307,7 +307,19 @@ describe("buildRoutingCandidates", () => {
     expect(text).not.toContain("Engineering Index");
     expect(text).not.toContain("Coding Agent Index");
     expect(text).toContain("Cost/task: $2.07");
-    expect(text).toContain("Median E2E latency: 48.6s");
+    expect(text).toContain("Benchmark time: under one minute");
+    expect(text).not.toContain("tok/s");
+    expect(text).toContain("AA-Omniscience v1.1");
+    expect(text).toContain("net score");
+    expect(text).toContain("hallucination rate among non-correct responses");
+    const timed = (seconds: number | null) => formatCandidateCriterion({
+      ...astraHigh,
+      ratings: { ...astraHigh.ratings!, timePerTaskSeconds: seconds, medianEndToEndSeconds: null },
+    });
+    expect(timed(19)).toEqual(timed(59));
+    expect(timed(60)).toContain("Benchmark time: 1 min");
+    expect(timed(90)).toContain("Benchmark time: 2 min");
+    expect(timed(null)).not.toMatch(/Benchmark time|tok\/s/);
     expect(text).toContain("Switching cost: $0.4000");
     expect(text).toContain("Session output cost: $0.4000");
   });

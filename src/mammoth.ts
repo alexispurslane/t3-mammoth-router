@@ -50,6 +50,10 @@ const GENERAL_RULES = `General model-selection rules:
 - Use medium options for everyday feature work where the risk of getting it wrong is not high, the deliverables are clear, and the task doesn't touch on deciding software design and architecture, just local changes.
 - Use higher-capability options for hard debugging, code review, project architecture, complex reasoning, implementing a complex feature, or where code quality matters (usually bigger features, with more open ended architectural specifications).
 
+When the session already specifies the protocol and its invariants, judge the difficulty of implementing and testing those decisions. When the worker must decide the protocol, ordering, invariants or recovery semantics, give extra weight to judgment and reliability: a modest capability gain can justify a higher price.
+
+Treat differences of a few seconds as negligible. Compare speed at the scale of minutes.
+
 The same pool ID on different options means they draw from the same weekly allowance. Unknown means no weekly reading is available. Switching cost estimates the price of loading this session on the candidate model.
 
 Published API prices correlate with, but do not perfectly track, the actual price on subscriptions.`;
