@@ -1,6 +1,6 @@
 ---
 id: tmr-utxo
-status: in_progress
+status: closed
 deps: [tmr-sn6j]
 links: []
 created: 2026-11-28T16:22:42Z

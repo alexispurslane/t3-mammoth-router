@@ -1,0 +1,1096 @@
+{
+  "startedAt": "2026-11-28T16:38:53.116Z",
+  "model": "mammoth-1",
+  "profile": "auto",
+  "catalogRows": 768,
+  "capabilities": {
+    "providers": [
+      {
+        "providerInstanceId": "codex",
+        "driverKind": "codex",
+        "displayName": "Codex",
+        "canRunCrossProviderChildTask": true,
+        "models": [
+          {
+            "id": "gpt-6.2-sol",
+            "label": "GPT-6.2 Sol",
+            "favorite": true,
+            "options": [
+              {
+                "id": "reasoningEffort",
+                "values": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max",
+                  "ultra"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "gpt-6.2-astra",
+            "label": "GPT-6.2 Astra",
+            "favorite": true,
+            "options": [
+              {
+                "id": "reasoningEffort",
+                "values": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max",
+                  "ultra"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "providerInstanceId": "claudeAgent",
+        "driverKind": "claudeAgent",
+        "displayName": "Claude",
+        "canRunCrossProviderChildTask": true,
+        "models": [
+          {
+            "id": "claude-opus-5-5",
+            "label": "Claude Opus 5.5",
+            "favorite": true,
+            "options": [
+              {
+                "id": "effort",
+                "values": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max",
+                  "ultrathink"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "claude-fable-5-2",
+            "label": "Claude Fable 5.2",
+            "favorite": true,
+            "options": [
+              {
+                "id": "effort",
+                "values": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max",
+                  "ultrathink"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "providerInstanceId": "opencode_neuralwatt",
+        "driverKind": "opencode",
+        "displayName": "NeuralWatt",
+        "canRunCrossProviderChildTask": true,
+        "models": [
+          {
+            "id": "neuralwatt/deepseek-v4.1-flash",
+            "label": "DeepSeek V4.1 Flash",
+            "favorite": true,
+            "options": [
+              {
+                "id": "variant",
+                "values": [
+                  "t3:default",
+                  "none",
+                  "low",
+                  "high",
+                  "xhigh",
+                  "max"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "neuralwatt/kimi-k3.1-pro",
+            "label": "Kimi K3.1 Pro",
+            "favorite": true,
+            "options": [
+              {
+                "id": "variant",
+                "values": [
+                  "t3:default",
+                  "none",
+                  "low",
+                  "medium",
+                  "high",
+                  "max"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "providerInstanceId": "antigravity",
+        "driverKind": "antigravity",
+        "displayName": "Antigravity",
+        "canRunCrossProviderChildTask": true,
+        "models": [
+          {
+            "id": "gemini-4-neon",
+            "label": "Gemini 4 Neon",
+            "favorite": true,
+            "options": [
+              {
+                "id": "thought_level",
+                "values": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "A1",
+      "relaxedFilter": false,
+      "unavailablePicks": [
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=medium"
+      ],
+      "candidateKeys": [
+        "codex|gpt-6.2-sol|reasoningEffort=low",
+        "codex|gpt-6.2-sol|reasoningEffort=medium",
+        "codex|gpt-6.2-sol|reasoningEffort=high",
+        "codex|gpt-6.2-sol|reasoningEffort=xhigh",
+        "codex|gpt-6.2-sol|reasoningEffort=max",
+        "codex|gpt-6.2-sol|reasoningEffort=ultra",
+        "codex|gpt-6.2-astra|reasoningEffort=low",
+        "codex|gpt-6.2-astra|reasoningEffort=medium",
+        "codex|gpt-6.2-astra|reasoningEffort=high",
+        "codex|gpt-6.2-astra|reasoningEffort=xhigh",
+        "codex|gpt-6.2-astra|reasoningEffort=max",
+        "codex|gpt-6.2-astra|reasoningEffort=ultra",
+        "claudeAgent|claude-opus-5-5|effort=low",
+        "claudeAgent|claude-opus-5-5|effort=medium",
+        "claudeAgent|claude-opus-5-5|effort=high",
+        "claudeAgent|claude-opus-5-5|effort=xhigh",
+        "claudeAgent|claude-opus-5-5|effort=max",
+        "claudeAgent|claude-opus-5-5|effort=ultrathink",
+        "claudeAgent|claude-fable-5-2|effort=low",
+        "claudeAgent|claude-fable-5-2|effort=medium",
+        "claudeAgent|claude-fable-5-2|effort=high",
+        "claudeAgent|claude-fable-5-2|effort=xhigh",
+        "claudeAgent|claude-fable-5-2|effort=max",
+        "claudeAgent|claude-fable-5-2|effort=ultrathink",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=none",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=low",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=high",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=xhigh",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=max",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=none",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=low",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=medium",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=high",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=max",
+        "antigravity|gemini-4-neon|thought_level=low",
+        "antigravity|gemini-4-neon|thought_level=medium",
+        "antigravity|gemini-4-neon|thought_level=high",
+        "antigravity|gemini-4-neon|thought_level=xhigh"
+      ],
+      "results": {
+        "baseline": {
+          "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+          "source": "mammoth",
+          "confidence": 0.14676056602649987,
+          "rank": null
+        },
+        "withoutQuality": {
+          "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+          "source": "mammoth",
+          "confidence": 0.14342744197365676,
+          "rank": null
+        },
+        "withoutArtificialAnalysis": {
+          "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+          "source": "mammoth",
+          "confidence": 0.11948565870746215,
+          "rank": null
+        },
+        "repeatedBaseline": {
+          "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+          "source": "mammoth",
+          "confidence": 0.14676056602649987,
+          "rank": null
+        },
+        "reversed": {
+          "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+          "source": "mammoth",
+          "confidence": 0.05953849605762097,
+          "rank": null
+        }
+      }
+    },
+    {
+      "id": "A2",
+      "relaxedFilter": false,
+      "unavailablePicks": [
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=medium"
+      ],
+      "candidateKeys": [
+        "codex|gpt-6.2-sol|reasoningEffort=low",
+        "codex|gpt-6.2-sol|reasoningEffort=medium",
+        "codex|gpt-6.2-sol|reasoningEffort=high",
+        "codex|gpt-6.2-sol|reasoningEffort=xhigh",
+        "codex|gpt-6.2-sol|reasoningEffort=max",
+        "codex|gpt-6.2-sol|reasoningEffort=ultra",
+        "codex|gpt-6.2-astra|reasoningEffort=low",
+        "codex|gpt-6.2-astra|reasoningEffort=medium",
+        "codex|gpt-6.2-astra|reasoningEffort=high",
+        "codex|gpt-6.2-astra|reasoningEffort=xhigh",
+        "codex|gpt-6.2-astra|reasoningEffort=max",
+        "codex|gpt-6.2-astra|reasoningEffort=ultra",
+        "claudeAgent|claude-opus-5-5|effort=low",
+        "claudeAgent|claude-opus-5-5|effort=medium",
+        "claudeAgent|claude-opus-5-5|effort=high",
+        "claudeAgent|claude-opus-5-5|effort=xhigh",
+        "claudeAgent|claude-opus-5-5|effort=max",
+        "claudeAgent|claude-opus-5-5|effort=ultrathink",
+        "claudeAgent|claude-fable-5-2|effort=low",
+        "claudeAgent|claude-fable-5-2|effort=medium",
+        "claudeAgent|claude-fable-5-2|effort=high",
+        "claudeAgent|claude-fable-5-2|effort=xhigh",
+        "claudeAgent|claude-fable-5-2|effort=max",
+        "claudeAgent|claude-fable-5-2|effort=ultrathink",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=none",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=low",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=high",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=xhigh",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=max",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=none",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=low",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=medium",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=high",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=max",
+        "antigravity|gemini-4-neon|thought_level=low",
+        "antigravity|gemini-4-neon|thought_level=medium",
+        "antigravity|gemini-4-neon|thought_level=high",
+        "antigravity|gemini-4-neon|thought_level=xhigh"
+      ],
+      "results": {
+        "baseline": {
+          "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+          "source": "mammoth",
+          "confidence": 0.12085774817839519,
+          "rank": null
+        },
+        "withoutQuality": {
+          "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+          "source": "mammoth",
+          "confidence": 0.19524572144931793,
+          "rank": null
+        },
+        "withoutArtificialAnalysis": {
+          "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+          "source": "mammoth",
+          "confidence": 0.15082783997290744,
+          "rank": null
+        },
+        "repeatedBaseline": {
+          "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+          "source": "mammoth",
+          "confidence": 0.12085774817839519,
+          "rank": null
+        },
+        "reversed": {
+          "choice": "codex|gpt-6.2-sol|reasoningEffort=high",
+          "source": "mammoth",
+          "confidence": 0.04656224117255702,
+          "rank": null
+        }
+      }
+    },
+    {
+      "id": "A3",
+      "relaxedFilter": false,
+      "unavailablePicks": [],
+      "candidateKeys": [
+        "codex|gpt-6.2-sol|reasoningEffort=low",
+        "codex|gpt-6.2-sol|reasoningEffort=medium",
+        "codex|gpt-6.2-sol|reasoningEffort=high",
+        "codex|gpt-6.2-sol|reasoningEffort=xhigh",
+        "codex|gpt-6.2-sol|reasoningEffort=max",
+        "codex|gpt-6.2-sol|reasoningEffort=ultra",
+        "codex|gpt-6.2-astra|reasoningEffort=low",
+        "codex|gpt-6.2-astra|reasoningEffort=medium",
+        "codex|gpt-6.2-astra|reasoningEffort=high",
+        "codex|gpt-6.2-astra|reasoningEffort=xhigh",
+        "codex|gpt-6.2-astra|reasoningEffort=max",
+        "codex|gpt-6.2-astra|reasoningEffort=ultra",
+        "claudeAgent|claude-opus-5-5|effort=low",
+        "claudeAgent|claude-opus-5-5|effort=medium",
+        "claudeAgent|claude-opus-5-5|effort=high",
+        "claudeAgent|claude-opus-5-5|effort=xhigh",
+        "claudeAgent|claude-opus-5-5|effort=max",
+        "claudeAgent|claude-opus-5-5|effort=ultrathink",
+        "claudeAgent|claude-fable-5-2|effort=low",
+        "claudeAgent|claude-fable-5-2|effort=medium",
+        "claudeAgent|claude-fable-5-2|effort=high",
+        "claudeAgent|claude-fable-5-2|effort=xhigh",
+        "claudeAgent|claude-fable-5-2|effort=max",
+        "claudeAgent|claude-fable-5-2|effort=ultrathink",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=none",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=low",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=high",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=xhigh",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=max",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=none",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=low",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=medium",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=high",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=max",
+        "antigravity|gemini-4-neon|thought_level=low",
+        "antigravity|gemini-4-neon|thought_level=medium",
+        "antigravity|gemini-4-neon|thought_level=high",
+        "antigravity|gemini-4-neon|thought_level=xhigh"
+      ],
+      "results": {
+        "baseline": {
+          "choice": "codex|gpt-6.2-astra|reasoningEffort=high",
+          "source": "mammoth",
+          "confidence": 0.06577925225386022,
+          "rank": null
+        },
+        "withoutQuality": {
+          "choice": "codex|gpt-6.2-sol|reasoningEffort=high",
+          "source": "mammoth",
+          "confidence": 0.06621731910056297,
+          "rank": null
+        },
+        "withoutArtificialAnalysis": {
+          "choice": "codex|gpt-6.2-sol|reasoningEffort=high",
+          "source": "mammoth",
+          "confidence": 0.03900678214645502,
+          "rank": null
+        },
+        "repeatedBaseline": {
+          "choice": "codex|gpt-6.2-astra|reasoningEffort=high",
+          "source": "mammoth",
+          "confidence": 0.06602625152883285,
+          "rank": null
+        },
+        "reversed": {
+          "choice": "antigravity|gemini-4-neon|thought_level=high",
+          "source": "mammoth",
+          "confidence": 0.03517384049100319,
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "B1",
+      "relaxedFilter": false,
+      "unavailablePicks": [],
+      "candidateKeys": [
+        "codex|gpt-6.2-sol|reasoningEffort=low",
+        "codex|gpt-6.2-sol|reasoningEffort=medium",
+        "codex|gpt-6.2-sol|reasoningEffort=high",
+        "codex|gpt-6.2-sol|reasoningEffort=xhigh",
+        "codex|gpt-6.2-sol|reasoningEffort=max",
+        "codex|gpt-6.2-sol|reasoningEffort=ultra",
+        "codex|gpt-6.2-astra|reasoningEffort=low",
+        "codex|gpt-6.2-astra|reasoningEffort=medium",
+        "codex|gpt-6.2-astra|reasoningEffort=high",
+        "codex|gpt-6.2-astra|reasoningEffort=xhigh",
+        "codex|gpt-6.2-astra|reasoningEffort=max",
+        "codex|gpt-6.2-astra|reasoningEffort=ultra",
+        "claudeAgent|claude-opus-5-5|effort=low",
+        "claudeAgent|claude-opus-5-5|effort=medium",
+        "claudeAgent|claude-opus-5-5|effort=high",
+        "claudeAgent|claude-opus-5-5|effort=xhigh",
+        "claudeAgent|claude-opus-5-5|effort=max",
+        "claudeAgent|claude-opus-5-5|effort=ultrathink",
+        "claudeAgent|claude-fable-5-2|effort=low",
+        "claudeAgent|claude-fable-5-2|effort=medium",
+        "claudeAgent|claude-fable-5-2|effort=high",
+        "claudeAgent|claude-fable-5-2|effort=xhigh",
+        "claudeAgent|claude-fable-5-2|effort=max",
+        "claudeAgent|claude-fable-5-2|effort=ultrathink",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=none",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=low",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=high",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=xhigh",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=max",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=none",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=low",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=medium",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=high",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=max",
+        "antigravity|gemini-4-neon|thought_level=low",
+        "antigravity|gemini-4-neon|thought_level=medium",
+        "antigravity|gemini-4-neon|thought_level=high",
+        "antigravity|gemini-4-neon|thought_level=xhigh"
+      ],
+      "results": {
+        "baseline": {
+          "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+          "source": "mammoth",
+          "confidence": 0.12763615815763274,
+          "rank": 3
+        },
+        "withoutQuality": {
+          "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+          "source": "mammoth",
+          "confidence": 0.1799108185288494,
+          "rank": 3
+        },
+        "withoutArtificialAnalysis": {
+          "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+          "source": "mammoth",
+          "confidence": 0.16127445675253296,
+          "rank": 3
+        },
+        "repeatedBaseline": {
+          "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+          "source": "mammoth",
+          "confidence": 0.12763615815763274,
+          "rank": 3
+        },
+        "reversed": {
+          "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+          "source": "mammoth",
+          "confidence": 0.05921939705231753,
+          "rank": 3
+        }
+      }
+    },
+    {
+      "id": "B2",
+      "relaxedFilter": false,
+      "unavailablePicks": [],
+      "candidateKeys": [
+        "codex|gpt-6.2-sol|reasoningEffort=low",
+        "codex|gpt-6.2-sol|reasoningEffort=medium",
+        "codex|gpt-6.2-sol|reasoningEffort=high",
+        "codex|gpt-6.2-sol|reasoningEffort=xhigh",
+        "codex|gpt-6.2-sol|reasoningEffort=max",
+        "codex|gpt-6.2-sol|reasoningEffort=ultra",
+        "codex|gpt-6.2-astra|reasoningEffort=low",
+        "codex|gpt-6.2-astra|reasoningEffort=medium",
+        "codex|gpt-6.2-astra|reasoningEffort=high",
+        "codex|gpt-6.2-astra|reasoningEffort=xhigh",
+        "codex|gpt-6.2-astra|reasoningEffort=max",
+        "codex|gpt-6.2-astra|reasoningEffort=ultra",
+        "claudeAgent|claude-opus-5-5|effort=low",
+        "claudeAgent|claude-opus-5-5|effort=medium",
+        "claudeAgent|claude-opus-5-5|effort=high",
+        "claudeAgent|claude-opus-5-5|effort=xhigh",
+        "claudeAgent|claude-opus-5-5|effort=max",
+        "claudeAgent|claude-opus-5-5|effort=ultrathink",
+        "claudeAgent|claude-fable-5-2|effort=low",
+        "claudeAgent|claude-fable-5-2|effort=medium",
+        "claudeAgent|claude-fable-5-2|effort=high",
+        "claudeAgent|claude-fable-5-2|effort=xhigh",
+        "claudeAgent|claude-fable-5-2|effort=max",
+        "claudeAgent|claude-fable-5-2|effort=ultrathink",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=none",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=low",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=high",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=xhigh",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=max",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=none",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=low",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=medium",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=high",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=max",
+        "antigravity|gemini-4-neon|thought_level=low",
+        "antigravity|gemini-4-neon|thought_level=medium",
+        "antigravity|gemini-4-neon|thought_level=high",
+        "antigravity|gemini-4-neon|thought_level=xhigh"
+      ],
+      "results": {
+        "baseline": {
+          "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+          "source": "mammoth",
+          "confidence": 0.10470229564842412,
+          "rank": null
+        },
+        "withoutQuality": {
+          "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+          "source": "mammoth",
+          "confidence": 0.11487774701563902,
+          "rank": null
+        },
+        "withoutArtificialAnalysis": {
+          "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+          "source": "mammoth",
+          "confidence": 0.10732322229869139,
+          "rank": null
+        },
+        "repeatedBaseline": {
+          "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+          "source": "mammoth",
+          "confidence": 0.10400704891003378,
+          "rank": null
+        },
+        "reversed": {
+          "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+          "source": "mammoth",
+          "confidence": 0.04980824924125032,
+          "rank": null
+        }
+      }
+    },
+    {
+      "id": "B3",
+      "relaxedFilter": false,
+      "unavailablePicks": [],
+      "candidateKeys": [
+        "codex|gpt-6.2-sol|reasoningEffort=low",
+        "codex|gpt-6.2-sol|reasoningEffort=medium",
+        "codex|gpt-6.2-sol|reasoningEffort=high",
+        "codex|gpt-6.2-sol|reasoningEffort=xhigh",
+        "codex|gpt-6.2-sol|reasoningEffort=max",
+        "codex|gpt-6.2-sol|reasoningEffort=ultra",
+        "codex|gpt-6.2-astra|reasoningEffort=low",
+        "codex|gpt-6.2-astra|reasoningEffort=medium",
+        "codex|gpt-6.2-astra|reasoningEffort=high",
+        "codex|gpt-6.2-astra|reasoningEffort=xhigh",
+        "codex|gpt-6.2-astra|reasoningEffort=max",
+        "codex|gpt-6.2-astra|reasoningEffort=ultra",
+        "claudeAgent|claude-opus-5-5|effort=low",
+        "claudeAgent|claude-opus-5-5|effort=medium",
+        "claudeAgent|claude-opus-5-5|effort=high",
+        "claudeAgent|claude-opus-5-5|effort=xhigh",
+        "claudeAgent|claude-opus-5-5|effort=max",
+        "claudeAgent|claude-opus-5-5|effort=ultrathink",
+        "claudeAgent|claude-fable-5-2|effort=low",
+        "claudeAgent|claude-fable-5-2|effort=medium",
+        "claudeAgent|claude-fable-5-2|effort=high",
+        "claudeAgent|claude-fable-5-2|effort=xhigh",
+        "claudeAgent|claude-fable-5-2|effort=max",
+        "claudeAgent|claude-fable-5-2|effort=ultrathink",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=none",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=low",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=high",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=xhigh",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=max",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=none",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=low",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=medium",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=high",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=max",
+        "antigravity|gemini-4-neon|thought_level=low",
+        "antigravity|gemini-4-neon|thought_level=medium",
+        "antigravity|gemini-4-neon|thought_level=high",
+        "antigravity|gemini-4-neon|thought_level=xhigh"
+      ],
+      "results": {
+        "baseline": {
+          "choice": "codex|gpt-6.2-astra|reasoningEffort=high",
+          "source": "mammoth",
+          "confidence": 0.05159410592103536,
+          "rank": 3
+        },
+        "withoutQuality": {
+          "choice": "codex|gpt-6.2-sol|reasoningEffort=high",
+          "source": "mammoth",
+          "confidence": 0.06179598092397965,
+          "rank": null
+        },
+        "withoutArtificialAnalysis": {
+          "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+          "source": "mammoth",
+          "confidence": 0.03951868865879503,
+          "rank": null
+        },
+        "repeatedBaseline": {
+          "choice": "codex|gpt-6.2-astra|reasoningEffort=high",
+          "source": "mammoth",
+          "confidence": 0.05193476997965868,
+          "rank": 3
+        },
+        "reversed": {
+          "choice": "claudeAgent|claude-fable-5-2|effort=high",
+          "source": "mammoth",
+          "confidence": 0.028649536134126134,
+          "rank": null
+        }
+      }
+    },
+    {
+      "id": "C1",
+      "relaxedFilter": false,
+      "unavailablePicks": [],
+      "candidateKeys": [
+        "codex|gpt-6.2-sol|reasoningEffort=low",
+        "codex|gpt-6.2-sol|reasoningEffort=medium",
+        "codex|gpt-6.2-sol|reasoningEffort=high",
+        "codex|gpt-6.2-sol|reasoningEffort=xhigh",
+        "codex|gpt-6.2-sol|reasoningEffort=max",
+        "codex|gpt-6.2-sol|reasoningEffort=ultra",
+        "codex|gpt-6.2-astra|reasoningEffort=low",
+        "codex|gpt-6.2-astra|reasoningEffort=medium",
+        "codex|gpt-6.2-astra|reasoningEffort=high",
+        "codex|gpt-6.2-astra|reasoningEffort=xhigh",
+        "codex|gpt-6.2-astra|reasoningEffort=max",
+        "codex|gpt-6.2-astra|reasoningEffort=ultra",
+        "claudeAgent|claude-opus-5-5|effort=low",
+        "claudeAgent|claude-opus-5-5|effort=medium",
+        "claudeAgent|claude-opus-5-5|effort=high",
+        "claudeAgent|claude-opus-5-5|effort=xhigh",
+        "claudeAgent|claude-opus-5-5|effort=max",
+        "claudeAgent|claude-opus-5-5|effort=ultrathink",
+        "claudeAgent|claude-fable-5-2|effort=low",
+        "claudeAgent|claude-fable-5-2|effort=medium",
+        "claudeAgent|claude-fable-5-2|effort=high",
+        "claudeAgent|claude-fable-5-2|effort=xhigh",
+        "claudeAgent|claude-fable-5-2|effort=max",
+        "claudeAgent|claude-fable-5-2|effort=ultrathink",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=none",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=low",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=high",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=xhigh",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=max",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=none",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=low",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=medium",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=high",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=max",
+        "antigravity|gemini-4-neon|thought_level=low",
+        "antigravity|gemini-4-neon|thought_level=medium",
+        "antigravity|gemini-4-neon|thought_level=high",
+        "antigravity|gemini-4-neon|thought_level=xhigh"
+      ],
+      "results": {
+        "baseline": {
+          "choice": "codex|gpt-6.2-sol|reasoningEffort=high",
+          "source": "mammoth",
+          "confidence": 0.07518981713598832,
+          "rank": null
+        },
+        "withoutQuality": {
+          "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+          "source": "mammoth",
+          "confidence": 0.0864956082283451,
+          "rank": null
+        },
+        "withoutArtificialAnalysis": {
+          "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+          "source": "mammoth",
+          "confidence": 0.06849954128637535,
+          "rank": null
+        },
+        "repeatedBaseline": {
+          "choice": "codex|gpt-6.2-sol|reasoningEffort=high",
+          "source": "mammoth",
+          "confidence": 0.07560547976070245,
+          "rank": null
+        },
+        "reversed": {
+          "choice": "codex|gpt-6.2-sol|reasoningEffort=high",
+          "source": "mammoth",
+          "confidence": 0.03106874811429388,
+          "rank": null
+        }
+      }
+    },
+    {
+      "id": "C2",
+      "relaxedFilter": false,
+      "unavailablePicks": [],
+      "candidateKeys": [
+        "codex|gpt-6.2-sol|reasoningEffort=low",
+        "codex|gpt-6.2-sol|reasoningEffort=medium",
+        "codex|gpt-6.2-sol|reasoningEffort=high",
+        "codex|gpt-6.2-sol|reasoningEffort=xhigh",
+        "codex|gpt-6.2-sol|reasoningEffort=max",
+        "codex|gpt-6.2-sol|reasoningEffort=ultra",
+        "codex|gpt-6.2-astra|reasoningEffort=low",
+        "codex|gpt-6.2-astra|reasoningEffort=medium",
+        "codex|gpt-6.2-astra|reasoningEffort=high",
+        "codex|gpt-6.2-astra|reasoningEffort=xhigh",
+        "codex|gpt-6.2-astra|reasoningEffort=max",
+        "codex|gpt-6.2-astra|reasoningEffort=ultra",
+        "claudeAgent|claude-opus-5-5|effort=low",
+        "claudeAgent|claude-opus-5-5|effort=medium",
+        "claudeAgent|claude-opus-5-5|effort=high",
+        "claudeAgent|claude-opus-5-5|effort=xhigh",
+        "claudeAgent|claude-opus-5-5|effort=max",
+        "claudeAgent|claude-opus-5-5|effort=ultrathink",
+        "claudeAgent|claude-fable-5-2|effort=low",
+        "claudeAgent|claude-fable-5-2|effort=medium",
+        "claudeAgent|claude-fable-5-2|effort=high",
+        "claudeAgent|claude-fable-5-2|effort=xhigh",
+        "claudeAgent|claude-fable-5-2|effort=max",
+        "claudeAgent|claude-fable-5-2|effort=ultrathink",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=none",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=low",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=high",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=xhigh",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=max",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=none",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=low",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=medium",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=high",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=max",
+        "antigravity|gemini-4-neon|thought_level=low",
+        "antigravity|gemini-4-neon|thought_level=medium",
+        "antigravity|gemini-4-neon|thought_level=high",
+        "antigravity|gemini-4-neon|thought_level=xhigh"
+      ],
+      "results": {
+        "baseline": {
+          "choice": "codex|gpt-6.2-astra|reasoningEffort=high",
+          "source": "mammoth",
+          "confidence": 0.09593711748471047,
+          "rank": null
+        },
+        "withoutQuality": {
+          "choice": "codex|gpt-6.2-sol|reasoningEffort=high",
+          "source": "mammoth",
+          "confidence": 0.04406909035915993,
+          "rank": 3
+        },
+        "withoutArtificialAnalysis": {
+          "choice": "codex|gpt-6.2-sol|reasoningEffort=high",
+          "source": "mammoth",
+          "confidence": 0.03228556564622308,
+          "rank": 3
+        },
+        "repeatedBaseline": {
+          "choice": "codex|gpt-6.2-astra|reasoningEffort=high",
+          "source": "mammoth",
+          "confidence": 0.09593711748471047,
+          "rank": null
+        },
+        "reversed": {
+          "choice": "claudeAgent|claude-fable-5-2|effort=high",
+          "source": "mammoth",
+          "confidence": 0.0542617661295613,
+          "rank": null
+        }
+      }
+    },
+    {
+      "id": "C3",
+      "relaxedFilter": false,
+      "unavailablePicks": [],
+      "candidateKeys": [
+        "codex|gpt-6.2-sol|reasoningEffort=low",
+        "codex|gpt-6.2-sol|reasoningEffort=medium",
+        "codex|gpt-6.2-sol|reasoningEffort=high",
+        "codex|gpt-6.2-sol|reasoningEffort=xhigh",
+        "codex|gpt-6.2-sol|reasoningEffort=max",
+        "codex|gpt-6.2-sol|reasoningEffort=ultra",
+        "codex|gpt-6.2-astra|reasoningEffort=low",
+        "codex|gpt-6.2-astra|reasoningEffort=medium",
+        "codex|gpt-6.2-astra|reasoningEffort=high",
+        "codex|gpt-6.2-astra|reasoningEffort=xhigh",
+        "codex|gpt-6.2-astra|reasoningEffort=max",
+        "codex|gpt-6.2-astra|reasoningEffort=ultra",
+        "claudeAgent|claude-opus-5-5|effort=low",
+        "claudeAgent|claude-opus-5-5|effort=medium",
+        "claudeAgent|claude-opus-5-5|effort=high",
+        "claudeAgent|claude-opus-5-5|effort=xhigh",
+        "claudeAgent|claude-opus-5-5|effort=max",
+        "claudeAgent|claude-opus-5-5|effort=ultrathink",
+        "claudeAgent|claude-fable-5-2|effort=low",
+        "claudeAgent|claude-fable-5-2|effort=medium",
+        "claudeAgent|claude-fable-5-2|effort=high",
+        "claudeAgent|claude-fable-5-2|effort=xhigh",
+        "claudeAgent|claude-fable-5-2|effort=max",
+        "claudeAgent|claude-fable-5-2|effort=ultrathink",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=none",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=low",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=high",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=xhigh",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=max",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=none",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=low",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=medium",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=high",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=max",
+        "antigravity|gemini-4-neon|thought_level=low",
+        "antigravity|gemini-4-neon|thought_level=medium",
+        "antigravity|gemini-4-neon|thought_level=high",
+        "antigravity|gemini-4-neon|thought_level=xhigh"
+      ],
+      "results": {
+        "baseline": {
+          "choice": "codex|gpt-6.2-astra|reasoningEffort=high",
+          "source": "mammoth",
+          "confidence": 0.08764559161225248,
+          "rank": 3
+        },
+        "withoutQuality": {
+          "choice": "codex|gpt-6.2-sol|reasoningEffort=high",
+          "source": "mammoth",
+          "confidence": 0.08198249322456498,
+          "rank": null
+        },
+        "withoutArtificialAnalysis": {
+          "choice": "codex|gpt-6.2-sol|reasoningEffort=high",
+          "source": "mammoth",
+          "confidence": 0.03656988862921385,
+          "rank": null
+        },
+        "repeatedBaseline": {
+          "choice": "codex|gpt-6.2-astra|reasoningEffort=high",
+          "source": "mammoth",
+          "confidence": 0.08814690203627534,
+          "rank": 3
+        },
+        "reversed": {
+          "choice": "claudeAgent|claude-fable-5-2|effort=high",
+          "source": "mammoth",
+          "confidence": 0.04660825659500447,
+          "rank": null
+        }
+      }
+    },
+    {
+      "id": "D1",
+      "relaxedFilter": false,
+      "unavailablePicks": [],
+      "candidateKeys": [
+        "codex|gpt-6.2-sol|reasoningEffort=low",
+        "codex|gpt-6.2-sol|reasoningEffort=medium",
+        "codex|gpt-6.2-sol|reasoningEffort=high",
+        "codex|gpt-6.2-sol|reasoningEffort=xhigh",
+        "codex|gpt-6.2-sol|reasoningEffort=max",
+        "codex|gpt-6.2-sol|reasoningEffort=ultra",
+        "codex|gpt-6.2-astra|reasoningEffort=low",
+        "codex|gpt-6.2-astra|reasoningEffort=medium",
+        "codex|gpt-6.2-astra|reasoningEffort=high",
+        "codex|gpt-6.2-astra|reasoningEffort=xhigh",
+        "codex|gpt-6.2-astra|reasoningEffort=max",
+        "codex|gpt-6.2-astra|reasoningEffort=ultra",
+        "claudeAgent|claude-opus-5-5|effort=low",
+        "claudeAgent|claude-opus-5-5|effort=medium",
+        "claudeAgent|claude-opus-5-5|effort=high",
+        "claudeAgent|claude-opus-5-5|effort=xhigh",
+        "claudeAgent|claude-opus-5-5|effort=max",
+        "claudeAgent|claude-opus-5-5|effort=ultrathink",
+        "claudeAgent|claude-fable-5-2|effort=low",
+        "claudeAgent|claude-fable-5-2|effort=medium",
+        "claudeAgent|claude-fable-5-2|effort=high",
+        "claudeAgent|claude-fable-5-2|effort=xhigh",
+        "claudeAgent|claude-fable-5-2|effort=max",
+        "claudeAgent|claude-fable-5-2|effort=ultrathink",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=none",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=low",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=high",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=xhigh",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=max",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=none",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=low",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=medium",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=high",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=max",
+        "antigravity|gemini-4-neon|thought_level=low",
+        "antigravity|gemini-4-neon|thought_level=medium",
+        "antigravity|gemini-4-neon|thought_level=high",
+        "antigravity|gemini-4-neon|thought_level=xhigh"
+      ],
+      "results": {
+        "baseline": {
+          "choice": "codex|gpt-6.2-sol|reasoningEffort=low",
+          "source": "mammoth",
+          "confidence": 0.3942222068616321,
+          "rank": null
+        },
+        "withoutQuality": {
+          "choice": "codex|gpt-6.2-sol|reasoningEffort=low",
+          "source": "mammoth",
+          "confidence": 0.3443647076548037,
+          "rank": null
+        },
+        "withoutArtificialAnalysis": {
+          "choice": "codex|gpt-6.2-sol|reasoningEffort=low",
+          "source": "mammoth",
+          "confidence": 0.13213177174088483,
+          "rank": null
+        },
+        "repeatedBaseline": {
+          "choice": "codex|gpt-6.2-sol|reasoningEffort=low",
+          "source": "mammoth",
+          "confidence": 0.3942222068616321,
+          "rank": null
+        },
+        "reversed": {
+          "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+          "source": "mammoth",
+          "confidence": 0.11889268420898756,
+          "rank": null
+        }
+      }
+    },
+    {
+      "id": "D2",
+      "relaxedFilter": false,
+      "unavailablePicks": [],
+      "candidateKeys": [
+        "codex|gpt-6.2-sol|reasoningEffort=low",
+        "codex|gpt-6.2-sol|reasoningEffort=medium",
+        "codex|gpt-6.2-sol|reasoningEffort=high",
+        "codex|gpt-6.2-sol|reasoningEffort=xhigh",
+        "codex|gpt-6.2-sol|reasoningEffort=max",
+        "codex|gpt-6.2-sol|reasoningEffort=ultra",
+        "codex|gpt-6.2-astra|reasoningEffort=low",
+        "codex|gpt-6.2-astra|reasoningEffort=medium",
+        "codex|gpt-6.2-astra|reasoningEffort=high",
+        "codex|gpt-6.2-astra|reasoningEffort=xhigh",
+        "codex|gpt-6.2-astra|reasoningEffort=max",
+        "codex|gpt-6.2-astra|reasoningEffort=ultra",
+        "claudeAgent|claude-opus-5-5|effort=low",
+        "claudeAgent|claude-opus-5-5|effort=medium",
+        "claudeAgent|claude-opus-5-5|effort=high",
+        "claudeAgent|claude-opus-5-5|effort=xhigh",
+        "claudeAgent|claude-opus-5-5|effort=max",
+        "claudeAgent|claude-opus-5-5|effort=ultrathink",
+        "claudeAgent|claude-fable-5-2|effort=low",
+        "claudeAgent|claude-fable-5-2|effort=medium",
+        "claudeAgent|claude-fable-5-2|effort=high",
+        "claudeAgent|claude-fable-5-2|effort=xhigh",
+        "claudeAgent|claude-fable-5-2|effort=max",
+        "claudeAgent|claude-fable-5-2|effort=ultrathink",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=none",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=low",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=high",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=xhigh",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=max",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=none",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=low",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=medium",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=high",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=max",
+        "antigravity|gemini-4-neon|thought_level=low",
+        "antigravity|gemini-4-neon|thought_level=medium",
+        "antigravity|gemini-4-neon|thought_level=high",
+        "antigravity|gemini-4-neon|thought_level=xhigh"
+      ],
+      "results": {
+        "baseline": {
+          "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+          "source": "mammoth",
+          "confidence": 0.2076469032001498,
+          "rank": null
+        },
+        "withoutQuality": {
+          "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+          "source": "mammoth",
+          "confidence": 0.15417923096352595,
+          "rank": null
+        },
+        "withoutArtificialAnalysis": {
+          "choice": "codex|gpt-6.2-sol|reasoningEffort=low",
+          "source": "mammoth",
+          "confidence": 0.07833109510956862,
+          "rank": null
+        },
+        "repeatedBaseline": {
+          "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+          "source": "mammoth",
+          "confidence": 0.2076469032001498,
+          "rank": null
+        },
+        "reversed": {
+          "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+          "source": "mammoth",
+          "confidence": 0.08383036072972673,
+          "rank": null
+        }
+      }
+    },
+    {
+      "id": "D3",
+      "relaxedFilter": false,
+      "unavailablePicks": [],
+      "candidateKeys": [
+        "codex|gpt-6.2-sol|reasoningEffort=low",
+        "codex|gpt-6.2-sol|reasoningEffort=medium",
+        "codex|gpt-6.2-sol|reasoningEffort=high",
+        "codex|gpt-6.2-sol|reasoningEffort=xhigh",
+        "codex|gpt-6.2-sol|reasoningEffort=max",
+        "codex|gpt-6.2-sol|reasoningEffort=ultra",
+        "codex|gpt-6.2-astra|reasoningEffort=low",
+        "codex|gpt-6.2-astra|reasoningEffort=medium",
+        "codex|gpt-6.2-astra|reasoningEffort=high",
+        "codex|gpt-6.2-astra|reasoningEffort=xhigh",
+        "codex|gpt-6.2-astra|reasoningEffort=max",
+        "codex|gpt-6.2-astra|reasoningEffort=ultra",
+        "claudeAgent|claude-opus-5-5|effort=low",
+        "claudeAgent|claude-opus-5-5|effort=medium",
+        "claudeAgent|claude-opus-5-5|effort=high",
+        "claudeAgent|claude-opus-5-5|effort=xhigh",
+        "claudeAgent|claude-opus-5-5|effort=max",
+        "claudeAgent|claude-opus-5-5|effort=ultrathink",
+        "claudeAgent|claude-fable-5-2|effort=low",
+        "claudeAgent|claude-fable-5-2|effort=medium",
+        "claudeAgent|claude-fable-5-2|effort=high",
+        "claudeAgent|claude-fable-5-2|effort=xhigh",
+        "claudeAgent|claude-fable-5-2|effort=max",
+        "claudeAgent|claude-fable-5-2|effort=ultrathink",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=none",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=low",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=high",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=xhigh",
+        "opencode_neuralwatt|neuralwatt/deepseek-v4.1-flash|variant=max",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=none",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=low",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=medium",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=high",
+        "opencode_neuralwatt|neuralwatt/kimi-k3.1-pro|variant=max",
+        "antigravity|gemini-4-neon|thought_level=low",
+        "antigravity|gemini-4-neon|thought_level=medium",
+        "antigravity|gemini-4-neon|thought_level=high",
+        "antigravity|gemini-4-neon|thought_level=xhigh"
+      ],
+      "results": {
+        "baseline": {
+          "choice": "codex|gpt-6.2-astra|reasoningEffort=high",
+          "source": "mammoth",
+          "confidence": 0.048681582644871525,
+          "rank": null
+        },
+        "withoutQuality": {
+          "choice": "codex|gpt-6.2-sol|reasoningEffort=high",
+          "source": "mammoth",
+          "confidence": 0.05926733634703891,
+          "rank": null
+        },
+        "withoutArtificialAnalysis": {
+          "choice": "codex|gpt-6.2-sol|reasoningEffort=high",
+          "source": "mammoth",
+          "confidence": 0.028872385452736925,
+          "rank": null
+        },
+        "repeatedBaseline": {
+          "choice": "codex|gpt-6.2-astra|reasoningEffort=high",
+          "source": "mammoth",
+          "confidence": 0.04917700702733776,
+          "rank": null
+        },
+        "reversed": {
+          "choice": "claudeAgent|claude-fable-5-2|effort=high",
+          "source": "mammoth",
+          "confidence": 0.03714380568843235,
+          "rank": null
+        }
+      }
+    }
+  ]
+}
