@@ -151,6 +151,7 @@ describe("chooseCandidateWithMammoth", () => {
   for (const profile of ["auto", "fast", "deep"] as const) {
     test(`${profile} uses the shared Intelligence scale and its own cost guidance`, async () => {
       let instructions = "";
+      let state = "";
       await chooseCandidateWithMammoth({
         apiKey: "test",
         endpoint: "https://example.test",
@@ -159,11 +160,14 @@ describe("chooseCandidateWithMammoth", () => {
         state: "Implement a specified protocol.",
         candidates: CANDIDATES,
         fetchFn: (async (_, init) => {
-          instructions = JSON.parse(String(init?.body)).questions.route.instructions;
+          const body = JSON.parse(String(init?.body));
+          instructions = body.questions.route.instructions;
+          state = body.state;
           return Response.json({ answers: { route: { choice: "option-1" } } });
         }) as typeof fetch,
       });
 
+      expect(state.startsWith("Routing default for implementation requests: Deliver the working feature end to end unless the user asked for a narrower deliverable.\nCurrent option:")).toBe(profile === "auto");
       expect(instructions).toContain("54 to 56");
       expect(instructions).toContain("30 to 35");
       expect(instructions.includes("disproportionately large increase in benchmark cost per task")).toBe(profile === "auto");

@@ -210,7 +210,10 @@ export async function chooseCandidateWithMammoth(
     (sum, [k, v]) => sum + k.length + v.length + 8,
     0,
   );
-  const maxStateChars = Math.max(1_500, 46_000 - criteriaChars);
+  const deliveryDefault = input.profile === "auto"
+    ? "Routing default for implementation requests: Deliver the working feature end to end unless the user asked for a narrower deliverable.\n"
+    : "";
+  const maxStateChars = Math.max(1_500, 46_000 - criteriaChars - deliveryDefault.length);
   const boundedState = clipMiddle(input.state, maxStateChars);
 
   const fetchFn = input.fetchFn ?? fetch;
@@ -223,7 +226,7 @@ export async function chooseCandidateWithMammoth(
       },
       body: JSON.stringify({
         model: input.model,
-        state: `Current option: ${currentOption}\n${boundedState}`,
+        state: `${deliveryDefault}Current option: ${currentOption}\n${boundedState}`,
         questions: {
           route: {
             type: "choice",
