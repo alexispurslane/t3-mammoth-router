@@ -307,6 +307,11 @@ export function formatCandidateCriterion(candidate: RoutingCandidate, { sameMode
     parts.push(`Weekly ${scope} quota: ${balance}`);
   }
 
+  const quota = candidate.weeklyQuota;
+  if (quota?.provider && quota.model && quota.provider.pool !== quota.model.pool) {
+    parts.push("Reserve option: consumes both shared and model-specific weekly quotas");
+  }
+
   const costParts: string[] = [];
   const switchingCost = sameModel ? 0 : candidate.sessionCosts.uncachedInputCostUsd;
   if (switchingCost !== null) {

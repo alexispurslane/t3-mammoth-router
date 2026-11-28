@@ -169,7 +169,7 @@ describe("chooseCandidateWithMammoth", () => {
 
       expect(state.startsWith("Routing default for implementation requests: Deliver the working feature end to end unless the user asked for a narrower deliverable.\nCurrent option:")).toBe(profile === "auto");
       expect(instructions).toContain("a turn draws from both");
-      expect(instructions).toContain("Use options with a separate weekly model allowance sparingly");
+      expect(instructions).toContain("Choose a reserve option only when the best ordinary option presents a substantial risk");
       expect(instructions).toContain("54 to 56");
       expect(instructions).toContain("30 to 35");
       expect(instructions.includes("disproportionately large increase in benchmark cost per task")).toBe(profile === "auto");
@@ -217,9 +217,19 @@ test("Fable efforts receive both weekly allowances and Opus receives only its sh
   const rows = candidates.map(candidate => formatCandidateCriterion(candidate));
   for (const row of rows) expect(row).toContain("Weekly provider quota: 94% remaining");
   for (const row of rows) expect(row).toContain("(pool-1)");
+  expect(rows[0]).not.toContain("Reserve option");
+  for (const row of rows.slice(1)) expect(row).toContain("Reserve option");
   expect(rows[0]).not.toContain("(pool-2)");
   expect(rows[1]).toContain("(pool-2)");
   expect(rows[2]).toContain("(pool-2)");
   expect(rows[0]).toContain("Weekly model quota: unknown");
   for (const row of rows.slice(1)) expect(row).toContain("Weekly model quota: 92% remaining");
+});
+
+test("a single known weekly pool does not make a candidate a reserve option", () => {
+  const model = CANDIDATES[0]!;
+  const reading = { pool: "pool-1", remainingPercent: 90, resetsInMinutes: 120 };
+  for (const weeklyQuota of [{}, { model: reading }, { provider: reading, model: reading }]) {
+    expect(formatCandidateCriterion({ ...model, weeklyQuota })).not.toContain("Reserve option");
+  }
 });
