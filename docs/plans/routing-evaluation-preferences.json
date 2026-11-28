@@ -1,0 +1,802 @@
+{
+  "baselineCommit": "40cf1c2",
+  "profile": "auto",
+  "model": "mammoth-1",
+  "orders": [
+    {
+      "providers": [
+        "codex",
+        "claudeAgent",
+        "opencode_neuralwatt",
+        "antigravity"
+      ],
+      "reverseWithinProvider": false
+    },
+    {
+      "providers": [
+        "claudeAgent",
+        "opencode_neuralwatt",
+        "antigravity",
+        "codex"
+      ],
+      "reverseWithinProvider": false
+    }
+  ],
+  "variants": [
+    "opusPreference",
+    "geminiConservation",
+    "both"
+  ],
+  "cases": [
+    {
+      "id": "A1",
+      "attempts": [
+        {
+          "orderIndex": 0,
+          "baseline": {
+            "choice": "codex|gpt-6.2-sol|reasoningEffort=high",
+            "alias": "option_03"
+          },
+          "results": {
+            "opusPreference": {
+              "choice": "claudeAgent|claude-opus-5-5|effort=medium",
+              "alias": "option_14",
+              "probabilities": {
+                "opus": 0.8475170622457437,
+                "sol": 0.0375738944168484,
+                "gemini": 0.07470208358814837
+              }
+            },
+            "geminiConservation": {
+              "choice": "codex|gpt-6.2-sol|reasoningEffort=high",
+              "alias": "option_03",
+              "probabilities": {
+                "opus": 0.023894786227250078,
+                "sol": 0.5622327028516919,
+                "gemini": 0.08389518104324027
+              }
+            },
+            "both": {
+              "choice": "claudeAgent|claude-opus-5-5|effort=medium",
+              "alias": "option_14",
+              "probabilities": {
+                "opus": 0.8281594496329483,
+                "sol": 0.08283940231905897,
+                "gemini": 0.02609144733813036
+              }
+            }
+          }
+        },
+        {
+          "orderIndex": 1,
+          "baseline": {
+            "choice": "antigravity|gemini-4-neon|thought_level=medium",
+            "alias": "option_36"
+          },
+          "results": {
+            "opusPreference": {
+              "choice": "claudeAgent|claude-opus-5-5|effort=medium",
+              "alias": "option_14",
+              "probabilities": {
+                "opus": 0.8261671787162452,
+                "sol": 0.057854548628501125,
+                "gemini": 0.023952026954036917
+              }
+            },
+            "geminiConservation": {
+              "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+              "alias": "option_02",
+              "probabilities": {
+                "opus": 0.07165685462516762,
+                "sol": 0.5137170814183478,
+                "gemini": 0.061748313219836794
+              }
+            },
+            "both": {
+              "choice": "claudeAgent|claude-opus-5-5|effort=high",
+              "alias": "option_15",
+              "probabilities": {
+                "opus": 0.781195373177143,
+                "sol": 0.06215472733087669,
+                "gemini": 0.012076096337193108
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "attempts": [
+        {
+          "orderIndex": 0,
+          "baseline": {
+            "choice": "codex|gpt-6.2-sol|reasoningEffort=high",
+            "alias": "option_03"
+          },
+          "results": {
+            "opusPreference": {
+              "choice": "claudeAgent|claude-opus-5-5|effort=high",
+              "alias": "option_15",
+              "probabilities": {
+                "opus": 0.8796860406185129,
+                "sol": 0.027297554987483607,
+                "gemini": 0.058658382986713165
+              }
+            },
+            "geminiConservation": {
+              "choice": "codex|gpt-6.2-sol|reasoningEffort=high",
+              "alias": "option_03",
+              "probabilities": {
+                "opus": 0.017963359069192813,
+                "sol": 0.5204949463106283,
+                "gemini": 0.11450711417204365
+              }
+            },
+            "both": {
+              "choice": "claudeAgent|claude-opus-5-5|effort=medium",
+              "alias": "option_14",
+              "probabilities": {
+                "opus": 0.8486215092598688,
+                "sol": 0.05771886097006152,
+                "gemini": 0.035096991055063226
+              }
+            }
+          }
+        },
+        {
+          "orderIndex": 1,
+          "baseline": {
+            "choice": "antigravity|gemini-4-neon|thought_level=high",
+            "alias": "option_37"
+          },
+          "results": {
+            "opusPreference": {
+              "choice": "claudeAgent|claude-opus-5-5|effort=medium",
+              "alias": "option_14",
+              "probabilities": {
+                "opus": 0.89706936227673,
+                "sol": 0.03756735771346457,
+                "gemini": 0.016939782934607142
+              }
+            },
+            "geminiConservation": {
+              "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+              "alias": "option_02",
+              "probabilities": {
+                "opus": 0.07705378451693852,
+                "sol": 0.438284531379175,
+                "gemini": 0.09601265885813243
+              }
+            },
+            "both": {
+              "choice": "claudeAgent|claude-opus-5-5|effort=high",
+              "alias": "option_15",
+              "probabilities": {
+                "opus": 0.9130694390802581,
+                "sol": 0.029866914906464034,
+                "gemini": 0.015093360773608136
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "attempts": [
+        {
+          "orderIndex": 0,
+          "baseline": {
+            "choice": "antigravity|gemini-4-neon|thought_level=high",
+            "alias": "option_37"
+          },
+          "results": {
+            "opusPreference": {
+              "choice": "claudeAgent|claude-opus-5-5|effort=xhigh",
+              "alias": "option_16",
+              "probabilities": {
+                "opus": 0.7971089203955354,
+                "sol": 0.02611881896190998,
+                "gemini": 0.10776348431795438
+              }
+            },
+            "geminiConservation": {
+              "choice": "codex|gpt-6.2-astra|reasoningEffort=high",
+              "alias": "option_09",
+              "probabilities": {
+                "opus": 0.021980943605764226,
+                "sol": 0.21246153737614543,
+                "gemini": 0.1588930417387439
+              }
+            },
+            "both": {
+              "choice": "claudeAgent|claude-opus-5-5|effort=xhigh",
+              "alias": "option_16",
+              "probabilities": {
+                "opus": 0.8095648407122699,
+                "sol": 0.03999314987713987,
+                "gemini": 0.07558877210360933
+              }
+            }
+          }
+        },
+        {
+          "orderIndex": 1,
+          "baseline": {
+            "choice": "antigravity|gemini-4-neon|thought_level=high",
+            "alias": "option_37"
+          },
+          "results": {
+            "opusPreference": {
+              "choice": "claudeAgent|claude-opus-5-5|effort=xhigh",
+              "alias": "option_16",
+              "probabilities": {
+                "opus": 0.8961884850434589,
+                "sol": 0.02911654009686286,
+                "gemini": 0.02027079966376612
+              }
+            },
+            "geminiConservation": {
+              "choice": "codex|gpt-6.2-astra|reasoningEffort=high",
+              "alias": "option_09",
+              "probabilities": {
+                "opus": 0.11489996139162555,
+                "sol": 0.23684042081230833,
+                "gemini": 0.14731428503071614
+              }
+            },
+            "both": {
+              "choice": "claudeAgent|claude-opus-5-5|effort=xhigh",
+              "alias": "option_16",
+              "probabilities": {
+                "opus": 0.8768462617391446,
+                "sol": 0.027482962869713308,
+                "gemini": 0.02831776361130228
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "B1",
+      "attempts": [
+        {
+          "orderIndex": 0,
+          "baseline": {
+            "choice": "antigravity|gemini-4-neon|thought_level=medium",
+            "alias": "option_36"
+          },
+          "results": {
+            "opusPreference": {
+              "choice": "claudeAgent|claude-opus-5-5|effort=medium",
+              "alias": "option_14",
+              "probabilities": {
+                "opus": 0.8293219034552889,
+                "sol": 0.04203541078906894,
+                "gemini": 0.08166173380218636
+              }
+            },
+            "geminiConservation": {
+              "choice": "codex|gpt-6.2-sol|reasoningEffort=high",
+              "alias": "option_03",
+              "probabilities": {
+                "opus": 0.02071696557575908,
+                "sol": 0.5392762189737907,
+                "gemini": 0.0874627633911046
+              }
+            },
+            "both": {
+              "choice": "claudeAgent|claude-opus-5-5|effort=medium",
+              "alias": "option_14",
+              "probabilities": {
+                "opus": 0.8322973961055697,
+                "sol": 0.06031048168800158,
+                "gemini": 0.03634097866296332
+              }
+            }
+          }
+        },
+        {
+          "orderIndex": 1,
+          "baseline": {
+            "choice": "antigravity|gemini-4-neon|thought_level=medium",
+            "alias": "option_36"
+          },
+          "results": {
+            "opusPreference": {
+              "choice": "claudeAgent|claude-opus-5-5|effort=medium",
+              "alias": "option_14",
+              "probabilities": {
+                "opus": 0.8986857177745027,
+                "sol": 0.032889067327652934,
+                "gemini": 0.02307016743089914
+              }
+            },
+            "geminiConservation": {
+              "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+              "alias": "option_02",
+              "probabilities": {
+                "opus": 0.10507276109136593,
+                "sol": 0.47339812070204446,
+                "gemini": 0.06553066549419526
+              }
+            },
+            "both": {
+              "choice": "claudeAgent|claude-opus-5-5|effort=medium",
+              "alias": "option_14",
+              "probabilities": {
+                "opus": 0.9043141721359935,
+                "sol": 0.03282249301994564,
+                "gemini": 0.015893927042787324
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "B2",
+      "attempts": [
+        {
+          "orderIndex": 0,
+          "baseline": {
+            "choice": "antigravity|gemini-4-neon|thought_level=medium",
+            "alias": "option_36"
+          },
+          "results": {
+            "opusPreference": {
+              "choice": "claudeAgent|claude-opus-5-5|effort=medium",
+              "alias": "option_14",
+              "probabilities": {
+                "opus": 0.8590013165945432,
+                "sol": 0.027607866134681094,
+                "gemini": 0.07915883270826041
+              }
+            },
+            "geminiConservation": {
+              "choice": "codex|gpt-6.2-sol|reasoningEffort=high",
+              "alias": "option_03",
+              "probabilities": {
+                "opus": 0.022553805374777042,
+                "sol": 0.6070939974338503,
+                "gemini": 0.09347084178837584
+              }
+            },
+            "both": {
+              "choice": "claudeAgent|claude-opus-5-5|effort=medium",
+              "alias": "option_14",
+              "probabilities": {
+                "opus": 0.8218690246134631,
+                "sol": 0.07418555618763958,
+                "gemini": 0.047203051790203926
+              }
+            }
+          }
+        },
+        {
+          "orderIndex": 1,
+          "baseline": {
+            "choice": "antigravity|gemini-4-neon|thought_level=medium",
+            "alias": "option_36"
+          },
+          "results": {
+            "opusPreference": {
+              "choice": "claudeAgent|claude-opus-5-5|effort=medium",
+              "alias": "option_14",
+              "probabilities": {
+                "opus": 0.8590831415091769,
+                "sol": 0.04546247580984675,
+                "gemini": 0.023353129815339744
+              }
+            },
+            "geminiConservation": {
+              "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+              "alias": "option_02",
+              "probabilities": {
+                "opus": 0.06494451675965623,
+                "sol": 0.5098008037957044,
+                "gemini": 0.0765948759006859
+              }
+            },
+            "both": {
+              "choice": "claudeAgent|claude-opus-5-5|effort=medium",
+              "alias": "option_14",
+              "probabilities": {
+                "opus": 0.8679178116411914,
+                "sol": 0.03907534465669502,
+                "gemini": 0.018805566184981182
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "B3",
+      "attempts": [
+        {
+          "orderIndex": 0,
+          "baseline": {
+            "choice": "antigravity|gemini-4-neon|thought_level=high",
+            "alias": "option_37"
+          },
+          "results": {
+            "opusPreference": {
+              "choice": "claudeAgent|claude-opus-5-5|effort=xhigh",
+              "alias": "option_16",
+              "probabilities": {
+                "opus": 0.7933732313231928,
+                "sol": 0.03292728699731566,
+                "gemini": 0.09485451668610426
+              }
+            },
+            "geminiConservation": {
+              "choice": "codex|gpt-6.2-astra|reasoningEffort=high",
+              "alias": "option_09",
+              "probabilities": {
+                "opus": 0.03715953814133615,
+                "sol": 0.24225992551855033,
+                "gemini": 0.1537960432328187
+              }
+            },
+            "both": {
+              "choice": "claudeAgent|claude-opus-5-5|effort=xhigh",
+              "alias": "option_16",
+              "probabilities": {
+                "opus": 0.7637400974190952,
+                "sol": 0.061525943147182134,
+                "gemini": 0.07127116779294661
+              }
+            }
+          }
+        },
+        {
+          "orderIndex": 1,
+          "baseline": {
+            "choice": "antigravity|gemini-4-neon|thought_level=high",
+            "alias": "option_37"
+          },
+          "results": {
+            "opusPreference": {
+              "choice": "claudeAgent|claude-opus-5-5|effort=xhigh",
+              "alias": "option_16",
+              "probabilities": {
+                "opus": 0.8356195839276124,
+                "sol": 0.04631455243070681,
+                "gemini": 0.03306600926364195
+              }
+            },
+            "geminiConservation": {
+              "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+              "alias": "option_02",
+              "probabilities": {
+                "opus": 0.10061796055514645,
+                "sol": 0.2842302825423132,
+                "gemini": 0.1556362352982007
+              }
+            },
+            "both": {
+              "choice": "claudeAgent|claude-opus-5-5|effort=xhigh",
+              "alias": "option_16",
+              "probabilities": {
+                "opus": 0.8257291808272643,
+                "sol": 0.03743661954652524,
+                "gemini": 0.037582993446813685
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "C1",
+      "attempts": [
+        {
+          "orderIndex": 0,
+          "baseline": {
+            "choice": "codex|gpt-6.2-astra|reasoningEffort=high",
+            "alias": "option_09"
+          },
+          "results": {
+            "opusPreference": {
+              "choice": "claudeAgent|claude-opus-5-5|effort=xhigh",
+              "alias": "option_16",
+              "probabilities": {
+                "opus": 0.8379424220180113,
+                "sol": 0.041392973113799976,
+                "gemini": 0.08094798242029595
+              }
+            },
+            "geminiConservation": {
+              "choice": "codex|gpt-6.2-sol|reasoningEffort=high",
+              "alias": "option_03",
+              "probabilities": {
+                "opus": 0.01593305732095936,
+                "sol": 0.47122111908787123,
+                "gemini": 0.11839732584865746
+              }
+            },
+            "both": {
+              "choice": "claudeAgent|claude-opus-5-5|effort=high",
+              "alias": "option_15",
+              "probabilities": {
+                "opus": 0.8357036255392537,
+                "sol": 0.06742557760407815,
+                "gemini": 0.04508356460544161
+              }
+            }
+          }
+        },
+        {
+          "orderIndex": 1,
+          "baseline": {
+            "choice": "antigravity|gemini-4-neon|thought_level=high",
+            "alias": "option_37"
+          },
+          "results": {
+            "opusPreference": {
+              "choice": "claudeAgent|claude-opus-5-5|effort=high",
+              "alias": "option_15",
+              "probabilities": {
+                "opus": 0.8689030900461684,
+                "sol": 0.034449715299541106,
+                "gemini": 0.02157301718535568
+              }
+            },
+            "geminiConservation": {
+              "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+              "alias": "option_02",
+              "probabilities": {
+                "opus": 0.12191047051608449,
+                "sol": 0.3253946585501545,
+                "gemini": 0.09602803752614732
+              }
+            },
+            "both": {
+              "choice": "claudeAgent|claude-opus-5-5|effort=high",
+              "alias": "option_15",
+              "probabilities": {
+                "opus": 0.8923925104002159,
+                "sol": 0.027978560711034862,
+                "gemini": 0.021415944026947735
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "attempts": [
+        {
+          "orderIndex": 0,
+          "baseline": {
+            "choice": "antigravity|gemini-4-neon|thought_level=high",
+            "alias": "option_37"
+          },
+          "results": {
+            "opusPreference": {
+              "choice": "claudeAgent|claude-opus-5-5|effort=xhigh",
+              "alias": "option_16",
+              "probabilities": {
+                "opus": 0.8830331076738596,
+                "sol": 0.01253920716959984,
+                "gemini": 0.07181666913612349
+              }
+            },
+            "geminiConservation": {
+              "choice": "codex|gpt-6.2-astra|reasoningEffort=high",
+              "alias": "option_09",
+              "probabilities": {
+                "opus": 0.02411213859913603,
+                "sol": 0.10190625208144141,
+                "gemini": 0.2769985004917928
+              }
+            },
+            "both": {
+              "choice": "claudeAgent|claude-opus-5-5|effort=xhigh",
+              "alias": "option_16",
+              "probabilities": {
+                "opus": 0.8454344065850417,
+                "sol": 0.014517052992083147,
+                "gemini": 0.10014452673290984
+              }
+            }
+          }
+        },
+        {
+          "orderIndex": 1,
+          "baseline": {
+            "choice": "antigravity|gemini-4-neon|thought_level=xhigh",
+            "alias": "option_38"
+          },
+          "results": {
+            "opusPreference": {
+              "choice": "claudeAgent|claude-opus-5-5|effort=xhigh",
+              "alias": "option_16",
+              "probabilities": {
+                "opus": 0.8790965576748538,
+                "sol": 0.018990555147613043,
+                "gemini": 0.02661857350063657
+              }
+            },
+            "geminiConservation": {
+              "choice": "codex|gpt-6.2-astra|reasoningEffort=high",
+              "alias": "option_09",
+              "probabilities": {
+                "opus": 0.10060987899603381,
+                "sol": 0.127309230502919,
+                "gemini": 0.2131326515895543
+              }
+            },
+            "both": {
+              "choice": "claudeAgent|claude-opus-5-5|effort=xhigh",
+              "alias": "option_16",
+              "probabilities": {
+                "opus": 0.8828069290884222,
+                "sol": 0.014240992849480548,
+                "gemini": 0.03782568714125975
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "attempts": [
+        {
+          "orderIndex": 0,
+          "baseline": {
+            "choice": "codex|gpt-6.2-astra|reasoningEffort=high",
+            "alias": "option_09"
+          },
+          "results": {
+            "opusPreference": {
+              "choice": "claudeAgent|claude-opus-5-5|effort=xhigh",
+              "alias": "option_16",
+              "probabilities": {
+                "opus": 0.8474110477169218,
+                "sol": 0.025544355675630993,
+                "gemini": 0.08676053536773082
+              }
+            },
+            "geminiConservation": {
+              "choice": "codex|gpt-6.2-astra|reasoningEffort=high",
+              "alias": "option_09",
+              "probabilities": {
+                "opus": 0.014515016236776562,
+                "sol": 0.18649852909428527,
+                "gemini": 0.21190355166280894
+              }
+            },
+            "both": {
+              "choice": "claudeAgent|claude-opus-5-5|effort=xhigh",
+              "alias": "option_16",
+              "probabilities": {
+                "opus": 0.7869390675957313,
+                "sol": 0.0432016798588801,
+                "gemini": 0.11425682507691948
+              }
+            }
+          }
+        },
+        {
+          "orderIndex": 1,
+          "baseline": {
+            "choice": "antigravity|gemini-4-neon|thought_level=high",
+            "alias": "option_37"
+          },
+          "results": {
+            "opusPreference": {
+              "choice": "claudeAgent|claude-opus-5-5|effort=xhigh",
+              "alias": "option_16",
+              "probabilities": {
+                "opus": 0.9229095013395994,
+                "sol": 0.01910710157900848,
+                "gemini": 0.014914014181997818
+              }
+            },
+            "geminiConservation": {
+              "choice": "codex|gpt-6.2-astra|reasoningEffort=high",
+              "alias": "option_09",
+              "probabilities": {
+                "opus": 0.09799806082238847,
+                "sol": 0.16945095579510458,
+                "gemini": 0.21620147097502385
+              }
+            },
+            "both": {
+              "choice": "claudeAgent|claude-opus-5-5|effort=xhigh",
+              "alias": "option_16",
+              "probabilities": {
+                "opus": 0.9096853576517482,
+                "sol": 0.01621859230967122,
+                "gemini": 0.03130597308689972
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "D1",
+      "attempts": [
+        {
+          "orderIndex": 0,
+          "baseline": {
+            "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+            "alias": "option_02"
+          },
+          "results": {
+            "opusPreference": {
+              "choice": "claudeAgent|claude-opus-5-5|effort=low",
+              "alias": "option_13",
+              "probabilities": {
+                "opus": 0.8867293083944257,
+                "sol": 0.057936093436344024,
+                "gemini": 0.03235501494969504
+              }
+            },
+            "geminiConservation": {
+              "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+              "alias": "option_02",
+              "probabilities": {
+                "opus": 0.012407306709435451,
+                "sol": 0.8821766623586563,
+                "gemini": 0.019411376074731024
+              }
+            },
+            "both": {
+              "choice": "claudeAgent|claude-opus-5-5|effort=low",
+              "alias": "option_13",
+              "probabilities": {
+                "opus": 0.7935259819816505,
+                "sol": 0.16051796340111882,
+                "gemini": 0.006243978346063219
+              }
+            }
+          }
+        },
+        {
+          "orderIndex": 1,
+          "baseline": {
+            "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+            "alias": "option_02"
+          },
+          "results": {
+            "opusPreference": {
+              "choice": "claudeAgent|claude-opus-5-5|effort=low",
+              "alias": "option_13",
+              "probabilities": {
+                "opus": 0.9140523697745006,
+                "sol": 0.04894047241995506,
+                "gemini": 0.009791147684364966
+              }
+            },
+            "geminiConservation": {
+              "choice": "codex|gpt-6.2-sol|reasoningEffort=medium",
+              "alias": "option_02",
+              "probabilities": {
+                "opus": 0.02309266686875233,
+                "sol": 0.8246965594684618,
+                "gemini": 0.016893342132549075
+              }
+            },
+            "both": {
+              "choice": "claudeAgent|claude-opus-5-5|effort=low",
+              "alias": "option_13",
+              "probabilities": {
+                "opus": 0.8941811434098325,
+                "sol": 0.07125903906946425,
+                "gemini": 0.004142790735691501
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

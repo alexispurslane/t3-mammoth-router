@@ -63,3 +63,16 @@ In the numerical version, each criterion contained context size, available Artif
 | Numbered IDs only | Claude | 0 | 0 | 12 | 0 | 2 |
 
 Both numerical runs chose Gemini 4 Neon High for the live index rebuild and Gemini 4 Neon Medium for stale search results. Both were first choices in the survey. With no data beside the IDs, the first provider still won 22 of 24 calls. The interpretation is limited to the two orders and twelve sessions tested. The numerical run removed identity and effort together, so it cannot attribute the change to either field alone. [Exact criteria, IDs, and probability vectors](routing-evaluation-opaque-ids.json)
+
+## Explicit preference and quota instructions
+
+The interrupted replay completed ten sessions in both candidate orders, with 60 Mammoth decisions across three instruction variants. Each run used the existing numerical criteria and the same numbered IDs. The added instructions named the IDs for Opus, Sol, and Gemini as needed. The Opus instruction said to prefer a suitable Opus option over Sol, even when scores or API costs favored Sol. The Gemini instruction said its subscription allowance was limited and to spend it only for a substantial benefit.
+
+| Added instruction | Opus picks, out of 20 | Gemini picks, out of 20 | Sol picks, out of 20 | Astra picks, out of 20 |
+|---|---:|---:|---:|---:|
+| None (saved baseline) | 0 | 14 | 4 | 2 |
+| Opus over Sol | 20 | 0 | 0 | 0 |
+| Conserve Gemini | 0 | 0 | 13 | 7 |
+| Both instructions | 20 | 0 | 0 | 0 |
+
+The Opus instruction changed decisions even where the original winner was Gemini or Astra. A rule that only removes Sol when a suitable Opus is available would preserve other models as options. The Gemini instruction reduced use to zero in this sample. It had no current quota percentage or reset time to guide how much to conserve. [Completed replay decisions](routing-evaluation-preferences.json)
