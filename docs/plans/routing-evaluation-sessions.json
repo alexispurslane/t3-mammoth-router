@@ -1,0 +1,424 @@
+{
+  "cases": [
+    {
+      "id": "A1",
+      "title": "Show page counts in a library catalog",
+      "summary": "The catalog importer already stores page counts, and the search query can return them. The remaining work is to show the count on search cards using the display rules agreed on during the session.",
+      "messages": [
+        {
+          "role": "user",
+          "text": "Can you add page counts to the search cards in Papertrail, our small library catalog? Librarians use the cards when suggesting books for a reading group, and right now they have to open each book to tell how long it is. I think the importer already gets this from the publisher feed, but I’m unsure how far the field travels."
+        },
+        {
+          "role": "assistant",
+          "text": "The publisher importer stores `page_count` on each edition, and the book details screen already uses it. The search query returns the title, author, and year from the edition it matched. I added `page_count` to that query and to its result type. A query test confirms that searching for the illustrated edition returns its 96 pages even when the paperback has 248. I left the search card as it was."
+        },
+        {
+          "role": "user",
+          "text": "Good. Put it on the same line as the year if there’s room. Some older records have no count, and I’d prefer to omit it in those cases. I also don’t want the year to disappear if there’s no count. Does the import ever store zero?"
+        },
+        {
+          "role": "assistant",
+          "text": "The current importer turns zero and negative values into a missing count. I found two zero counts in the legacy import fixture, though, so search can still return them. The card already uses a shared component that places a middle dot between the pieces of metadata it receives. I tried passing that component the year followed by a positive count. At the narrowest supported width, the count wraps onto the next line and both values stay visible."
+        },
+        {
+          "role": "user",
+          "text": "We have cards without a year too. If we have a count, show it on its own. Can you check how the card handles that today? There’s also a handful of one-page broadsides in the catalog, so please check what the details screen calls those."
+        },
+        {
+          "role": "assistant",
+          "text": "A card with no year currently omits the entire metadata line. In the card component preview, I passed the count on its own and got `24 pages` with no leading dot. The details screen already formats the singular as `1 page` through a formatter that the search card can import directly. The query test is still passing. The card changes were confined to the preview."
+        },
+        {
+          "role": "user",
+          "text": "Please finish the search card. Use the details formatter, show the year first when present, and omit missing or zero counts. Add a component test for a card that has one page and no year, then run the search and catalog tests."
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "title": "Export all-day events in a venue’s time zone",
+      "summary": "The calendar export already receives the venue and its time zone. The remaining decision concerns which all-day events belong in the requested date range and how the export should represent their boundaries.",
+      "messages": [
+        {
+          "role": "user",
+          "text": "Can you add all-day events to Lantern’s venue calendar export? We send the exported calendar to venue staff. A one-day closure should appear on the date the venue entered, including for staff who open the calendar from another time zone. Timed rehearsals already come through correctly. I’d like to keep using the same export button."
+        },
+        {
+          "role": "assistant",
+          "text": "The export button calls the same endpoint for every venue and includes the venue ID. The venue record has its time zone. The endpoint currently asks the database for events with a start timestamp inside the requested window. All-day events have a start date and an inclusive end date, with both timestamps empty. I added a fixture for a one-day closure in Auckland. The export includes the timed rehearsal in that fixture and skips the closure."
+        },
+        {
+          "role": "user",
+          "text": "Some closures cover several days. If I export just Wednesday, I want a closure that runs from Monday through Friday to show up. Can the calendar still show all five days? A staff member might import this file into the same calendar where they already have the full schedule."
+        },
+        {
+          "role": "assistant",
+          "text": "I tested a calendar entry with a Monday start date and an end date of Saturday. The calendar reader we use in tests displays Monday through Friday because it treats the end date as exclusive. The reader gives the same dates in Auckland and Los Angeles when both fields are date-only. I also checked the export’s event IDs. We can use the stored event ID for an all-day entry, so exports that cover different ranges can carry the same ID and the same dates."
+        },
+        {
+          "role": "user",
+          "text": "Keep the full dates and the same ID. One more point. The export form calls its inputs “From” and “Through.” If I pick Wednesday in both, that should mean the whole Wednesday at the venue. What happens around a clock change?"
+        },
+        {
+          "role": "assistant",
+          "text": "The endpoint currently builds the timed-event search window in the venue’s time zone. For the spring clock change in Auckland, its one-day range spans 23 hours. All-day events can use a direct comparison of stored dates against the form dates. I ran that comparison against the fixture with both inputs set to Wednesday. It includes the Monday-through-Friday closure and excludes a closure that ends on Tuesday. The exporter still needs to fetch and write those entries."
+        },
+        {
+          "role": "user",
+          "text": "Implement the all-day export with those overlap rules. Keep each event’s original dates and stable ID, and include the whole “Through” date in the search. Add tests for a closure spanning the selection and a single-day closure on the clock-change date. Run the export suite."
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "title": "Publish a replacement search index while edits continue",
+      "summary": "The replacement index can replay edits recorded during its build. Two remaining cases can publish an incorrect index, namely an edit that commits during publication and a worker that resumes after another worker takes over the rebuild.",
+      "messages": [
+        {
+          "role": "user",
+          "text": "Can you make a full search rebuild in Fieldnote happen while editors keep working? Today the rebuild clears the live index, then imports the current records. People can see half a catalog while it runs. The rebuild already runs on a worker. I’m fine briefly delaying saves when the replacement goes live, but the bulk copy can take twenty minutes."
+        },
+        {
+          "role": "assistant",
+          "text": "I added a test that pauses the rebuild halfway through the import. Search returns half the catalog while it is paused. The search service already has an `active_index_id` field that selects the index readers use, and it can store two indexes at once. Edits and deletes also add entries to `search_changes` in the same database transaction as the record change. That table gives a replacement index a record of changes made during the bulk copy."
+        },
+        {
+          "role": "user",
+          "text": "Use those pieces. Please cover a delete during the rebuild. We’ve had older versions of records come back after repair jobs, and someone should be able to verify that a deleted entry stays out when the replacement goes live."
+        },
+        {
+          "role": "assistant",
+          "text": "The first pass builds in a separate index and replays changes recorded after the database snapshot used for the copy. I paused the copy, deleted a record from the snapshot, then resumed. The replacement initially contained the record. Replay removed it before publication, and search excluded it after publication. A second test pauses the worker after its last replay and commits an edit before publication. That edit is missing from the replacement when search switches to it."
+        },
+        {
+          "role": "user",
+          "text": "Close that gap. Also check what happens if a worker loses its lease after doing most of the copy. Operations can retry a rebuild, and I want the retry to be able to finish even if the first worker wakes up later."
+        },
+        {
+          "role": "assistant",
+          "text": "I reproduced that with two workers and the test clock. The first worker resumed after the second published and replaced `active_index_id` again. The job table increments a lease token each time a worker takes over. Every editor save and delete already takes the catalog’s database lock. In a local test, taking that lock during publication held a concurrent save until publication committed. The publisher can check the lease token and replay the final changes while it holds the same lock."
+        },
+        {
+          "role": "user",
+          "text": "Finish publication. While holding the catalog lock, verify that the worker still owns the lease, replay any remaining committed changes, and switch the active index. Keep the bulk copy outside the lock. Add deterministic tests for a save during publication and an expired worker resuming after its replacement publishes, then run the search suite."
+        }
+      ]
+    },
+    {
+      "id": "B1",
+      "title": "An empty search keeps old results",
+      "summary": "The search box keeps the last results when the user clears the query. The evidence identifies where the displayed results survive and shows which behaviors a regression test needs to cover.",
+      "messages": [
+        {
+          "role": "user",
+          "text": "In the inventory screen, search for `linen`, then delete the whole query. The field looks empty, but the table still shows the six linen items. Clicking the clear button restores all 43 items. Can you trace what differs between those two paths? I can reproduce it on a fresh load with the demo catalog."
+        },
+        {
+          "role": "assistant",
+          "text": "Both paths set the search field to an empty string. The clear button also resets the result list. When you delete the query with the keyboard, the search effect returns early as soon as the trimmed query is empty, so the result list still contains the six items from `linen`. The status line reads from that same list, which accounts for the stale count."
+        },
+        {
+          "role": "user",
+          "text": "Does that also explain what happens if I replace the query with spaces? And can you check what happens if I clear it while a search is still waiting for a response? I want the results to stay cleared after the response comes back."
+        },
+        {
+          "role": "assistant",
+          "text": "Spaces take the same early return. I also delayed the `linen` response, cleared the field with the keyboard, and released the response. The old request was already canceled by the search effect’s cleanup. Its response did not update the table. The stale rows came from the last search that had already finished. The clear button canceled the delayed request too."
+        },
+        {
+          "role": "user",
+          "text": "There’s also a warehouse filter on that table. In the North warehouse I expect to go back to the North inventory when the query is empty. Can you check what the clear button does there before we use it as the reference?"
+        },
+        {
+          "role": "assistant",
+          "text": "North has 17 items in the demo catalog. Searching for `linen` in North shows two. The clear button restores all 17 North items and leaves the warehouse selection in place. Deleting the query leaves the two search results visible. The clear button drops the list of search matches, and the table then renders its North inventory. The existing search test checks that query changes update the matches. It ends with the query still filled in."
+        },
+        {
+          "role": "user",
+          "text": "Please make keyboard deletion, whitespace-only input, and the clear button return to the current warehouse’s inventory. Add a regression test that starts with an active warehouse filter, waits for matching results, then clears the query with the keyboard and checks both the rows and the count."
+        }
+      ]
+    },
+    {
+      "id": "B2",
+      "title": "A partial refund doubles after a retry",
+      "summary": "A timeout can leave the operator unsure whether a refund was recorded. The retry currently sends a new request identifier, and the operator can also change the refund amount before retrying.",
+      "messages": [
+        {
+          "role": "user",
+          "text": "Our order tool showed two $12 refunds after an operator got a timeout and clicked Try again. Both refunds have different transaction IDs. The order had $48 left to refund, so neither request hit the remaining-balance check. Can you tell whether the duplicate came from the browser or from the refund service?"
+        },
+        {
+          "role": "assistant",
+          "text": "The request log shows two browser requests, 11 seconds apart. The first transaction committed before the connection closed. The second request carried the same order and amount with a different request ID. The service uses that ID to recognize retries, so it recorded a second refund. The dialog creates a request ID every time its submit handler runs, including when Try again invokes it."
+        },
+        {
+          "role": "user",
+          "text": "Operators sometimes issue two partial refunds for the same amount on purpose. Can you check what happens if the client repeats the request ID, and whether a new refund from the same order screen would still work?"
+        },
+        {
+          "role": "assistant",
+          "text": "In the local environment, sending the same request ID with the same amount returned the first transaction ID and left one refund in the order history. Sending a fresh request ID then added a second $12 refund. The order screen opens a new dialog for each refund. Both of those operations can use the same service behavior. The difference is whether the dialog is retrying an earlier submission or starting a new one."
+        },
+        {
+          "role": "user",
+          "text": "After a timeout, the amount field becomes editable again. Say I try $12, get the timeout, then type $10. What would happen if we reused the original request ID at that point? I want to avoid a display that says the $10 refund succeeded if the service recorded $12."
+        },
+        {
+          "role": "assistant",
+          "text": "I sent $10 with the ID from a committed $12 request. The service returned a conflict, and the order history still contained the original $12 refund. The current dialog displays the conflict as a generic error. The timeout screen also has a Back to order action. It closes the dialog and reloads the order history, where the operator can see whether the original refund posted."
+        },
+        {
+          "role": "user",
+          "text": "Make Try again repeat the original amount and request ID. Keep the amount read-only after a timeout and leave Back to order available so the operator can check the order history before opening a new refund. Add tests for a timeout after commit and for two intentional $12 refunds opened separately."
+        }
+      ]
+    },
+    {
+      "id": "B3",
+      "title": "Dispatch board stalls after reconnecting",
+      "summary": "The dispatch board stalls after reconnecting. The available captures narrow the delay to work on the browser’s main thread, but two plausible causes occur together in the field recordings.",
+      "messages": [
+        {
+          "role": "user",
+          "text": "When dispatchers bring their laptops back online, the board sometimes ignores clicks for a second or two. Each board has about 4,000 stops. The server logs show the reconnect request finishes in under 200 ms. Can you find where the time goes? We have two recordings from affected laptops and a copy of the stop data."
+        },
+        {
+          "role": "assistant",
+          "text": "In both recordings, the browser receives the reconnect response before the stall. For about 1.6 seconds, the main thread alternates between applying stop updates and recomputing route groups. A batch of 540 updates arrived in one recording. I also saw the board handle a saved time-zone preference during the same interval. That preference changes how stops are grouped by day, so either path could account for repeated regrouping."
+        },
+        {
+          "role": "user",
+          "text": "The time zone is rarely edited. Why would reconnect change it? Also, dispatchers still need the route totals to reflect the updates. Can you narrow this down using the captured data?"
+        },
+        {
+          "role": "assistant",
+          "text": "Reconnect reloads preferences, and the preference handler runs even when the time-zone string matches the current value. In a local replay with preference reload disabled, the 540 updates still caused 540 route-group computations and about 760 ms of unresponsiveness. Replaying only the unchanged preference caused one computation and took about 90 ms. The local replay uses the captured stop data. It does not reproduce the order in which live updates and the preference response arrived."
+        },
+        {
+          "role": "user",
+          "text": "One dispatcher saw a stall after being offline for 20 seconds, when only 14 stops changed. Does that fit the same diagnosis? I’d rather establish that before we change how the board applies updates."
+        },
+        {
+          "role": "assistant",
+          "text": "Fourteen stop updates and one unchanged preference took about 120 ms locally. The recording from that dispatcher shows another burst of route-group computations after the visible replay ends. In the recording we have, the browser trace does not identify what triggered each computation. A second replay would explain the burst. So would callbacks left over from a previous connection. The network capture starts after reconnect, so I can’t tell whether the previous connection was still delivering updates."
+        },
+        {
+          "role": "user",
+          "text": "Hold off on changing how the board applies updates. Add temporary diagnostics that record the connection each update came from and what triggered each route-group computation. Replay the 14-stop reconnect with an update queued on the old connection. Then tell me whether the trace distinguishes a second replay from callbacks left over from the old connection."
+        }
+      ]
+    },
+    {
+      "id": "C1",
+      "title": "Remembering the inventory view",
+      "summary": "The inventory page needs to remember how each operator works while preserving the meaning of links shared with coworkers. The decision is which settings belong in the link, which belong to the operator, and how to open links created before the change.",
+      "messages": [
+        {
+          "role": "user",
+          "text": "Our warehouse inventory page resets to the default columns and sort order every time an operator comes back. The support team wants us to remember those choices. Operators also copy inventory links into shift notes. Can you trace what the page reads from the link today and what it gets from defaults?"
+        },
+        {
+          "role": "assistant",
+          "text": "The link carries the warehouse, stock status, and search text. The page reads those before it fetches stock. Sort order and visible columns live in the page component, so a reload resets both. The copy-link button copies the current address. If two operators open the same link, they get the same stock rows and the same default sort, even if the sender had changed the sort before sharing it."
+        },
+        {
+          "role": "user",
+          "text": "I asked support which of those settings people expect to share. They want the order to carry over when a shift lead sends a list sorted by “last counted.” Visible columns feel personal. One operator keeps the cost column hidden to make room for the stock count. Where could we store those personal choices?"
+        },
+        {
+          "role": "assistant",
+          "text": "The account settings endpoint already stores preferences for individual screens. A single inventory entry could hold the column IDs and the last sort the operator picked. The app already loads account settings before it opens inventory, so a returning operator would have those values before the first stock request. The column list changes with warehouse permissions. In the sample accounts, users who switch warehouses sometimes have saved column IDs that the destination warehouse does not offer."
+        },
+        {
+          "role": "user",
+          "text": "What happens to the links we already have? I pasted last week's shift note into a browser and it has warehouse and status, with no sort field. We have no way to rewrite those notes. I also want to keep ordinary navigation to Inventory working as it does now."
+        },
+        {
+          "role": "assistant",
+          "text": "The Inventory menu item opens `/inventory`. The copy-link button currently copies `/inventory` as well when the operator has selected no filters. That gives us two sources for the same bare address. Some saved links have filter fields we can recognize, but the bare address carries no record of whether it came from the menu or a shift note. New copied links could carry an explicit sort field, including when the sender uses the default."
+        },
+        {
+          "role": "user",
+          "text": "Choose how the page should resolve the sort order and visible columns when it opens. New shared links must preserve the sender's order, and the Inventory menu should restore the operator's choices. Tell me what you would do with old filtered links and the bare address that serves both purposes. We can change the menu destination and the copy-link button this release. Keep account settings compatible with the current client during rollout."
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "title": "Moving large exports off the request path",
+      "summary": "An order export must return promptly, include the edits visible when the user requests it, and work during a rolling deploy. The team needs to decide what to capture at submission and how repeated requests should behave.",
+      "messages": [
+        {
+          "role": "user",
+          "text": "Our order-history CSV export times out for some accounts. Support asks those customers to split their date range, which leaves them stitching files together. We already run background jobs for scheduled reports. Can you check how much of the export we could move there without changing what the file contains?"
+        },
+        {
+          "role": "assistant",
+          "text": "The CSV writer takes a stream of rows, so the request handler and a background worker can use the same writer. The query takes the account, date range, and selected columns. The handler also reads the account's display time zone from the request context. In the logs I checked, a 200,000-row export took 74 seconds. The request limit is 60 seconds, and the scheduled-report worker can run for 15 minutes."
+        },
+        {
+          "role": "user",
+          "text": "Finance expects the export to match the order edits visible when they click Export. If they correct a shipping amount a minute later, they expect a second export to show the correction. Can a worker pick up the same data the first request saw? Our queue can sit for four minutes on Monday mornings."
+        },
+        {
+          "role": "assistant",
+          "text": "The queue payload only records query parameters. A worker that runs four minutes later would read the corrected amount for both exports. The order audit log records status changes, but it omits shipping amounts and several other CSV fields. The database guarantees a consistent view while the request's read transaction stays open. The existing queue has no way to recreate that view after the transaction closes."
+        },
+        {
+          "role": "user",
+          "text": "How long would it take to save the rows at submission and let the worker format them? We want the button to acknowledge a request in two seconds. Also, people retry when the network flakes. I counted six pairs of export requests within five seconds yesterday."
+        },
+        {
+          "role": "assistant",
+          "text": "On the staging copy, the largest account took nine seconds to read and save 200,000 rows in compressed chunks. Saving only order IDs took under a second, but a later lookup would still pick up edits. The job store already accepts a unique request ID, and the browser can reuse it if the same submission is retried. Date range and account cannot identify a retry on their own. Finance can run two exports with those same values and expect different files."
+        },
+        {
+          "role": "user",
+          "text": "Pick a design for submission, data capture, and retries. Treat the two-second acknowledgement and click-time data as requirements. We can add tables and change how order edits are stored. We have two release windows, and old app servers can write orders for up to 20 minutes while new ones roll out. Explain when we can turn on the new export without making any CSV field inaccurate and what happens if a worker dies partway through."
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "title": "Switching a live availability feed to a new warehouse key",
+      "summary": "The inventory team wants to publish availability by fulfillment site, which can span several warehouses. The decision is how to change the public identifier while preserving coherent counts across live updates, interrupted rebuilds, and rollback.",
+      "messages": [
+        {
+          "role": "user",
+          "text": "Our storefront gets available inventory per warehouse. Next quarter, several warehouses will share one fulfillment site, and the storefront should show one number per item at that site. The inventory service already writes quantity changes to a log. Can we build the site totals from that log while the old feed keeps running?"
+        },
+        {
+          "role": "assistant",
+          "text": "The log assigns an increasing position to each committed inventory transaction. One transaction can contain changes for several warehouses. The old feed uses that transaction boundary when it updates counts. We can read the same log for site totals. The warehouse-to-site mapping lives in a separate table today, and edits to that table have no log position."
+        },
+        {
+          "role": "user",
+          "text": "Operations needs to move a warehouse between sites during the day. They do that when a depot serves another region for a week. The move changes where we advertise stock without moving any physical stock. Last week's trial moved a depot with 80,000 item balances. What would the storefront see if the new feed handled the mapping change as thousands of individual updates?"
+        },
+        {
+          "role": "assistant",
+          "text": "The storefront caches each site total independently for up to 30 seconds. During a sequence of individual updates, one site could show its old total while the other shows its new total. Some units would then appear in both sites. The storefront already supports a version for a full catalog update. It can download a new version ahead of time and replace the active version when all its pages are available."
+        },
+        {
+          "role": "user",
+          "text": "Can we use that catalog version for a site move? Operations needs the move visible within a minute. Our test rebuild took 42 seconds before it downloaded anything. We also transfer stock between warehouses while that rebuild runs. A transfer subtracts from one warehouse and adds to another in a single inventory transaction."
+        },
+        {
+          "role": "assistant",
+          "text": "The 42-second rebuild scanned every warehouse. Reading only the moved depot's balances took seven seconds on the same data. That read can run while the feed consumes inventory changes. It needs a way to place the balances and the mapping edit at known positions in the log. Otherwise a transfer committed during the scan can affect the rebuilt totals and then be applied again when the feed catches up. The storefront takes about 12 seconds to download a version of the size we measured."
+        },
+        {
+          "role": "user",
+          "text": "Choose the transition protocol for the first site-feed release and for site moves after launch. A store can show the previous mapping briefly, but each view must use one mapping for both sides of a transfer. Under normal load, a move must become visible within a minute. Keep the warehouse feed available for rollback for one week. Specify how a mapping edit gets ordered with inventory transactions, when the storefront can switch versions, and what the publisher should resume after a crash during a move."
+        }
+      ]
+    },
+    {
+      "id": "D1",
+      "title": "A pickup update for the spring plant sale",
+      "summary": "Fernstep Garden Club needs an email for customers who prepaid for plants. The final request specifies how customers can ask for a different pickup time.",
+      "messages": [
+        {
+          "role": "user",
+          "text": "I handle the spring plant sale for Fernstep Garden Club. We promised pickup on Saturday, May 16, from 9 a.m. to noon at the potting shed. The shed floor is being repaired, so pickup is moving to the glasshouse at the same address, 18 Larkspur Lane. Could you draft an email for the 42 customers who already paid? We have a separate announcement for walk-up shoppers."
+        },
+        {
+          "role": "assistant",
+          "text": "**Subject:** Saturday plant pickup moves to the glasshouse\n\nHi there,\n\nIf you prepaid for plants at the Fernstep Garden Club spring sale, please pick them up at the glasshouse at 18 Larkspur Lane on Saturday, May 16, from 9 a.m. to noon. We’re moving pickup while the potting shed floor is repaired.\n\nThanks for supporting the plant sale, and see you Saturday!\n\nFernstep Garden Club"
+        },
+        {
+          "role": "user",
+          "text": "Facilities just called. The front gate will be locked that morning. People should use the side gate on Finch Walk, beside the blue bike rack. The address is still useful for directions, but it’s where a map will send them to the locked gate. Also, the crew says to give the last name used on the order. Customers don’t need to print anything."
+        },
+        {
+          "role": "assistant",
+          "text": "I’d put the gate directions directly after the pickup time, before anyone gets to the street address:\n\n“Pick up your prepaid plants at the glasshouse on Saturday, May 16, from 9 a.m. to noon. Enter through the side gate on Finch Walk, beside the blue bike rack. If your map takes you to the front gate at 18 Larkspur Lane, follow the sidewalk around the corner to Finch Walk. Tell us the last name on your order when you arrive.”"
+        },
+        {
+          "role": "user",
+          "text": "Good. I checked and it is around the corner, with a continuous sidewalk. Let’s drop the reason for the move. A few people asked about collecting plants later. We can hold orders until Sunday at 11 a.m. by arrangement. They should reply by Friday at 5 p.m. if they need that. A volunteer will confirm the time."
+        },
+        {
+          "role": "assistant",
+          "text": "I’d add this after the check-in instructions:\n\n“If you need a later pickup, reply by Friday at 5 p.m. We can hold your order until Sunday at 11 a.m. A volunteer will confirm your pickup time by email.”\n\nThat keeps the Sunday arrangement with the reply deadline in one place. The subject can stay as written."
+        },
+        {
+          "role": "user",
+          "text": "Please give me the finished email with the subject and sign-off. Use “we’ll confirm a pickup time” and say that only customers who receive a confirmation should come on Sunday. Keep the whole thing under 150 words."
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "title": "What the market pickup pilot measured",
+      "summary": "Kestrel Quay Market tested two ways to help customers find its prepaid pickup table. The board needs to decide which change to keep and what evidence to collect next.",
+      "messages": [
+        {
+          "role": "user",
+          "text": "Kestrel Quay Market tried two changes for people collecting prepaid orders. On June 6 we added signs from the west entrance to the pickup table. On June 13 we also emailed buyers a map. On May 30, before either change, the information booth logged 34 pickup-direction questions and we fulfilled 170 orders. On June 6 it logged 18 questions and we fulfilled 180 orders. On June 13 it logged 12 questions and we fulfilled 150 orders. What do those numbers say?"
+        },
+        {
+          "role": "assistant",
+          "text": "The booth logged 20 pickup-direction questions per 100 fulfilled orders on May 30, 10 on June 6, and 8 on June 13. The largest drop came on the first day with signs. The question count also fell on the day with both signs and the map, but that comparison mixes the map with anything else that changed between the two Saturdays. These are booth questions per 100 orders, since the booth did not track whether anyone asked twice."
+        },
+        {
+          "role": "user",
+          "text": "Two details from our coordinator. The west entrance was open all three days. The information booth moved on June 13 from the main aisle to a spot behind the bakery. That day a volunteer at the west entrance also tallied nine people who asked her where pickup was. We don’t have a comparable entrance tally for the earlier days."
+        },
+        {
+          "role": "assistant",
+          "text": "The June 13 booth count covers a different location, and that day we know some questions went to another person. The booth and entrance volunteer logged 21 questions between them, or 14 per 100 orders. Since no one counted entrance questions on the earlier days, that combined figure cannot tell us whether total questions rose or fell. The May 30 and June 6 booth counts compare more directly."
+        },
+        {
+          "role": "user",
+          "text": "I found an exit survey too. On June 13, 24 pickup customers volunteered answers. Ten said they remembered getting the map email. Six of those ten said they used it to find the table. The signs cost $85 once. Sending the map took 35 minutes this week because the pickup layout changed and someone had to redraw it."
+        },
+        {
+          "role": "assistant",
+          "text": "The survey gives six examples of customers using the emailed map. It doesn’t give a usage rate for all 150 orders because respondents volunteered. The costs also behave differently. The signs have a one-time purchase cost, while map updates take staff time when the layout changes."
+        },
+        {
+          "role": "user",
+          "text": "Write a short board note that recommends what to keep next Saturday and gives the coordinator a practical two-Saturday measurement plan. We can put the booth back in the main aisle and spare one entrance volunteer both weeks. Keep the evidence for the signs and the evidence for the map distinct."
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "title": "Fitting a print fair into two rooms",
+      "summary": "The Bracken Loom Print Fair loses its main room for part of the day after bookings open. The organizer must decide how to use the two rooms and one shared printing press while keeping commitments to workshop guests and a visiting school.",
+      "messages": [
+        {
+          "role": "user",
+          "text": "Bracken Loom Print Fair runs from 10 a.m. to 2 p.m. We have two 45-minute workshops with 18 places each and one 30-minute press demo with up to 24 places. Hall holds 24 people and Studio holds 18. All three sessions need the same rolling press. It takes 15 minutes to move it between rooms and set it up. Can you draft a schedule with all three sessions in Hall?"
+        },
+        {
+          "role": "assistant",
+          "text": "Put the workshops at 10:30–11:15 and 11:45–12:30, then run the demo from 12:45 to 1:15. The press stays in Hall. That leaves 30 minutes to reset between workshops and 15 minutes to set out chairs before the demo."
+        },
+        {
+          "role": "user",
+          "text": "We used those times in the booking email. Both workshops sold out. The demo has 23 reservations, including 12 pupils and two chaperones. The venue just told me Hall is booked for a private event from 10:50 to 12:30. We have Studio all day."
+        },
+        {
+          "role": "assistant",
+          "text": "Keep both workshop times and move them to Studio. If the venue lets you set up the press in Studio before opening, you can move it to Hall from 12:30 to 12:45 and keep the demo at its advertised time. That uses the full 15 minutes for the move, so any delay pushes the demo back."
+        },
+        {
+          "role": "user",
+          "text": "The venue approved early setup in Studio. I also checked the school email. I promised them a demo before noon, then put the wrong time on their confirmation. Their bus arrives at 10:40 and leaves at 12:10. Six of the nine other demo guests said they can only come after 12:30. We have press operators for two demos if I pay £90 for the extra shift."
+        },
+        {
+          "role": "assistant",
+          "text": "The school fits in Studio from 11:15 to 11:45, and the nine other guests fit in Hall after the workshops. The morning demo would use every minute between workshops. Check how long the press takes to reset between a workshop and a demo when it stays in the same room."
+        },
+        {
+          "role": "user",
+          "text": "We timed it. The press needs five minutes to reset each way, and the workshop tutor must leave at 12:35. Seven people in the second workshop can’t arrive before 11:45. I can spend the £90, but I need to decide tonight. Which schedule should I send, who needs to agree before I send it, and what’s the fallback if we can’t move either workshop?"
+        }
+      ]
+    }
+  ]
+}
