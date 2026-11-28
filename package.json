@@ -1,0 +1,22 @@
+{
+  "name": "t3-mammoth-router",
+  "version": "0.1.0",
+  "description": "Durable Local ACP model router for T3 Code backed by NeuralWatt Mammoth-1, models.dev, and Artificial Analysis",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "bun test",
+    "test:coverage": "bun test --coverage",
+    "typecheck": "bunx tsc --noEmit",
+    "build": "bun build ./src/index.ts --compile --aot --outfile ./dist/t3-mammoth-router",
+    "build:jit": "bun build ./src/index.ts --compile --outfile ./dist/t3-mammoth-router"
+  },
+  "dependencies": {
+    "@agentclientprotocol/sdk": "^2.12.0",
+    "@modelcontextprotocol/sdk": "^1.32.2"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.8.0"
+  }
+}
