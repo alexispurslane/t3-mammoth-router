@@ -7,7 +7,14 @@ export interface ModelReference {
   readonly modelId: string;
 }
 
+export interface ModelRule {
+  readonly preferred: ModelReference;
+  readonly over: ModelReference;
+  readonly exception?: { readonly whenUnavailable: ModelReference; readonly allowEfforts: readonly string[] };
+}
+
 export interface RoutingPreferences {
+  readonly modelRules?: readonly ModelRule[];
   readonly preferModel?: { readonly preferred: ModelReference; readonly over: ModelReference };
   readonly conserveQuotaFor: ReadonlyArray<ModelReference>;
 }
@@ -78,10 +85,16 @@ export function applyRoutingPolicy(input: {
     return [{ ...candidate, weeklyQuota }];
   });
 
-  const preference = input.preferences?.preferModel;
-  const preferred = preference && available.some(candidate => matches(preference.preferred, candidate))
-    ? available.filter(candidate => !matches(preference.over, candidate))
-    : available;
+  const rules: ModelRule[] = [...(input.preferences?.modelRules ?? [])];
+  if (input.preferences?.preferModel) rules.push(input.preferences.preferModel);
+  const isAvailable = (model: ModelReference) => available.some(candidate => matches(model, candidate));
+  const activeRules = rules.filter(rule => isAvailable(rule.preferred));
+  const preferred = available.filter(candidate => activeRules.every(rule => {
+    if (!matches(rule.over, candidate)) return true;
+    const exception = rule.exception;
+    return exception !== undefined && !isAvailable(exception.whenUnavailable) &&
+      exception.allowEfforts.includes(candidate.effortValue ?? "");
+  }));
 
   if (input.profile === "deep" || !input.preferences?.conserveQuotaFor.length) return preferred;
   const reservedModels = input.preferences.conserveQuotaFor;

@@ -82,6 +82,8 @@ bash -c 'umask 077; t3 auth session issue --scope orchestration:read --ttl 30d -
 
 The router loads the credential when it starts. Renew it and restart the router when it expires. `T3_USAGE_TOKEN_FILE` or `T3_USAGE_TOKEN` can supply the credential. `T3_USAGE_SERVER_ORIGIN` can supply the origin. The router can infer an origin from a loopback MCP endpoint. A non-loopback origin requires HTTPS.
 
+For multiple preferences, use `routingPreferences.modelRules`, an array of rules with the same `preferred` and `over` model references. Each rule can also specify an `exception` with a `whenUnavailable` model reference and an `allowEfforts` list. When that model is absent, those efforts of the otherwise hidden model remain eligible. Rules evaluate availability after capability and exhausted-quota filtering. All active rules must allow the candidate.
+
 ## Register in T3 Code
 
 1. Open **Settings → Providers → Add provider → Show more → Local ACP command**.
