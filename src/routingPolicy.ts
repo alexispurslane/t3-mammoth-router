@@ -7,15 +7,7 @@ export interface ModelReference {
   readonly modelId: string;
 }
 
-export interface ModelRule {
-  readonly preferred: ModelReference;
-  readonly over: ModelReference;
-  readonly exception?: { readonly whenUnavailable: ModelReference; readonly allowEfforts: readonly string[] };
-}
-
 export interface RoutingPreferences {
-  readonly modelRules?: readonly ModelRule[];
-  readonly preferModel?: { readonly preferred: ModelReference; readonly over: ModelReference };
   readonly conserveQuotaFor: ReadonlyArray<ModelReference>;
 }
 
@@ -85,23 +77,12 @@ export function applyRoutingPolicy(input: {
     return [{ ...candidate, weeklyQuota }];
   });
 
-  const rules: ModelRule[] = [...(input.preferences?.modelRules ?? [])];
-  if (input.preferences?.preferModel) rules.push(input.preferences.preferModel);
-  const isAvailable = (model: ModelReference) => available.some(candidate => matches(model, candidate));
-  const activeRules = rules.filter(rule => isAvailable(rule.preferred));
-  const preferred = available.filter(candidate => activeRules.every(rule => {
-    if (!matches(rule.over, candidate)) return true;
-    const exception = rule.exception;
-    return exception !== undefined && !isAvailable(exception.whenUnavailable) &&
-      exception.allowEfforts.includes(candidate.effortValue ?? "");
-  }));
-
-  if (input.profile === "deep" || !input.preferences?.conserveQuotaFor.length) return preferred;
+  if (input.profile === "deep" || !input.preferences?.conserveQuotaFor.length) return available;
   const reservedModels = input.preferences.conserveQuotaFor;
-  const conserved = preferred.filter(candidate => {
+  const conserved = available.filter(candidate => {
     if (!reservedModels.some(model => matches(model, candidate))) return true;
     const allowances = Object.values(candidate.weeklyQuota ?? {});
     return allowances.length > 0 && allowances.every(quota => quota.remainingPercent > RESERVED_QUOTA_PERCENT);
   });
-  return conserved.length ? conserved : preferred;
+  return conserved.length ? conserved : available;
 }

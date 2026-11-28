@@ -245,26 +245,3 @@ test("a single known weekly pool does not make a candidate a reserve option", ()
     expect(formatCandidateCriterion({ ...model, weeklyQuota })).not.toContain("Reserve option");
   }
 });
-
-test("Opus hides both GPTs and releases only the specified Astra efforts when Fable is absent", () => {
-  const opus = CANDIDATES[1]!;
-  const fable = { ...opus, modelId: "claude-fable-5-2" };
-  const sol = { ...opus, providerInstanceId: "codex", modelId: "gpt-6.2-sol" };
-  const astra = ["low", "medium", "high", "xhigh", "max"].map(effortValue => ({
-    ...sol, modelId: "gpt-6.2-astra", effortValue,
-  }));
-  const preferences = {
-    conserveQuotaFor: [],
-    modelRules: [
-      { preferred: opus, over: sol },
-      { preferred: opus, over: astra[0]!, exception: { whenUnavailable: fable, allowEfforts: ["high", "xhigh", "max"] } },
-    ],
-  };
-  const filter = (candidates: RoutingCandidate[]) => applyRoutingPolicy({
-    candidates, preferences, now: 1, snapshots: new Map(), profile: "auto",
-  });
-  expect(filter([opus, fable, sol, ...astra])).toEqual([opus, fable]);
-  expect(filter([opus, sol, ...astra])).toEqual([opus, ...astra.slice(2)]);
-  expect(filter([fable, sol, ...astra])).toEqual([fable, sol, ...astra]);
-  expect(filter([sol, ...astra])).toEqual([sol, ...astra]);
-});

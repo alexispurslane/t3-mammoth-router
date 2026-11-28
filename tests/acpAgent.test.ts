@@ -250,16 +250,16 @@ describe("createRouterAgentApp", () => {
   });
 
   test.each([
-    { name: "prefers Opus while leaving other eligible models selectable", profile: "auto", opusUsed: 15, geminiUsed: 40, expected: ["claude-opus-5-5", "gemini-4-neon"] },
+    { name: "offers every eligible model to the decision service", profile: "auto", opusUsed: 15, geminiUsed: 40, expected: ["claude-opus-5-5", "gpt-6.2-sol", "gemini-4-neon"] },
     { name: "allows Sol when Opus is exhausted", profile: "auto", opusUsed: 100, geminiUsed: 40, expected: ["gpt-6.2-sol", "gemini-4-neon"] },
-    { name: "reserves Gemini in Auto when its remaining quota is low", profile: "auto", opusUsed: 15, geminiUsed: 96, expected: ["claude-opus-5-5"] },
-    { name: "reserves Gemini in Fast when usage is unknown", profile: "fast", opusUsed: 15, geminiUsed: undefined, expected: ["claude-opus-5-5"] },
-    { name: "reserves Gemini in Auto when usage is unknown", profile: "auto", opusUsed: 15, geminiUsed: undefined, expected: ["claude-opus-5-5"] },
-    { name: "offers Gemini in Deep when its quota is low", profile: "deep", opusUsed: 15, geminiUsed: 96, expected: ["claude-opus-5-5", "gemini-4-neon"] },
-    { name: "excludes Gemini in Deep when its quota is exhausted", profile: "deep", opusUsed: 15, geminiUsed: 100, expected: ["claude-opus-5-5"] },
+    { name: "reserves Gemini in Auto when its remaining quota is low", profile: "auto", opusUsed: 15, geminiUsed: 96, expected: ["claude-opus-5-5", "gpt-6.2-sol"] },
+    { name: "reserves Gemini in Fast when usage is unknown", profile: "fast", opusUsed: 15, geminiUsed: undefined, expected: ["claude-opus-5-5", "gpt-6.2-sol"] },
+    { name: "reserves Gemini in Auto when usage is unknown", profile: "auto", opusUsed: 15, geminiUsed: undefined, expected: ["claude-opus-5-5", "gpt-6.2-sol"] },
+    { name: "offers Gemini in Deep when its quota is low", profile: "deep", opusUsed: 15, geminiUsed: 96, expected: ["claude-opus-5-5", "gpt-6.2-sol", "gemini-4-neon"] },
+    { name: "excludes Gemini in Deep when its quota is exhausted", profile: "deep", opusUsed: 15, geminiUsed: 100, expected: ["claude-opus-5-5", "gpt-6.2-sol"] },
     { name: "keeps Gemini when it is the only available model", profile: "auto", opusUsed: 100, solUsed: 100, geminiUsed: undefined, expected: ["gemini-4-neon"] },
-    { name: "does not treat an expired quota window as exhausted", profile: "deep", opusUsed: 15, geminiUsed: 100, geminiReset: "past", expected: ["claude-opus-5-5", "gemini-4-neon"] },
-    { name: "treats stale exhaustion as unknown", profile: "deep", opusUsed: 100, geminiUsed: 100, stale: true, expected: ["claude-opus-5-5", "gemini-4-neon"] },
+    { name: "does not treat an expired quota window as exhausted", profile: "deep", opusUsed: 15, geminiUsed: 100, geminiReset: "past", expected: ["claude-opus-5-5", "gpt-6.2-sol", "gemini-4-neon"] },
+    { name: "treats stale exhaustion as unknown", profile: "deep", opusUsed: 100, geminiUsed: 100, stale: true, expected: ["claude-opus-5-5", "gpt-6.2-sol", "gemini-4-neon"] },
     { name: "stops before dispatch when every eligible model is exhausted", profile: "deep", opusUsed: 100, solUsed: 100, geminiUsed: 100, expected: [] },
   ])("$name", async ({ profile, opusUsed, solUsed, geminiUsed, geminiReset, stale, expected }) => {
     const stateDir = await mkdtemp(join(tmpdir(), "tmr-quota-"));
@@ -301,7 +301,7 @@ describe("createRouterAgentApp", () => {
         t3Mcp: worker,
         loadCatalogs: async () => TEST_CATALOGS,
         loadProviderUsage: async () => quotas,
-        routingPreferences: { preferModel: { preferred: opus, over: sol }, conserveQuotaFor: [gemini] },
+        routingPreferences: { conserveQuotaFor: [gemini] },
         pollIntervalMs: 1,
         decideCandidate: async ({ candidates }) => {
           seenModels.push(...candidates.map(c => c.modelId));

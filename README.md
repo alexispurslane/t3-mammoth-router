@@ -61,10 +61,6 @@ Add these keys to the router config if you want to use the same preferences as t
   "t3UsageServerOrigin": "http://127.0.0.1:3773",
   "t3UsageTokenFile": "/Users/you/.config/t3-mammoth-router/t3-usage.key",
   "routingPreferences": {
-    "preferModel": {
-      "preferred": { "providerInstanceId": "claudeAgent", "modelId": "claude-opus-5-5" },
-      "over": { "providerInstanceId": "codex", "modelId": "gpt-6.2-sol" }
-    },
     "conserveQuotaFor": [
       { "providerInstanceId": "antigravity", "modelId": "gemini-4-neon" }
     ]
@@ -72,7 +68,7 @@ Add these keys to the router config if you want to use the same preferences as t
 }
 ```
 
-The preference removes Sol from the candidate list whenever Opus is eligible and has no known exhausted quota. It leaves the other models in the candidate list. Auto and Fast reserve the models in `conserveQuotaFor` when their quota is unknown or their remaining share is at most 10%. Deep can select a reserved model. Auto and Fast can also select a reserved model if every other eligible choice is unavailable. An exhausted quota excludes the model in all profiles.
+Auto and Fast reserve the models in `conserveQuotaFor` when their quota is unknown or their remaining share is at most 10%. Deep can select a reserved model. Auto and Fast can also select a reserved model if every other eligible choice is unavailable. An exhausted quota excludes the model in all profiles.
 
 On macOS or Linux, issue the read-scoped T3 credential and write it to the configured token file:
 
@@ -81,8 +77,6 @@ bash -c 'umask 077; t3 auth session issue --scope orchestration:read --ttl 30d -
 ```
 
 The router loads the credential when it starts. Renew it and restart the router when it expires. `T3_USAGE_TOKEN_FILE` or `T3_USAGE_TOKEN` can supply the credential. `T3_USAGE_SERVER_ORIGIN` can supply the origin. The router can infer an origin from a loopback MCP endpoint. A non-loopback origin requires HTTPS.
-
-For multiple preferences, use `routingPreferences.modelRules`, an array of rules with the same `preferred` and `over` model references. Each rule can also specify an `exception` with a `whenUnavailable` model reference and an `allowEfforts` list. When that model is absent, those efforts of the otherwise hidden model remain eligible. Rules evaluate availability after capability and exhausted-quota filtering. All active rules must allow the candidate.
 
 ### Custom model directions
 

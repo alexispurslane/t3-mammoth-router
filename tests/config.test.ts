@@ -43,10 +43,6 @@ describe("loadConfig", () => {
           t3UsageTokenFile: t3TokenFile,
           modelDirections: [{ applyTo: ["codex|example"], text: "Save this option." }],
           routingPreferences: {
-            preferModel: {
-              preferred: { providerInstanceId: "claudeAgent", modelId: "claude-opus-5-5" },
-              over: { providerInstanceId: "codex", modelId: "gpt-6.2-sol" },
-            },
             conserveQuotaFor: [{ providerInstanceId: "antigravity", modelId: "gemini-4-neon" }],
           },
           pollIntervalMs: 250,
@@ -74,7 +70,6 @@ describe("loadConfig", () => {
       expect(cfg.t3UsageServerOrigin).toBe("http://127.0.0.1:3773");
       expect(cfg.t3UsageToken).toBe("t3_from_file");
       expect(cfg.modelDirections).toEqual([{ whenAvailable: [], applyTo: ["codex|example"], text: "Save this option." }]);
-      expect(cfg.routingPreferences.preferModel?.preferred.modelId).toBe("claude-opus-5-5");
       expect(cfg.routingPreferences.conserveQuotaFor).toEqual([{ providerInstanceId: "antigravity", modelId: "gemini-4-neon" }]);
     } finally {
       await rm(dir, { recursive: true, force: true });

@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
-import type { ModelRule, ModelReference, RoutingPreferences } from "./routingPolicy.ts";
+import type { ModelReference, RoutingPreferences } from "./routingPolicy.ts";
 
 export interface ModelDirection {
   readonly whenAvailable: readonly string[];
@@ -109,19 +109,6 @@ function readModelReference(value: unknown): ModelReference | undefined {
   return providerInstanceId && modelId ? { providerInstanceId, modelId } : undefined;
 }
 
-function readModelRule(value: unknown): ModelRule | undefined {
-  if (!value || typeof value !== "object") return undefined;
-  const rule = value as { preferred?: unknown; over?: unknown; exception?: { whenUnavailable?: unknown; allowEfforts?: unknown } };
-  const preferred = readModelReference(rule.preferred);
-  const over = readModelReference(rule.over);
-  if (!preferred || !over || (preferred.providerInstanceId === over.providerInstanceId && preferred.modelId === over.modelId)) return undefined;
-  if (rule.exception === undefined) return { preferred, over };
-  const whenUnavailable = readModelReference(rule.exception?.whenUnavailable);
-  const allowEfforts = rule.exception?.allowEfforts;
-  if (!whenUnavailable || !Array.isArray(allowEfforts) || !allowEfforts.every(e => typeof e === "string")) return undefined;
-  return { preferred, over, exception: { whenUnavailable, allowEfforts } };
-}
-
 function readModelDirections(value: unknown): ModelDirection[] {
   if (!Array.isArray(value)) return [];
   return value.flatMap(entry => {
@@ -137,17 +124,11 @@ function readModelDirections(value: unknown): ModelDirection[] {
 
 function readRoutingPreferences(value: unknown): RoutingPreferences {
   if (typeof value !== "object" || value === null) return { conserveQuotaFor: [] };
-  const raw = value as { preferModel?: unknown; modelRules?: unknown; conserveQuotaFor?: unknown };
-  const legacy = readModelRule(raw.preferModel);
-  const modelRules = Array.isArray(raw.modelRules) ? raw.modelRules.map(readModelRule).filter(rule => rule !== undefined) : [];
+  const raw = value as { conserveQuotaFor?: unknown };
   const conserveQuotaFor = Array.isArray(raw.conserveQuotaFor)
     ? raw.conserveQuotaFor.map(readModelReference).filter(model => model !== undefined)
     : [];
-  return {
-    conserveQuotaFor,
-    ...(legacy ? { preferModel: legacy } : {}),
-    ...(modelRules.length ? { modelRules } : {}),
-  };
+  return { conserveQuotaFor };
 }
 
 function localMcpOrigin(endpoint: string | undefined): string | undefined {
