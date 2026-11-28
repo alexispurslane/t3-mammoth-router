@@ -125,7 +125,10 @@ describe("chooseCandidateWithMammoth", () => {
     expect(capturedBody?.model).toBe("mammoth-1");
     const questions = capturedBody?.questions as Record<string, { type: string; instructions: string; criteria: Record<string, string> }>;
     expect(questions.route?.instructions).toContain("recovery semantics");
-    expect(questions.route?.instructions).toContain("world model");
+    expect(questions.route?.instructions).toContain("accurately and autonomously");
+    expect(questions.route?.instructions).toContain("decide what to do");
+    expect(questions.route?.instructions).toContain("when Omniscience is low");
+    expect(questions.route?.instructions).toContain("reliable verification loop");
     expect(questions.route?.instructions).toContain("web research");
     expect(questions.route?.type).toBe("choice");
 

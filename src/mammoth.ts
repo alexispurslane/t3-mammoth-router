@@ -61,7 +61,10 @@ When the session already specifies the protocol and its invariants, judge the di
 
 Benchmark times are rounded to the nearest tenth of a minute.
 
-Use the AA-Omniscience total score as the user's proxy for well-rounded common sense, the quality of a model's world model, and general intelligence. Give it particular weight when a task requires design judgment. Consider the separate hallucination rate only when the result is hard to verify and invented claims would matter, such as in web research.
+Interpret the benchmarks as the user's routing heuristics:
+- Intelligence Index estimates how reliably the worker can complete the whole task accurately and autonomously.
+- Omniscience total score estimates how well the worker can decide what to do. Use it for knowledge, common sense, taste, judgment, and software design skill. A worker can recognize a good design and still struggle to carry it through. When a turn requires both design and implementation, weigh both Omniscience and Intelligence.
+- Hallucination rate estimates how readily the worker invents an answer when its knowledge runs out. For hard-to-verify claims, including research, give a high rate more weight when Omniscience is low because knowledge gaps may arise more often. When the worker has or can build a reliable verification loop for the claims that matter, such as running a reproducer or checking a primary source, give this rate little weight.
 
 The same pool ID on different options means they draw from the same weekly allowance. Unknown means no weekly reading is available. Switching cost estimates the price of loading this session on the candidate model.
 
