@@ -279,16 +279,12 @@ export function formatCandidateCriterion(candidate: RoutingCandidate, { sameMode
     if (r.codingIndex !== null) {
       metrics.push(`Coding Agent Index: ${r.codingIndex.toFixed(1)}`);
     }
-    if (!candidate.omniscience && candidate.ratingsEffortMatch === "exact" && r.omniscienceAccuracy !== null) {
-      metrics.push(`AA-Omniscience v1.1 Accuracy: ${r.omniscienceAccuracy.toFixed(1)}`);
-    }
     if (r.costPerTaskUsd !== null) {
       metrics.push(`Cost/task: ${fmtUsd(r.costPerTaskUsd, 2)}`);
     }
     const seconds = r.timePerTaskSeconds ?? r.medianEndToEndSeconds;
     if (seconds !== null && Number.isFinite(seconds) && seconds >= 0) {
-      const duration = seconds < 60 ? "under one minute" : `${Math.round(seconds / 60)} min`;
-      metrics.push(`Benchmark time: ${duration}`);
+      metrics.push(`Benchmark time: ${Math.round(seconds / 60)} min`);
     }
     if (metrics.length > 0) {
       const approxTag = candidate.ratingsEffortMatch === "fallback" ? " (approx variant)" : "";
@@ -297,9 +293,9 @@ export function formatCandidateCriterion(candidate: RoutingCandidate, { sameMode
   }
 
   if (candidate.omniscience) {
-    const { accuracy, netScore, hallucinationRate } = candidate.omniscience;
+    const { netScore, hallucinationRate } = candidate.omniscience;
     parts.push(
-      `AA-Omniscience v1.1: ${(100 * accuracy).toFixed(1)}% correct; net score ${netScore.toFixed(1)}; ` +
+      `AA-Omniscience v1.1: total (net) score ${netScore.toFixed(1)}; ` +
       `hallucination rate among non-correct responses ${(100 * hallucinationRate).toFixed(1)}%`,
     );
   }

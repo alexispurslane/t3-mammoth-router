@@ -307,16 +307,21 @@ describe("buildRoutingCandidates", () => {
     expect(text).not.toContain("Engineering Index");
     expect(text).not.toContain("Coding Agent Index");
     expect(text).toContain("Cost/task: $2.07");
-    expect(text).toContain("Benchmark time: under one minute");
+    expect(text).toContain("Benchmark time: 1 min");
     expect(text).not.toContain("tok/s");
     expect(text).toContain("AA-Omniscience v1.1");
-    expect(text).toContain("net score");
+    expect(text).toContain("total (net) score");
+    expect(text).not.toContain("% correct");
+    expect(formatCandidateCriterion({ ...astraHigh, omniscience: undefined, ratings: { ...astraHigh.ratings!, omniscienceAccuracy: 66 } })).not.toContain("Omniscience");
     expect(text).toContain("hallucination rate among non-correct responses");
     const timed = (seconds: number | null) => formatCandidateCriterion({
       ...astraHigh,
       ratings: { ...astraHigh.ratings!, timePerTaskSeconds: seconds, medianEndToEndSeconds: null },
     });
-    expect(timed(19)).toEqual(timed(59));
+    expect(timed(19)).toContain("Benchmark time: 0 min");
+    expect(timed(29.99)).toEqual(timed(19));
+    expect(timed(30)).toEqual(timed(55));
+    expect(timed(55)).toContain("Benchmark time: 1 min");
     expect(timed(60)).toContain("Benchmark time: 1 min");
     expect(timed(90)).toContain("Benchmark time: 2 min");
     expect(timed(null)).not.toMatch(/Benchmark time|tok\/s/);
