@@ -24,6 +24,18 @@ nix develop --command bash -c 'bun install && bun test && bun run typecheck && b
 
 The standalone native executable is written to `dist/t3-mammoth-router`.
 
+## Verify the worker relay
+
+Run the relay regression tests from the repository root:
+
+```powershell
+nix develop --command bun test tests/acpAgent.test.ts tests/t3McpClient.test.ts
+```
+
+The ACP tests check the order of parent notifications, delivery of an in-progress call before the worker finishes, duplicate polls, command output, PNG preview results, and HTML attachment references. The HTTP test splits an item across text offsets and puts a later item on a second page of an already completed run.
+
+For a live check, start a fresh Mammoth session and ask the worker to send a short commentary message, print a known string with a command, run `html_preview` and `html_render` on a small page, and send a final reply. Compare the worker and parent using `t3_thread_read` with `view: "activity"`. Match message text, command output, tool names, arguments, and results in order. The parent's render should reference the worker's attachment ID and dimensions. Subtract each matched worker item's final `updatedAt` from its parent item's final `updatedAt` to measure projection delay. This measures publication to the parent timeline; browser paint has its own timing.
+
 ## Configuration
 
 The router reads environment variables first, then key files (`*_FILE`), then `~/.config/t3-mammoth-router/config.json` (or `T3_ROUTER_CONFIG`):

@@ -122,27 +122,17 @@ describe("T3McpClient end-to-end over Streamable HTTP", () => {
           };
         }
         if (name === "t3_thread_read") {
-          return {
-            content: [
-              {
-                type: "text",
-                text: JSON.stringify({
-                  thread: { status: "idle" },
-                  recentRuns: [{ status: "completed" }],
-                  items: [
-                    {
-                      position: 0,
-                      itemId: "i-1",
-                      type: "assistant_message",
-                      status: "completed",
-                      title: null,
-                      text: "Done",
-                    },
-                  ],
-                }),
-              },
-            ],
+          const second = toolArgs.afterPosition === 0;
+          const continued = toolArgs.itemId === "i-1" && toolArgs.textOffset === 2;
+          const item = {
+            position: second ? 1 : 0, itemId: second ? "i-2" : "i-1", type: "assistant_message",
+            status: "completed", title: null, text: second ? "Next" : continued ? "ne" : "Do",
+            nextTextOffset: second || continued ? null : 2,
           };
+          return { content: [{ type: "text", text: JSON.stringify({
+            thread: { status: "idle" }, recentRuns: [{ status: "completed" }],
+            items: [item], nextPosition: item.position, hasMore: !second && !continued,
+          }) }] };
         }
         return { content: [{ type: "text", text: JSON.stringify({ ok: true }) }] };
       },
@@ -217,7 +207,8 @@ describe("T3McpClient end-to-end over Streamable HTTP", () => {
 
       const page = await client.readWorkerActivity("worker-99", -1);
       expect(page.threadStatus).toBe("idle");
-      expect(page.items).toHaveLength(1);
+      expect(page.items.map(item => item.text)).toEqual(["Done", "Next"]);
+      expect(calls.find(c => c.name === "t3_thread_read")?.args.afterPosition).toBe(-1);
 
       await client.cancelWorkerTask("task-100");
 
@@ -228,6 +219,8 @@ describe("T3McpClient end-to-end over Streamable HTTP", () => {
         "t3_thread_send",
         "t3_attachment_prepare_upload",
         "t3_thread_send_attachments",
+        "t3_thread_read",
+        "t3_thread_read",
         "t3_thread_read",
         "task_cancel",
       ]);

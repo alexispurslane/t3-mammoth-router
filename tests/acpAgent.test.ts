@@ -414,6 +414,70 @@ describe("createRouterAgentApp", () => {
     }
   });
 
+  test.each([
+    { name: "html_preview", output: { content: [{ type: "image", mimeType: "image/png", data: "aW1hZ2U=" }] }, failed: false },
+    { name: "html_render", output: { htmlRender: { attachmentId: "worker-attachment", title: "Relay check", height: 120, heights: [[320, 140]] } }, failed: false },
+    { name: "html_render", output: JSON.stringify({ htmlRender: { attachmentId: "worker-attachment", title: "Relay check", height: 120 } }), failed: false },
+    { name: "html_render", output: { isError: true, content: [{ type: "text", text: "Invalid page" }] }, failed: true },
+  ])("streams $name before completion and preserves its result exactly once (failed=$failed)", async ({ name, output, failed }) => {
+    const stateDir = await mkdtemp(join(tmpdir(), "tmr-html-relay-"));
+    const started = Promise.withResolvers<void>();
+    try {
+      const store = new SessionStore(stateDir);
+      await store.load();
+      const input = { html: "<p>Relay check</p>", title: "Relay check", height: 120 };
+      let poll = 0;
+      class HtmlWorker extends FakeT3McpBridge {
+        override async readWorkerActivity(): Promise<WorkerActivityPage> {
+          poll++;
+          if (poll === 2) await Promise.race([started.promise, Bun.sleep(150)]);
+          const done = poll >= 3;
+          const tool = {
+            position: 1, itemId: "html", type: "dynamic_tool", title: null,
+            status: done ? (failed ? "failed" : "completed") : "running",
+            text: JSON.stringify({ toolName: `t3-code.${name}`, input, ...(done ? { output } : {}) }),
+          };
+          return {
+            latestRunStatus: done ? "completed" : "running", threadStatus: done ? "idle" : "running",
+            items: [
+              { position: 0, itemId: "thought", type: "reasoning", status: "completed", title: null, text: "Checking" },
+              tool,
+              ...(done ? [{ position: 2, itemId: "reply", type: "assistant_message", status: "completed", title: null, text: "Done" }] : []),
+            ],
+          };
+        }
+      }
+      const app = createRouterAgentApp({
+        sessionStore: store, t3Mcp: new HtmlWorker(), loadCatalogs: async () => TEST_CATALOGS,
+        pollIntervalMs: 1, decideCandidate: async ({ candidates }) => ({ candidate: candidates[0]!, source: "mammoth", confidence: 1 }),
+      });
+      const updates: SessionNotification["update"][] = [];
+      let startPoll = 0;
+      const listener = client().onNotification("session/update", ({ params: { update } }) => {
+        if (update.sessionUpdate === "tool_call") {
+          startPoll = poll;
+          started.resolve();
+        }
+        updates.push(update);
+      });
+      await listener.connectWith(app, async cx => {
+        await cx.request("initialize", { protocolVersion: PROTOCOL_VERSION, clientCapabilities: {} });
+        const { sessionId } = await cx.request("session/new", { cwd: "/tmp", mcpServers: [] });
+        await cx.request("session/prompt", { sessionId, prompt: [{ type: "text", text: "Show a preview" }] });
+      });
+      const relevant = updates.filter(u => u.sessionUpdate === "tool_call" || u.sessionUpdate === "tool_call_update" ||
+        ((u.sessionUpdate === "agent_message_chunk" || u.sessionUpdate === "agent_thought_chunk") &&
+          u.content.type === "text" && ["Checking", "Done"].includes(u.content.text)));
+      expect(relevant.map(u => u.sessionUpdate)).toEqual(["agent_thought_chunk", "tool_call", "tool_call_update", "agent_message_chunk"]);
+      expect(startPoll).toBeLessThan(3);
+      expect(relevant[1]).toMatchObject({ toolCallId: "html", status: "in_progress", title: `t3-code.${name}`,
+        _meta: { is_mcp_tool_call: true }, rawInput: { server: "t3-code", tool: name, arguments: input } });
+      expect(relevant[2]).toMatchObject({ toolCallId: "html", status: failed ? "failed" : "completed", rawOutput: output });
+    } finally {
+      await rm(stateDir, { recursive: true, force: true });
+    }
+  });
+
   test("relays a worker command with its input, live output, and final status", async () => {
     const stateDir = await mkdtemp(join(tmpdir(), "tmr-acp-command-"));
     try {

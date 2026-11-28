@@ -531,6 +531,37 @@ async function relayActivityItem(
     return { assistantText: "", outputTokens: 0 };
   }
 
+  if (item.type === "dynamic_tool") {
+    const status = mapToolStatus(item.status);
+    const previous = relayedToolCalls.get(item.itemId);
+    if (previous?.status === status && previous.output === fullText) return { assistantText: "", outputTokens: 0 };
+    let tool: { toolName?: unknown; input?: unknown; output?: unknown } | null = null;
+    try {
+      tool = JSON.parse(fullText);
+    } catch {
+      // Preserve plain-text activity from older workers.
+    }
+    const name = typeof tool?.toolName === "string" ? tool.toolName : item.title ?? "Worker tool";
+    const qualified = /^(?:mcp__(.+?)__|([^.]+)\.)(.+)$/.exec(name);
+    const input = qualified
+      ? { server: qualified[1] ?? qualified[2], tool: qualified[3], arguments: tool?.input ?? {} }
+      : tool?.input;
+    const output = tool?.output ?? (tool === null ? fullText : undefined);
+    await clientCtx.notify("session/update", {
+      sessionId,
+      update: {
+        sessionUpdate: previous ? "tool_call_update" : "tool_call",
+        toolCallId: item.itemId, title: name, status,
+        ...(qualified ? { _meta: { is_mcp_tool_call: true } } : {}),
+        ...(input !== undefined ? { rawInput: input } : {}),
+        ...(output !== undefined ? { rawOutput: output } : {}),
+      },
+    });
+    relayedToolCalls.set(item.itemId, { status, output: fullText });
+    return { assistantText: "", outputTokens: output !== undefined && status === "completed"
+      ? estimateTextTokens(JSON.stringify(output)) : 0 };
+  }
+
   if (
     item.type === "tool_call" ||
     item.type === "command_execution" ||

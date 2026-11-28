@@ -100,14 +100,9 @@ interface SendThreadResponse {
 interface ReadThreadResponse {
   readonly thread: { readonly status: string };
   readonly recentRuns?: ReadonlyArray<{ readonly status: string }>;
-  readonly items?: ReadonlyArray<{
-    readonly position: number;
-    readonly itemId: string;
-    readonly type: string;
-    readonly status: string;
-    readonly title: string | null;
-    readonly text: string | null;
-  }>;
+  readonly items?: ReadonlyArray<WorkerActivityItem & { readonly nextTextOffset?: number | null }>;
+  readonly hasMore?: boolean;
+  readonly nextPosition?: number | null;
 }
 
 interface PrepareUploadResponse {
@@ -278,22 +273,39 @@ export class T3McpClient implements T3McpBridge {
   }
 
   async readWorkerActivity(threadId: string, afterPosition: number): Promise<WorkerActivityPage> {
-    const args: Record<string, unknown> = {
-      threadId,
-      view: "activity",
-      limit: 100,
-      maxCharsPerItem: 50_000,
-    };
-    if (afterPosition >= 0) {
-      args.afterPosition = afterPosition;
-    }
-    const page = await this.callTool<ReadThreadResponse>("t3_thread_read", args);
+    const args = { threadId, view: "activity", limit: 100, maxCharsPerItem: 20_000 };
+    let position = afterPosition;
+    const readPage = () => this.callTool<ReadThreadResponse>("t3_thread_read", { ...args, afterPosition: position });
+    let page = await readPage();
+    // Use the first snapshot's status: a run that finished during pagination needs a final poll.
+    const threadStatus = page.thread.status;
     const latestRunStatus = page.recentRuns?.[0]?.status ?? null;
-    return {
-      threadStatus: page.thread.status,
-      latestRunStatus,
-      items: page.items ?? [],
-    };
+    const items: WorkerActivityItem[] = [];
+    while (true) {
+      for (const item of page.items ?? []) {
+        let text = item.text;
+        let offset = item.nextTextOffset;
+        while (offset != null) {
+          const continuation = await this.callTool<ReadThreadResponse>("t3_thread_read", {
+            ...args, itemId: item.itemId, textOffset: offset,
+          });
+          const part = continuation.items?.find(part => part.itemId === item.itemId);
+          if (!part || part.text === null || (part.nextTextOffset != null && part.nextTextOffset <= offset)) {
+            throw new Error("Worker activity text continuation did not advance");
+          }
+          text = (text ?? "") + part.text;
+          offset = part.nextTextOffset;
+        }
+        items.push({ ...item, text });
+      }
+      if (!page.hasMore) break;
+      if (page.nextPosition == null || page.nextPosition <= position) {
+        throw new Error("Worker activity page did not advance");
+      }
+      position = page.nextPosition;
+      page = await readPage();
+    }
+    return { threadStatus, latestRunStatus, items };
   }
 
   async cancelWorkerTask(taskId: string): Promise<void> {
